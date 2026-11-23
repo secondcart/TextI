@@ -1,5 +1,5 @@
 import Game.Doc.EquivalenceSets
-import Game.Levels.Even.L02_EvenSquare
+import Game.Levels.Even
 import Game.Levels.ContrapositionParity.L05_EvenOfEvenSquare
 
 /-- 整数 `n` が偶数であることと、その2乗が偶数であることは同値です。 -/

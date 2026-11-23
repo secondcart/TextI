@@ -72,7 +72,7 @@ Conclusion "全14回をクリアしました。Leanのコードだけでなく�
 
 Info "証明を進めるときは、まずゴール（示すべき主張）と仮定を確認してください。Chatには説明やヒント、TacticsとTheoremsには使える操作や定理が表示されます。Leanの診断に迷ったときは、最後に実行した一手とゴールの変化を確かめましょう。"
 
-Languages "ja"
+Languages "en"
 CaptionShort "数学の証明を基礎から学ぶ"
 CaptionLong "高校数学を出発点に、定義・論理・証明方法を学びながらLean 4で実際に証明を書くゲームです。"
 Dependency even → LogicMultiples → Quantifiers → ParityInequalitiesSets → ContrapositionParity → ContradictionIrrationality → EquivalenceSets → ExistenceUniqueness → Induction → Counterexamples → ReadableProofs → ProofPlanning → ReadingMathematics → ComprehensiveReview

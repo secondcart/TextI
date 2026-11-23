@@ -1,7 +1,7 @@
 import Game.Doc.ContrapositionParity
 import Game.Levels.ContrapositionParity.L03_NotEvenIsOdd
 import Game.Levels.ContrapositionParity.L04_OddNotEven
-import Game.Levels.Even.L03_EvenMul
+import Game.Levels.Even
 
 /-- 二つの整数の積が奇数なら、両方の因子も奇数です。 -/
 TheoremDoc odd_of_odd_mul_custom as "奇数の積の因子はどちらも奇数"
