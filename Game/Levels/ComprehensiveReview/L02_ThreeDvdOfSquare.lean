@@ -1,0 +1,42 @@
+import Game.Doc.ProofPlanning
+
+/-- 整数 `n` の平方が3の倍数なら、`n` も3の倍数です。 -/
+TheoremDoc three_dvd_of_three_dvd_square as "平方が3の倍数なら元の整数も3の倍数"
+
+World "ComprehensiveReview"
+Level 2
+Title "平方が3の倍数なら元の整数も3の倍数"
+
+Introduction "
+### 平方から元の整数の性質を調べる
+仮定 `h : (3 : ℤ) ∣ n ^ 2` は、`n ^ 2` がある整数の3倍だという意味です。結論では、`n` 自身をある整数の3倍として表します。仮定が `n ^ 2` の情報で、結論が `n` の情報である点を確かめてから、二つをつなぐ方針を考えましょう。
+
+第5回では、平方が2の倍数のときに元の整数も2の倍数になることを示しました。今回は割る数が3なので、第1問と同じように余りに注目する方法も考えられます。
+"
+
+/-- 整数 `n` の平方が3の倍数であるとき、`n` も3の倍数であることを示してください。 -/
+Statement three_dvd_of_three_dvd_square
+    (n : ℤ) (h : (3 : ℤ) ∣ n ^ 2) : (3 : ℤ) ∣ n := by
+  Hint (hidden := true) "`rcases {h} with ⟨m, hm⟩` で、平方が3倍の形になることを表す整数 `m` と等式 `hm` を取り出しましょう。"
+  rcases h with ⟨m, hm⟩
+  Hint (hidden := true) "3で割った余りは0、1、2のいずれかです。値が分からなくても、商と式の形を一緒に取り出せます。Typewriter では Ctrl+Enter で改行します。
+
+```lean
+have hc : ∃ k : ℤ, {n} = 3 * k ∨ {n} = 3 * k + 1 ∨ {n} = 3 * k + 2 := by
+  use {n} / 3
+  omega
+```"
+  have hc : ∃ k : ℤ, n = 3 * k ∨ n = 3 * k + 1 ∨ n = 3 * k + 2 := by
+    use n / 3
+    omega
+  Hint (hidden := true) "`rcases {hc} with ⟨k, h0 | h1 | h2⟩` で余りごとに分けます。"
+  rcases hc with ⟨k, h0 | h1 | h2⟩
+  · exact ⟨k, h0⟩
+  · Hint (hidden := true) "平方を展開し、3で割った余りが1である形に直すと、平方が3の倍数という仮定に反します。"
+    have hr : n ^ 2 = 3 * (3 * k ^ 2 + 2 * k) + 1 := by rw [h1]; ring
+    omega
+  · Hint (hidden := true) "元の数の余りが2でも、平方で余る数を展開から求められます。"
+    have hr : n ^ 2 = 3 * (3 * k ^ 2 + 4 * k + 1) + 1 := by rw [h2]; ring
+    omega
+
+Conclusion "3で割った余りごとに平方を計算し、余りが1または2の場合を矛盾で除きました。"

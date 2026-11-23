@@ -1,0 +1,71 @@
+diff --git a/client/src/Masks/Raw/Raw.tsx b/client/src/Masks/Raw/Raw.tsx
+index aca49544..b7d42e1f 100644
+--- a/client/src/Masks/Raw/Raw.tsx
++++ b/client/src/Masks/Raw/Raw.tsx
+@@ -9,11 +9,14 @@ import { Toast } from '../../components/Toast'
+ import { WorldImage } from '../../components/WorldImage'
+ import { proofOfCode } from '../../state/progress-schema'
+ import {
++  hasError,
+   leanInstanceAtom,
+   proofAtom,
+   proofCheckAtom,
+ } from '../../state/proof-atoms'
+ import { levelInfoAtom } from '../../state/query-atoms'
++import { HoverProvider } from '../Typewriter/HoverCode'
++import { GoalTabs } from '../Typewriter/ProofStep'
+ import { rawToastAtom } from './raw-insert-atoms'
+ import { Transcript } from './Transcript'
+ 
+@@ -32,6 +35,9 @@ export function Raw() {
+   const [proof, setProof] = useAtom(proofAtom)
+   const instance = useAtomValue(leanInstanceAtom)
+   const check = useAtomValue(proofCheckAtom)
++  const result = check.data
++  const last = result?.steps.at(-1)
++  const goals = hasError(last) ? result?.steps.at(-2)?.goals : last?.goals
+   // the Lean instance is starting, or the proof is checked
+   const waiting = instance.isPending || check.isFetching
+   // the text as typed, which keeps e.g. empty lines that are not part of the proof
+@@ -87,6 +93,22 @@ export function Raw() {
+               </output>
+             )}
+           </div>
++          {goals && goals.length > 0 && (
++            <section
++              aria-label={t('typewriter.goal')}
++              className={twMerge(
++                'relative mt-2 shrink-0 rounded-sm bg-(--bg) p-2',
++                check.isPlaceholderData && 'opacity-60',
++              )}
++            >
++              <HoverProvider
++                hovers={result?.hovers ?? []}
++                hoverDocs={result?.hoverDocs ?? []}
++              >
++                <GoalTabs goals={goals} current />
++              </HoverProvider>
++            </section>
++          )}
+           <Transcript text={text} />
+         </div>
+       </div>
+diff --git a/client/src/Masks/Typewriter/ProofStep.tsx b/client/src/Masks/Typewriter/ProofStep.tsx
+index bf2d05bd..3ad77dc5 100644
+--- a/client/src/Masks/Typewriter/ProofStep.tsx
++++ b/client/src/Masks/Typewriter/ProofStep.tsx
+@@ -177,7 +177,13 @@ function Diagnostics({ diagnostics }: { diagnostics: ApiDiagnostic[] }) {
+ }
+ 
+ /** The goals after the command, one tab per goal */
+-function GoalTabs({ goals, current }: { goals: ApiGoal[]; current: boolean }) {
++export function GoalTabs({
++  goals,
++  current,
++}: {
++  goals: ApiGoal[]
++  current: boolean
++}) {
+   const { t } = useTranslation()
+   const [selected, setSelected] = useState(0)
+   const goal = goals.at(selected) ?? goals.at(0)

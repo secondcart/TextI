@@ -1,0 +1,45 @@
+import Game.Doc.ContradictionIrrationality
+
+/-- `Nat.mod_eq_zero_of_dvd h` は `h : a ∣ b` から `b % a = 0` を示します。 -/
+TheoremDoc Nat.mod_eq_zero_of_dvd as "割り切れるなら余りが0"
+
+/-- `Nat.dvd_of_mod_eq_zero h` は `h : b % a = 0` から `a ∣ b` を示します。 -/
+TheoremDoc Nat.dvd_of_mod_eq_zero as "余りが0なら割り切れる"
+
+/-- `Nat.pow_mod` は `n ^ k % d` を `(n % d) ^ k % d` に書き換えます。 -/
+TheoremDoc Nat.pow_mod as "べき乗の余りを元の数の余りで計算する"
+
+/-- 自然数の平方が3の倍数なら、元の数も3の倍数です。 -/
+TheoremDoc three_dvd_nat as "自然数の平方が3の倍数なら元も3の倍数"
+
+World "ContradictionIrrationality"
+Level 12
+Title "平方が3の倍数なら元の自然数も3の倍数"
+
+Introduction "
+### 3で割った余りを調べる
+`n % 3` は自然数 `n` を3で割った余りです。3で割った余りは0、1、2のいずれかで、余りが0の場合ちょうど3で割り切れます。
+
+平方の余りは、元の数の余りを平方して求められます。たとえば、元の余りが2なら、その平方の余りは `2 ^ 2 % 3 = 1` です。三つの場合を調べ、平方の余りが0になるのはいつか考えましょう。
+"
+
+/-- 自然数 `n` の平方が3の倍数なら、`n` も3の倍数であることを示してください。 -/
+Statement three_dvd_nat (n : ℕ) (h : 3 ∣ n ^ 2) : 3 ∣ n := by
+  Hint "`Nat.mod_eq_zero_of_dvd` で仮定を、平方の余りが0であるという等式に変えます。`have hzero : {n} ^ 2 % 3 = 0 := Nat.mod_eq_zero_of_dvd {h}` と書きましょう。"
+  have hzero : n ^ 2 % 3 = 0 := Nat.mod_eq_zero_of_dvd h
+  Hint "`omega` は、自然数を3で割った余りが0、1、2のどれかであることを示せます。`have hcases : {n} % 3 = 0 ∨ {n} % 3 = 1 ∨ {n} % 3 = 2 := by omega` と書きましょう。"
+  have hcases : n % 3 = 0 ∨ n % 3 = 1 ∨ n % 3 = 2 := by omega
+  Hint "`rcases {hcases} with h0 | h1 | h2` で、もとの余りを三つの場合に分けましょう。"
+  rcases hcases with h0 | h1 | h2
+  · Hint "余りが0なので3で割り切れます。`exact Nat.dvd_of_mod_eq_zero {h0}` と書きましょう。"
+    exact Nat.dvd_of_mod_eq_zero h0
+  · Hint "余りが1の場合、平方の余りは1です。`have hrem : {n} ^ 2 % 3 = 1 := by rw [Nat.pow_mod, {h1}]` と書くと、`omega` で `{hzero}` との矛盾を示せます。"
+    have hrem : n ^ 2 % 3 = 1 := by rw [Nat.pow_mod, h1]
+    omega
+  · Hint "余りが2の場合も、`2 ^ 2 % 3` は1です。`have hrem : {n} ^ 2 % 3 = 1 := by rw [Nat.pow_mod, {h2}]` を使い、`omega` で矛盾を示しましょう。"
+    have hrem : n ^ 2 % 3 = 1 := by rw [Nat.pow_mod, h2]
+    omega
+
+NewTheorem Nat.mod_eq_zero_of_dvd Nat.dvd_of_mod_eq_zero Nat.pow_mod
+
+Conclusion "余りが1または2なら平方の余りは1になります。したがって平方が3で割り切れるとき、元の余りは0です。"

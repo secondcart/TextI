@@ -1,0 +1,27 @@
+import Game.Doc.EquivalenceSets
+
+World "ExistenceUniqueness"
+Level 2
+Title "ある命題が成り立つかで場合を分ける"
+
+Introduction "
+### どちらの場合も同じ結論を示す
+`hP : P → E` は、`P` が成り立つときに `E` が成り立つという仮定です。`hnP : ¬ P → E` は、`P` が成り立たないときにも `E` が成り立つという仮定です。
+
+`by_cases hp : P` と書くと、`hp : P` を使える場合と、`hp : ¬ P` を使える場合の二つにゴールが分かれます。どの命題 `P` についても `P ∨ ¬ P` が成り立つという排中律を用いるので、この二つの場合で全体を尽くします。同じ名前 `hp` でも、どちらのゴールかによって仮定の内容が変わります。
+"
+
+/-- `P` が成り立つ場合も成り立たない場合も `E` が成り立つとき、`E` を示してください。 -/
+Statement (P E : Prop)
+    (hP : P → E)
+    (hnP : ¬ P → E) : E := by
+  Hint "`by_cases hp : {P}` を実行して、`{P}` の真偽で場合を分けましょう。"
+  by_cases hp : P
+  · Hint "この場合は `{hp} : {P}` があります。`exact {hP} {hp}` と書くと `{E}` の証明になります。"
+    exact hP hp
+  · Hint "こちらの場合は `{hp} : ¬ {P}` が使えます。`exact {hnP} {hp}` で `{E}` を示しましょう。"
+    exact hnP hp
+
+NewTactic by_cases
+
+Conclusion "命題が成り立つ場合と成り立たない場合の両方で、同じ結論を示しました。"

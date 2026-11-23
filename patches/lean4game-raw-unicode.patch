@@ -1,0 +1,111 @@
+--- a/client/src/Masks/Raw/Raw.tsx
++++ b/client/src/Masks/Raw/Raw.tsx
+@@ -1,7 +1,7 @@
+ import { faSpinner } from '@fortawesome/free-solid-svg-icons'
+ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+ import { useAtom, useAtomValue } from 'jotai'
+-import { useState } from 'react'
++import { useRef, useState } from 'react'
+ import { useTranslation } from 'react-i18next'
+ import { twMerge } from 'tailwind-merge'
+ 
+@@ -15,8 +15,10 @@
+   proofCheckAtom,
+ } from '../../state/proof-atoms'
+ import { levelInfoAtom } from '../../state/query-atoms'
++import { AbbreviationBar } from '../Typewriter/CommandInput'
+ import { HoverProvider } from '../Typewriter/HoverCode'
+ import { GoalTabs } from '../Typewriter/ProofStep'
++import { useAbbreviations } from '../Typewriter/useAbbreviations'
+ import { rawToastAtom } from './raw-insert-atoms'
+ import { Transcript } from './Transcript'
+ 
+@@ -55,6 +57,8 @@
+     const newProof = proofOfCode(value)
+     if (!sameProof(newProof, proof)) setProof(newProof)
+   }
++  const textareaRef = useRef<HTMLTextAreaElement>(null)
++  const abbreviations = useAbbreviations(textareaRef, text, onChange)
+ 
+   return (
+     <div className="relative h-full">
+@@ -74,6 +78,7 @@
+               {'  '}
+             </span>
+             <textarea
++              ref={textareaRef}
+               className={twMerge(
+                 'block min-h-[calc(3lh+1rem)] min-w-0 flex-1 resize-none rounded-sm',
+                 'border-0 bg-(--code-bg) p-2 [font:inherit] text-inherit',
+@@ -81,7 +86,20 @@
+               )}
+               aria-label={t('masks.proof')}
+               value={text}
+-              onChange={event => onChange(event.target.value)}
++              onChange={() => abbreviations.input()}
++              onSelect={() => abbreviations.select()}
++              onCompositionStart={() => abbreviations.compositionStart()}
++              onCompositionEnd={() => abbreviations.compositionEnd()}
++              onKeyDown={event => {
++                if (
++                  event.key === 'Tab' &&
++                  abbreviations.tracking &&
++                  !event.nativeEvent.isComposing
++                ) {
++                  event.preventDefault()
++                  void abbreviations.replaceAll()
++                }
++              }}
+               spellCheck={false}
+               autoCapitalize="off"
+               autoCorrect="off"
+@@ -92,6 +110,11 @@
+                 <FontAwesomeIcon icon={faSpinner} spinPulse aria-hidden />
+               </output>
+             )}
++            <AbbreviationBar
++              abbreviations={abbreviations}
++              below
++              className="left-[2ch] mt-px"
++            />
+           </div>
+           {goals && goals.length > 0 && (
+             <section
+--- a/client/src/Masks/Typewriter/CommandInput.tsx
++++ b/client/src/Masks/Typewriter/CommandInput.tsx
+@@ -13,13 +13,17 @@
+ import { abbreviationSuggestions, useAbbreviations } from './useAbbreviations'
+ 
+ /**
+- * While an abbreviation is typed, a bar on top of the input with the first symbols it
+- * could become. The first one is what space or Tab would insert.
++ * While an abbreviation is typed, a bar with the first symbols it could become. The first
++ * one is what space or Tab would insert.
+  */
+-function AbbreviationBar({
++export function AbbreviationBar({
+   abbreviations,
++  below = false,
++  className,
+ }: {
+   abbreviations: ReturnType<typeof useAbbreviations>
++  below?: boolean
++  className?: string
+ }) {
+   const typed = useSyncExternalStore(
+     abbreviations.subscribe,
+@@ -32,8 +36,12 @@
+   return (
+     <div
+       className={twMerge(
+-        'absolute inset-x-0 bottom-full z-10 flex h-8 items-center gap-1 px-1',
+-        'border-t border-primary bg-sky-100 text-(--text-h) dark:bg-sky-950 rounded-t-lg',
++        'absolute left-0 right-0 z-10 flex h-8 items-center gap-1 px-1',
++        'border-primary bg-sky-100 text-(--text-h) dark:bg-sky-950',
++        below
++          ? 'top-full rounded-b-lg border-b'
++          : 'bottom-full rounded-t-lg border-t',
++        className,
+       )}
+     >
+       {suggestions.map(({ symbol, abbreviation }, i) => (

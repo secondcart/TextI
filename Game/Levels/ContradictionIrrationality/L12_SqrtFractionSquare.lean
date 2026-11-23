@@ -1,0 +1,57 @@
+import Game.Doc.ContradictionIrrationality
+import Game.Mathlib.Irrational
+import Mathlib.Tactic.FieldSimp
+
+/-- `Real.sqrt x` は `x ≥ 0` のとき、2乗すると `x` になる非負の実数です。通常の実数の平方根は非負の入力で扱います。Lean では負の入力にも値を定め、`Real.sqrt x = 0` とします。 -/
+DefinitionDoc Real.sqrt as "実数の平方根"
+
+/-- `Real.sq_sqrt h` は、`h : 0 ≤ x` を使って `(Real.sqrt x) ^ 2 = x` を示します。 -/
+TheoremDoc Real.sq_sqrt as "非負の数の平方根を2乗すると元に戻る"
+
+/-- `Real.sqrt_pos` は `0 < Real.sqrt x` と `0 < x` の同値を表します。 -/
+TheoremDoc Real.sqrt_pos as "平方根が正になる条件"
+
+/-- `Real.sqrt_nonneg x` は、`Real.sqrt x` が0以上であることを示します。 -/
+TheoremDoc Real.sqrt_nonneg as "平方根は非負"
+
+/-- `div_pow` は、分数のべき乗 `(a / b) ^ n` を `a ^ n / b ^ n` に書き換えます。 -/
+TheoremDoc div_pow as "分数のべき乗"
+
+/-- `field_simp [h]` は、分母が0でないという証明 `h` などを使って分母を払います。仮定 `heq` を整理するときは `field_simp [h] at heq` と書きます。 -/
+TacticDoc field_simp
+
+/-- 自然数 `d` の平方根が分数 `p/q` に等しければ、`p ^ 2 = d * q ^ 2` が成り立ちます。 -/
+TheoremDoc nat_square_of_sqrt_eq_div as "平方根と分数の等式を自然数に移す"
+
+World "ContradictionIrrationality"
+Level 8
+Title "平方根を分数と仮定し自然数の等式を得る"
+
+Introduction "
+### 平方根を含む実数の等式を整数の計算に移す
+自然数 `d` の平方根が、自然数 `p` と `q` を使った分数 `p / q` に等しいとします。分母 `q` は0以外です。実数の等式を2乗して分母を払えば、自然数だけで書かれた等式 `p ^ 2 = d * q ^ 2` が得られます。
+
+`(q : ℝ)` は自然数 `q` を実数として扱うという指定です。割り算はここでは実数の割り算を使い、最後の等式は自然数に戻します。
+"
+
+/-- `√d = p/q` と `q ≠ 0` を使って、自然数の等式 `p ^ 2 = d * q ^ 2` を示してください。 -/
+Statement nat_square_of_sqrt_eq_div (d p q : ℕ) (hq : q ≠ 0)
+    (h : Real.sqrt (d : ℝ) = (p : ℝ) / (q : ℝ)) : p ^ 2 = d * q ^ 2 := by
+  Hint "分母 `{q}` が0でないことを、実数の型で用意します。`have hqR : ({q} : ℝ) ≠ 0 := by exact_mod_cast {hq}` と入力しましょう。"
+  have hqR : (q : ℝ) ≠ 0 := by exact_mod_cast hq
+  Hint "自然数 `{d}` を実数に移した値は0以上です。`have hsq : (Real.sqrt ({d} : ℝ)) ^ 2 = ({d} : ℝ) := Real.sq_sqrt (by positivity)` で平方根の2乗を求めましょう。"
+  have hsq : (Real.sqrt (d : ℝ)) ^ 2 = (d : ℝ) := Real.sq_sqrt (by positivity)
+  Hint "`rw [{h}, div_pow] at {hsq}` で、平方根を分数に置き換え、分子と分母それぞれを2乗しましょう。"
+  rw [h, div_pow] at hsq
+  Hint "`field_simp [{hqR}] at {hsq}` で、分母が0でないことを使って分母を払いましょう。"
+  field_simp [hqR] at hsq
+  Hint "右辺の掛け算の順番を合わせるため、`rw [mul_comm] at {hsq}` と入力しましょう。"
+  rw [mul_comm] at hsq
+  Hint "実数の等式を自然数の等式に移します。`exact_mod_cast {hsq}` と入力しましょう。"
+  exact_mod_cast hsq
+
+NewTactic field_simp
+NewTheorem Real.sq_sqrt Real.sqrt_pos Real.sqrt_nonneg div_pow
+NewDefinition Real.sqrt
+
+Conclusion "平方根の2乗、分母を払う操作、型の変換を分けて書きました。この等式と互いに素という条件を組み合わせると、平方根が分数で表せるかを調べられます。"

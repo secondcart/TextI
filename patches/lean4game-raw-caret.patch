@@ -1,0 +1,113 @@
+--- a/client/src/Masks/Raw/Raw.tsx
++++ b/client/src/Masks/Raw/Raw.tsx
+@@ -5,6 +5,7 @@
+ import { useTranslation } from 'react-i18next'
+ import { twMerge } from 'tailwind-merge'
+ 
++import type { ApiProofStep } from '../../api'
+ import { Toast } from '../../components/Toast'
+ import { WorldImage } from '../../components/WorldImage'
+ import { proofOfCode } from '../../state/progress-schema'
+@@ -27,6 +28,41 @@
+   return a.length === b.length && a.every((step, i) => step === b[i])
+ }
+ 
++function nonemptyLines(code: string) {
++  return code
++    .split('\n')
++    .map(line => line.trimEnd())
++    .filter(Boolean)
++}
++
++/** Lean reports one goal state per checked step, which can span more than one line. */
++function goalStepAtCaret(
++  steps: ApiProofStep[],
++  text: string,
++  caret: number | null,
++) {
++  const lines = nonemptyLines(text)
++  const beforeCaret =
++    caret === null ? lines : nonemptyLines(text.slice(0, caret))
++  let stepIndex = 0
++  let nextLine = 0
++  for (const step of steps.slice(1)) {
++    const checkedLines = nonemptyLines(step.tactic)
++    // Match the complete editor lines too, so an old result cannot match a partial edit.
++    const checkedBeforeCaret = checkedLines.every((line, i) => {
++      const offset = nextLine + i
++      return (
++        lines[offset] === beforeCaret[offset] &&
++        lines[offset]?.trimStart() === line.trimStart()
++      )
++    })
++    if (!checkedBeforeCaret || hasError(step)) break
++    stepIndex++
++    nextLine += checkedLines.length
++  }
++  return stepIndex
++}
++
+ /**
+  * A minimalistic mask showing the source code. Mostly intended for debugging
+  * to copy code to and from the game.
+@@ -38,27 +74,35 @@
+   const instance = useAtomValue(leanInstanceAtom)
+   const check = useAtomValue(proofCheckAtom)
+   const result = check.data
+-  const last = result?.steps.at(-1)
+-  const goals = hasError(last) ? result?.steps.at(-2)?.goals : last?.goals
+   // the Lean instance is starting, or the proof is checked
+   const waiting = instance.isPending || check.isFetching
+   // the text as typed, which keeps e.g. empty lines that are not part of the proof
+   const [text, setText] = useState(() => proof.join('\n'))
++  const [caret, setCaret] = useState<number | null>(null)
++  const textareaRef = useRef<HTMLTextAreaElement>(null)
++  const updateCaret = () =>
++    setCaret(textareaRef.current?.selectionStart ?? null)
+ 
+   // take over a proof changed elsewhere, e.g. when going to another level
+   const [shownProof, setShownProof] = useState(proof)
+   if (proof !== shownProof) {
+     setShownProof(proof)
+-    if (!sameProof(proofOfCode(text), proof)) setText(proof.join('\n'))
++    if (!sameProof(proofOfCode(text), proof)) {
++      setText(proof.join('\n'))
++      setCaret(null)
++    }
+   }
+ 
+   const onChange = (value: string) => {
+     setText(value)
++    updateCaret()
+     const newProof = proofOfCode(value)
+     if (!sameProof(newProof, proof)) setProof(newProof)
+   }
+-  const textareaRef = useRef<HTMLTextAreaElement>(null)
+   const abbreviations = useAbbreviations(textareaRef, text, onChange)
++  const steps = result?.steps ?? []
++  const goalStep = goalStepAtCaret(steps, text, caret)
++  const goals = steps[goalStep]?.goals
+ 
+   return (
+     <div className="relative h-full">
+@@ -87,7 +131,11 @@
+               aria-label={t('masks.proof')}
+               value={text}
+               onChange={() => abbreviations.input()}
+-              onSelect={() => abbreviations.select()}
++              onFocus={updateCaret}
++              onSelect={() => {
++                abbreviations.select()
++                updateCaret()
++              }}
+               onCompositionStart={() => abbreviations.compositionStart()}
+               onCompositionEnd={() => abbreviations.compositionEnd()}
+               onKeyDown={event => {
+@@ -125,6 +173,7 @@
+               )}
+             >
+               <HoverProvider
++                key={goalStep}
+                 hovers={result?.hovers ?? []}
+                 hoverDocs={result?.hoverDocs ?? []}
+               >

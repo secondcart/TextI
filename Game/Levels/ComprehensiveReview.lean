@@ -1,0 +1,29 @@
+import Game.Levels.ComprehensiveReview.L01_SquareAddSelfEven
+import Game.Levels.ComprehensiveReview.L02_ThreeDvdOfSquare
+import Game.Levels.ComprehensiveReview.L03_SumSqEqZero
+import Game.Levels.ComprehensiveReview.L04_UnionEqIffSubset
+import Game.Levels.ComprehensiveReview.L05_SixDvdSevenPow
+import Game.Levels.ComprehensiveReview.L06_SumNaturalsBound
+import Game.Levels.ComprehensiveReview.L07_DivisibilityDifference
+import Game.Levels.ComprehensiveReview.L07_DivisibilityCounterexample
+import Game.Levels.ComprehensiveReview.L09_ProductOfDivisorsCounterexample
+import Game.Levels.ComprehensiveReview.L10_FiveDvdSquare
+import Game.Levels.ComprehensiveReview.L11_CoprimeSquareFive
+import Game.Levels.ComprehensiveReview.L08_SqrtFiveIrrational
+import Game.Levels.ComprehensiveReview.L09_OddProduct
+import Game.Levels.ComprehensiveReview.L14_OddProductConverse
+import Game.Levels.ComprehensiveReview.L10_CubeSubSelfDivisible
+import Game.Levels.ComprehensiveReview.L11_LinearSystemUnique
+
+World "ComprehensiveReview"
+Title "総合演習"
+
+Introduction "
+第14回は、第I巻で学んだ証明方法の総合演習です。これまでに学んだ証明方法から、目の前の問題に合うものを自分で選びます。
+
+まず変数の型を確かめ、仮定と結論を読み分けましょう。結論が定義で書き換えられるなら、示すべき等式や見つけるべき数を具体的にします。次に、仮定からその形を作れそうか考えます。直接証明に加え、対偶、背理法、場合分け、数学的帰納法など、これまで出会った方法を思い出しましょう。一つの問題に複数の証明方法が見つかることもあります。
+
+全16問の証明欄は空欄から始まります。1〜5問目には、必要に応じて手順を一つずつ確認できるヒントがあります。6〜16問目では、証明の方針を考えるための手がかりを開けます。証明を書き終えたら、なぜその方法を選んだか、自分の言葉で振り返ってみましょう。
+"
+
+Conclusion "第14回の総合演習をクリアしました。命題の形と使える仮定を確認し、問題に合わせて証明方法を選び、第I巻で学んだ技法を組み合わせました。"

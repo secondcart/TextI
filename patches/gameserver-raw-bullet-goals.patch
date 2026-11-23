@@ -1,0 +1,99 @@
+diff --git a/GameServer/CheckProof/CheckProof.lean b/GameServer/CheckProof/CheckProof.lean
+index d2766eae..33034bfb 100644
+--- a/GameServer/CheckProof/CheckProof.lean
++++ b/GameServer/CheckProof/CheckProof.lean
+@@ -74,11 +74,34 @@ def checkProof (p : CheckProofParams) : RequestM (RequestTask CheckResult) := do
+           res := res.push (text.positions[last]!, tactic)
+         return res
+ 
++      let goalsAt (pos : String.Pos.Raw) (includeHints : Bool) : HoverM (Array CheckGoal) := do
++        let some snap := snaps.find? (·.endPos >= pos) | return #[]
++        let mut goals : Array CheckGoal := #[]
++        for { ctxInfo := ci, tacticInfo := ti, useAfter, .. } in snap.infoTree.goalsAt? text pos do
++          let ci := { ci with mctx := if useAfter then ti.mctxAfter else ti.mctxBefore }
++          let goalMVars := if useAfter then ti.goalsAfter else ti.goalsBefore
++          let interactiveGoals ← ci.runMetaM {} do
++            let level ← if includeHints then do
++                let some level ← getLevel? levelId
++                  | throwError "Level not found: {levelId.world} {levelId.level}"
++                pure (some level)
++              else pure none
++            goalMVars.toArray.mapM fun goal => do
++              let interactiveGoal ← goalToInteractive goal
++              let hints ← level.mapM (findHints goal)
++              return (interactiveGoal, hints.getD #[])
++          for (goal, hints) in interactiveGoals do
++            let goal ← if p.hovers then CheckGoal.ofInteractiveWithHovers goal hints
++              else pure (CheckGoal.ofInteractive goal hints)
++            goals := goals.push goal
++        return goals
++
+       let mut steps : Array CheckStep := #[]
+       let mut hoverTable : HoverTable := {}
+       let mut prevLspPos : Lsp.Position := ⟨p.proofStartLine, 0⟩
+       for ((pos, tactic), i) in stepPositions.zipIdx do
+         let lspPos := text.utf8PosToLspPos pos
++        let firstLine := prevLspPos.line
+         let isLast := i + 1 == stepPositions.size
+         -- the last step also gets everything after the last tactic, e.g. unsolved goals
+         let mut stepDiags := diags.filter fun (d : InteractiveDiagnostic) =>
+@@ -88,28 +111,28 @@ def checkProof (p : CheckProofParams) : RequestM (RequestTask CheckResult) := do
+             { d with range := ⟨lspPos, lspPos⟩ }
+         prevLspPos := lspPos
+ 
+-        let mut goals : Array CheckGoal := #[]
+-        if let some snap := snaps.find? (·.endPos >= pos) then
+-          for { ctxInfo := ci, tacticInfo := ti, useAfter, .. } in snap.infoTree.goalsAt? text pos do
+-            let ci := { ci with mctx := if useAfter then ti.mctxAfter else ti.mctxBefore }
+-            let goalMVars := if useAfter then ti.goalsAfter else ti.goalsBefore
+-            let interactiveGoals ← ci.runMetaM {} do
+-              let some level ← getLevel? levelId
+-                | throwError "Level not found: {levelId.world} {levelId.level}"
+-              goalMVars.toArray.mapM fun goal => do
+-                return (← goalToInteractive goal, ← findHints goal level)
+-            for (goal, hints) in interactiveGoals do
+-              if p.hovers then
+-                let (checkGoal, table) ←
+-                  (CheckGoal.ofInteractiveWithHovers goal hints).run hoverTable
+-                hoverTable := table
+-                goals := goals.push checkGoal
+-              else
+-                goals := goals.push (CheckGoal.ofInteractive goal hints)
++        let (goals, table) ← (goalsAt pos true).run hoverTable
++        hoverTable := table
++
++        let mut lineGoals := #[]
++        if tactic.startsWith "·" || tactic.startsWith "." then
++          -- The next line at column zero is outside the bullet. At the preceding
++          -- line's end, the info tree still has the local goals and hypotheses.
++          let stop := if stepDiags.any (·.severity? == some .error) then lspPos.line
++            else lspPos.line - 1
++          for line in [firstLine : stop] do
++            let start := text.positions[line]!
++            let source := Substring.Raw.toString ⟨text.source, start, text.positions[line + 1]!⟩
++            if source.trimAscii.isEmpty then continue
++            let endPos := ⟨start.byteIdx + source.trimAsciiEnd.toString.utf8ByteSize⟩
++            let (focusedGoals, table) ← (goalsAt endPos false).run hoverTable
++            hoverTable := table
++            lineGoals := lineGoals.push (if focusedGoals.isEmpty then none else some focusedGoals)
+ 
+         steps := steps.push {
+           tactic
+           goals
++          lineGoals
+           diagnostics := stepDiags.map (CheckDiagnostic.ofInteractive p.proofStartLine) }
+ 
+       return {
+diff --git a/GameServer/CheckProof/CheckResult.lean b/GameServer/CheckProof/CheckResult.lean
+index 4ab2eaac..f8468eee 100644
+--- a/GameServer/CheckProof/CheckResult.lean
++++ b/GameServer/CheckProof/CheckResult.lean
+@@ -74,6 +74,8 @@ structure CheckStep where
+   /-- The goals after this step. -/
+   goals : Array CheckGoal
+   diagnostics : Array CheckDiagnostic
++  /-- Focused goals at the ends of nonempty lines inside a bullet step. -/
++  lineGoals : Array (Option (Array CheckGoal)) := #[]
+   deriving FromJson, ToJson
+ 
+ structure CheckResult where

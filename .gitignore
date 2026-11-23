@@ -1,0 +1,6 @@
+.DS_Store
+
+# Lean
+**/.lake
+**/.i18n/**/*.mo
+/.i18n/ja/Game.pot

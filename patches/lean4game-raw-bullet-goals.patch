@@ -1,0 +1,106 @@
+diff --git a/client/src/Masks/Raw/Raw.tsx b/client/src/Masks/Raw/Raw.tsx
+--- a/client/src/Masks/Raw/Raw.tsx
++++ b/client/src/Masks/Raw/Raw.tsx
+@@ -35,8 +35,8 @@
+     .filter(Boolean)
+ }
+ 
+-/** Lean reports one goal state per checked step, which can span more than one line. */
+-function goalStepAtCaret(
++/** Find the latest checked state at the caret, including states inside a bullet. */
++function goalAtCaret(
+   steps: ApiProofStep[],
+   text: string,
+   caret: number | null,
+@@ -44,23 +44,35 @@
+   const lines = nonemptyLines(text)
+   const beforeCaret =
+     caret === null ? lines : nonemptyLines(text.slice(0, caret))
+-  let stepIndex = 0
+-  let nextLine = 0
+-  for (const step of steps.slice(1)) {
++  let state = { key: '0', goals: steps[0]?.goals }
++  let startLine = 0
++  for (const [i, step] of steps.slice(1).entries()) {
+     const checkedLines = nonemptyLines(step.tactic)
+-    // Match the complete editor lines too, so an old result cannot match a partial edit.
+-    const checkedBeforeCaret = checkedLines.every((line, i) => {
+-      const offset = nextLine + i
++    const firstLine = lines[startLine] ?? ''
++    const indent = firstLine.length - firstLine.trimStart().length
++    // Match complete editor lines and their relative indentation against the checked proof.
++    const firstMismatch = checkedLines.findIndex((line, j) => {
++      const offset = startLine + j
+       return (
+-        lines[offset] === beforeCaret[offset] &&
+-        lines[offset]?.trimStart() === line.trimStart()
++        lines[offset] !== beforeCaret[offset] ||
++        lines[offset]?.slice(indent) !== line
+       )
+     })
+-    if (!checkedBeforeCaret || hasError(step)) break
+-    stepIndex++
+-    nextLine += checkedLines.length
++    if (firstMismatch === -1 && !hasError(step)) {
++      state = { key: String(i + 1), goals: step.goals }
++      startLine += checkedLines.length
++      continue
++    }
++
++    const matchedLines =
++      firstMismatch === -1 ? checkedLines.length : firstMismatch
++    const focused = step.lineGoals?.slice(0, matchedLines)
++    const line = focused?.findLastIndex(goals => goals !== null) ?? -1
++    const goals = focused?.[line]
++    if (goals) return { key: `${i + 1}:${line}`, goals }
++    break
+   }
+-  return stepIndex
++  return state
+ }
+ 
+ /**
+@@ -100,9 +112,7 @@
+     if (!sameProof(newProof, proof)) setProof(newProof)
+   }
+   const abbreviations = useAbbreviations(textareaRef, text, onChange)
+-  const steps = result?.steps ?? []
+-  const goalStep = goalStepAtCaret(steps, text, caret)
+-  const goals = steps[goalStep]?.goals
++  const { key: goalKey, goals } = goalAtCaret(result?.steps ?? [], text, caret)
+ 
+   return (
+     <div className="relative h-full">
+@@ -173,7 +183,7 @@
+               )}
+             >
+               <HoverProvider
+-                key={goalStep}
++                key={goalKey}
+                 hovers={result?.hovers ?? []}
+                 hoverDocs={result?.hoverDocs ?? []}
+               >
+diff --git a/client/src/api.ts b/client/src/api.ts
+--- a/client/src/api.ts
++++ b/client/src/api.ts
+@@ -65,6 +65,8 @@
+   /** the goals after this step */
+   goals: ApiGoal[]
+   diagnostics: ApiDiagnostic[]
++  /** focused goals at the ends of nonempty lines inside a bullet step */
++  lineGoals?: (ApiGoal[] | null)[]
+ }
+ 
+ export interface ApiGoal {
+diff --git a/server/src/api.ts b/server/src/api.ts
+--- a/server/src/api.ts
++++ b/server/src/api.ts
+@@ -65,6 +65,8 @@
+   /** the goals after this step */
+   goals: ApiGoal[]
+   diagnostics: ApiDiagnostic[]
++  /** focused goals at the ends of nonempty lines inside a bullet step */
++  lineGoals?: (ApiGoal[] | null)[]
+ }
+ 
+ export interface ApiGoal {

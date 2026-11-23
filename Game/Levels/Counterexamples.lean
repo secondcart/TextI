@@ -1,0 +1,35 @@
+import Game.Levels.Counterexamples.L01_PrimeTwoNotOddContradiction
+import Game.Levels.Counterexamples.L02_PrimeTwoCounterexample
+import Game.Levels.Counterexamples.L03_FiniteChecks
+import Game.Levels.Counterexamples.L03_PrimePolynomialAtForty
+import Game.Levels.Counterexamples.L04_PrimePolynomialCounterexample
+import Game.Levels.Counterexamples.L05_NonnegativeSquareInjective
+import Game.Levels.Counterexamples.L06_SquareNegationEquality
+import Game.Levels.Counterexamples.L07_EvenSquareConverse
+import Game.Levels.Counterexamples.L09_PositiveSquareThreeAtMostOne
+import Game.Levels.Counterexamples.L08_PositiveSquareThreeUnique
+import Game.Levels.Counterexamples.L09_SquaresCounterexample
+import Game.Levels.Counterexamples.L10_DivisibilityCounterexample
+import Game.Levels.Counterexamples.L11_ContinuousNoMaximum
+import Game.Levels.Counterexamples.L12_SquaredInequalityCounterexample
+
+World "Counterexamples"
+Title "反例と「証明になっていない」の見分け方"
+
+Introduction "
+第10回では、全称命題の反例を探し、議論のどの行に根拠が足りないか調べます。反例は、仮定を満たしながら結論を破る一つの例です。たとえある議論に誤りがあっても、命題自体の真偽は別に確かめます。
+
+証明を読むときは、次の七つを確認しましょう。
+
+- 仮定がすべて使える形でそろっていますか。
+- 途中で示した命題は、求められている結論と同じですか。
+- 計算を逆にたどるとき、その向きにも根拠がありますか。
+- 含意の向きを入れ替えたとき、逆向きも証明していますか。
+- いくつかの値での確認だけで、すべての値について言い切っていませんか。
+- 場合分けをしたとき、可能な場合をすべて扱っていますか。
+- 「ただ一つ」と言うとき、存在と一意性の両方を示していますか。
+
+前半は Chat で議論を一行ずつ読み解きます。後半の反例では、条件を破る値を自分で考え、必要なときにヒントを開きましょう。
+"
+
+Conclusion "第10回をクリアしました。仮定を満たして結論を破る例を示し、全称命題を否定しました。証明するときは、含意の向きや、存在と一意性の両方が求められているかを確かめましょう。"

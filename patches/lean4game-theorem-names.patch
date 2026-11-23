@@ -1,0 +1,102 @@
+diff --git a/client/src/Inventory/Documentation.tsx b/client/src/Inventory/Documentation.tsx
+index b02d1662..8afc4d84 100644
+--- a/client/src/Inventory/Documentation.tsx
++++ b/client/src/Inventory/Documentation.tsx
+@@ -16,6 +16,7 @@ import {
+   closeDocAtom,
+   docAtomFamily,
+   inventoryAtom,
++  InventoryTab,
+   inventoryTabAtom,
+ } from './inventory-atoms'
+ 
+@@ -37,6 +38,7 @@ export function Documentation({ tile }: { tile: ApiInventoryTile }) {
+     gameInfo?.settings?.allowEmptyTranslations,
+   )
+   const tab = useAtomValue(inventoryTabAtom)
++  const isTheorem = tab === InventoryTab.theorem
+   const { data: doc } = useAtomValue(docAtomFamily([tab, tile.name]))
+   const difficulty = useAtomValue(difficultyAtom)
+   const addToInventory = useSetAtom(inventoryAtom)
+@@ -68,7 +70,7 @@ export function Documentation({ tile }: { tile: ApiInventoryTile }) {
+       >
+         <FontAwesomeIcon icon={faXmark} />
+       </button>
+-      <h1 className="mt-2 mb-1 text-2xl font-black text-(--text-h)">
++      <h1 className="mt-2 mb-1 text-2xl font-black wrap-break-word text-(--text-h)">
+         {/* with the medium rules, locked items can be unlocked by hand */}
+         {locked &&
+           (difficulty === 1 ? (
+@@ -93,8 +95,11 @@ export function Documentation({ tile }: { tile: ApiInventoryTile }) {
+               <span className="sr-only">{t('inventory.notUnlocked')}</span>
+             </span>
+           ))}
+-        {tile.displayName}
++        {isTheorem ? <code>{tile.name}</code> : tile.displayName}
+       </h1>
++      {isTheorem && tile.displayName && tile.displayName !== tile.name && (
++        <p className="mb-2">{tile.displayName}</p>
++      )}
+       {doc?.statement && (
+         <p className="mb-2">
+           <code className="text-sm">{doc.statement}</code>
+diff --git a/client/src/Inventory/Inventory.tsx b/client/src/Inventory/Inventory.tsx
+index cf21da37..f50297bb 100644
+--- a/client/src/Inventory/Inventory.tsx
++++ b/client/src/Inventory/Inventory.tsx
+@@ -138,11 +138,13 @@ function InventoryList() {
+   const recentTiles = useAtomValue(inventoryCurrentTabRecentTilesAtom)
+   const difficulty = useAtomValue(difficultyAtom)
+   const isTheorem = tab === InventoryTab.theorem
++  const labelOf = (tile: ApiInventoryTile) =>
++    isTheorem ? tile.name : tile.displayName
+   const sorted = tiles.toSorted(
+     // theorems are sorted `available > disabled > locked`, then alphabetically
+     (x, y) =>
+       (isTheorem && (+x.locked - +y.locked || +x.disabled - +y.disabled)) ||
+-      x.displayName.localeCompare(y.displayName),
++      labelOf(x).localeCompare(labelOf(y)),
+   )
+   return (
+     <div
+@@ -157,6 +159,7 @@ function InventoryList() {
+         <InventoryItem
+           key={`${tile.category}-${tile.name}`}
+           tile={tile}
++          label={labelOf(tile)}
+           recent={recentTiles.some(it => it.name === tile.name)}
+           // on the easiest difficulty, everything can be used
+           enableAll={difficulty === 0}
+@@ -172,10 +175,12 @@ function InventoryList() {
+  */
+ function InventoryItem({
+   tile,
++  label,
+   recent,
+   enableAll,
+ }: {
+   tile: ApiInventoryTile
++  label: string
+   recent: boolean
+   enableAll: boolean
+ }) {
+@@ -216,7 +221,7 @@ function InventoryItem({
+         {!locked && tile.disabled && (
+           <FontAwesomeIcon icon={faBan} className="mr-1" />
+         )}
+-        {tile.displayName}
++        {label}
+       </button>
+       {insertable && (
+         <button
+@@ -226,8 +231,8 @@ function InventoryItem({
+             'mr-1 flex h-6 min-w-6 shrink-0 cursor-pointer items-center justify-center',
+             'rounded border border-(--text) text-xs text-gray-400 hover:text-primary',
+           )}
+-          title={t('inventory.insert', { name: tile.displayName })}
+-          aria-label={t('inventory.insert', { name: tile.displayName })}
++          title={t('inventory.insert', { name: label })}
++          aria-label={t('inventory.insert', { name: label })}
+           onClick={() =>
+             insert(
+               isTactic

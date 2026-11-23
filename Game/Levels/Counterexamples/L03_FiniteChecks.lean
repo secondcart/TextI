@@ -1,0 +1,40 @@
+import Game.Doc.Counterexamples
+import Game.Mathlib.ContradictionIrrationality
+
+World "Counterexamples"
+Level 3
+Title "いくつかの値で確かめた範囲を読む"
+
+Introduction "
+### 有限個の確認と全称命題
+> **議論**　n = 1, 2, 3, 4 で n² + n + 41 が素数だった。だから、すべての自然数でこの式は素数になる。
+
+この計算で確かめた範囲は `1 ≤ n → n ≤ 4 → …` と書けます。まず1から4までの値を確かめ、次の問題で範囲の外にある値を調べます。
+"
+
+/-- 1から4までの自然数について、式の値が素数になることを確かめてください。 -/
+Statement : ∀ n : ℕ, 1 ≤ n → n ≤ 4 → Nat.Prime (n ^ 2 + n + 41) := by
+  Hint "`intro n hlo hhi` で自然数と範囲の二つの条件を受け取ります。"
+  intro n hlo hhi
+  Hint "この範囲にある自然数は四つです。次の二行の `have` は、Typewriter では Ctrl+Enter で改行してまとめて入力できます。
+
+```lean
+have hc : {n} = 1 ∨ {n} = 2 ∨ {n} = 3 ∨ {n} = 4 := by
+  omega
+```"
+  have hc : n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 := by
+    omega
+  Hint "`rcases {hc} with h | h | h | h` で、確認する四つの場合に分けます。各場合で `rw [h]` と `decide` を使い、具体的な値が素数であることを確かめます。"
+  rcases hc with h | h | h | h
+  · rw [h]
+    decide
+  · rw [h]
+    decide
+  · rw [h]
+    decide
+  · rw [h]
+    decide
+
+NewTactic decide
+
+Conclusion "四つの場合をすべて調べました。全称命題を示すには、1より小さい値や4より大きい値についても根拠が必要です。"
