@@ -32,7 +32,7 @@ Statement (x : ℝ) (hx : 0 < x) :
       have hd : (x - 1) ^ 2 / x = 0 := by linarith only [heq]
       have hs : (x - 1) ^ 2 = 0 := by
         field_simp [hx0] at hd
-        exact hd
+        simpa only [mul_zero] using hd
       rw [pow_two] at hs
       rcases mul_eq_zero.mp hs with h | h
       · linarith only [h]

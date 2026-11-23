@@ -1,0 +1,21 @@
+TextI 第1回前の事前修正キット（2026-11-23）
+
+内容：
+- TextI_Game.lean.new：Game.leanの修正版（文章・タイトルのみ変更）
+- README_冒頭差し替え案.md：READMEの冒頭を更新する原稿
+- 教材執筆方針.md：以後の各回に共通する編集基準
+- apply_texti_edits.py：ローカルの元ファイルを安全にバックアップして編集するスクリプト
+
+適用方法（Windows PowerShell / WSL2）：
+1. まずTextIのローカルプロジェクトをコピーまたはgitでコミットしておく。
+2. このZIPの中身をTextIプロジェクトのルートへすべてコピーする。
+3. プロジェクトのルートで、次を実行する。
+   python apply_texti_edits.py
+   ※ 環境によっては python3 apply_texti_edits.py
+4. Game.lean / README.md / Game/Doc/Tactics.lean / docs/教材執筆方針.md の変更を確認する。
+5. Lean環境の入ったターミナルで lake build を実行し、ゲーム画面を再読み込みする。
+6. 問題がなければ git add Game.lean README.md Game/Doc/Tactics.lean docs/教材執筆方針.md && git commit -m "Polish game introduction and learning guidance" を実行する。
+
+対象のGitHub公開版が変更された場合、スクリプトは安全のため中止します。
+ステージの命題・証明・ID・順序・依存関係は変更しません。
+実際のLeanビルド／ブラウザ動作はこの環境では未検証です。

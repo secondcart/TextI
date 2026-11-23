@@ -25,7 +25,8 @@ Statement (x : ℝ) :
     intro h₂
     Hint (hidden := true) "二つの式が有理数なら、`exists_rat_of_not_irrational` でそれぞれを有理数として表せます。差を取ると何が残るでしょうか。"
     obtain ⟨p, hp⟩ := exists_rat_of_not_irrational h₁
-    obtain ⟨q, hq⟩ := exists_rat_of_not_irrational h₂
+    obtain ⟨q, hq0⟩ := h₂
+    have hq : x - Real.sqrt 2 = (q : ℝ) := hq0.symm
     Hint (hidden := true) "等式 `{hp}` と `{hq}` を引き算すると `Real.sqrt 2` を有理数 `({p} - {q}) / 2` として表せます。`push_cast` で実数への変換が引き算と割り算の内側に移り、計算した等式が使えます。"
     have hsqrt : Real.sqrt 2 = (((p - q) / 2 : ℚ) : ℝ) := by
       push_cast

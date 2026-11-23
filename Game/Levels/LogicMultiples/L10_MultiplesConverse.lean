@@ -22,4 +22,6 @@ Statement : ¬ (∀ n : ℤ, MultipleOf 5 n → MultipleOf 10 n) := by
   Hint (hidden := true) "`{hd}` は10が5を割り切るという主張です。この数値の命題を計算で確かめましょう。"
   norm_num at hd
 
+NewTactic «have»
+
 Conclusion "5は `5 * 1` なので5の倍数です。10で割ると余りが5なので、10の倍数ではありません。この一つの整数で逆の主張を否定できました。"
