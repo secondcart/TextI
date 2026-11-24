@@ -7,17 +7,26 @@ Title "二つの量化記号を外側から読む"
 Introduction "
 `R : ℝ → ℝ → Prop` は、実数の組 `x` と `y` について `R x y` という命題を作る条件です。例えば、`x + y = 0` がこの形です。実数 `x` が一つあり、それに対してどの `y` も `R x y` を満たさないと仮定します。
 
-`∀ x, ∃ y, R x y` を否定するには、外側の `∀ x` から始めます。指定した `x` でその仮定を使い、次に残る `∃ y` から `y` とその条件を取り出します。
+`∀ x, ∃ y, R x y` を否定するには、その全称命題が成り立つと仮定し、**反例に相当する `x`** に当てはめます。すると `R x y` を満たす `y` が存在するはずですが、左側の仮定は「どんな `y` についても `¬ R x y`」なので矛盾します。
+
+この問題は `(∃ x, ∀ y, ¬ R x y) → ¬ (∀ x, ∃ y, R x y)` という**一方向**だけを証明します。否定を含む量化記号の同値を何でも自動的に使ってよい、という問題ではありません。
 "
 
 /-- どの実数 `y` も条件 `R x y` を満たさないような実数 `x` があれば、`∀ x, ∃ y, R x y` は偽だと示してください。 -/
 Statement (R : ℝ → ℝ → Prop) :
     (∃ x, ∀ y, ¬ R x y) → ¬ (∀ x, ∃ y, R x y) := by
-  Hint (hidden := true) "左の仮定から一つの `x` を受け取り、右を否定するために、仮定した全称命題をその `x` に適用しましょう。"
+  Hint (hidden := true) "まず左の存在命題と、右を否定するための全称命題をそれぞれ仮定し、`rcases` で反例となる `x` を取り出しましょう。"
   intro h hall
   rcases h with ⟨x, hx⟩
-  rcases hall x with ⟨y, hy⟩
-  Hint (hidden := true) "二つ目の量化記号を処理して、`{hy}` と食い違う証明を得られるはずです。"
-  exact hx y hy
+  Hint (hidden := true) "`have he : ∃ y, R {x} y := by` を置き、`apply {hall}` で `x` に対する存在命題を導きましょう。"
+  have he : ∃ y, R x y := by
+    apply hall
+  rcases he with ⟨y, hy⟩
+  Hint (hidden := true) "`{hx}` はすべての `y` について `¬ R {x} y` です。`have hnot : ¬ R {x} {y} := by` と置き、`apply {hx}` で証明しましょう。"
+  have hnot : ¬ R x y := by
+    apply hx
+  Hint (hidden := true) "`{hnot}` と `{hy}` は矛盾します。`apply {hnot}` の後、`exact {hy}` で証明を閉じましょう。"
+  apply hnot
+  exact hy
 
-Conclusion "外側で一つの実数を選び、内側でその実数に合うとされた値を取り出しました。各量化記号に一段ずつ対応させて矛盾を導きました。"
+Conclusion "反例の `x` を取り出す → 全称命題をその `x` に当てはめる → 得られた `y` について `R x y` と `¬ R x y` をそろえる、という流れです。量化記号を外側から一段ずつ扱うと、長い命題でも見通しを立てられます。"
