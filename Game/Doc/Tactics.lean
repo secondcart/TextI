@@ -36,5 +36,15 @@ TacticDoc right
 /-- `apply h` は、`h` の結論がいまのゴールになるときに使います。`h` を使うために必要な前提が、新しいゴールになります。 -/
 TacticDoc apply
 
+/-- `contradiction` は、仮定に `hp : P` と `hnp : ¬ P` のような明らかな矛盾があれば、それを見つけて現在のゴールを閉じます。例えば `intro hp` の後で、この2つの仮定がそろっていれば使えます。 -/
+TacticDoc contradiction
+
 /-- `exfalso` はゴールを `False` に切り替えます。仮定から矛盾を示せれば、その場合のゴールが閉じます。 -/
 TacticDoc exfalso
+
+/-- `have h : P := by ...` は、証明の途中で命題 `P` を示し、その証明に `h` という名前を付けます。以後は `h` を仮定のように使えます。 -/
+TacticDoc «have»
+
+/-- `omega` は整数の足し算や定数倍を含む等式・不等式を自動的に調べます。例えば `hk : 5 = 10 * k`（`k : ℤ`）という仮定があれば、整数では成立しない等式として矛盾を示せます。 -/
+TacticDoc omega
+

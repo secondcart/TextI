@@ -47,6 +47,7 @@ Ubuntu では `sudo apt update` と `sudo apt install -y git curl` を実行し�
      Mathlib.Data.Set.Basic Mathlib.Tactic.FieldSimp Mathlib.Tactic.NormNum.BigOperators \
      Mathlib.Topology.Continuous Mathlib.Topology.MetricSpace.Pseudo.Defs
    git -C .lake/packages/GameServer apply "$PWD/patches/gameserver-raw-bullet-goals.patch"
+   git -C .lake/packages/GameServer apply "$PWD/patches/gameserver-raw-nested-goals.patch"
    lake build
    lake build GameServer
    ```
@@ -63,6 +64,7 @@ Ubuntu では `sudo apt update` と `sudo apt install -y git curl` を実行し�
    git apply ../even_game/patches/lean4game-raw-unicode.patch
    git apply ../even_game/patches/lean4game-raw-caret.patch
    git apply ../even_game/patches/lean4game-raw-bullet-goals.patch
+   git apply ../even_game/patches/lean4game-raw-nested-goals.patch
    git apply ../even_game/patches/lean4game-theorem-names.patch
    CYPRESS_INSTALL_BINARY=0 npm ci
    npm run build:client
@@ -81,7 +83,7 @@ Chat の説明を読みながら、`Typewriter` の証明欄に `by` の後に�
 
 `Theorems` の一覧には、`pow_two` のように証明で使う Lean の名前が表示されます。名前をクリックすると、日本語の説明と定理の型を確認できます。
 
-`Raw code` では複数行の証明をまとめて編集できます。カーソルを動かすと、その位置までに終わったタクティクのゴールと仮定が `Active Goal` に表示されます。たとえば2行目の先頭では、1行目の実行後の状態が表示されます。`·` でゴールごとに証明を分けた場合も、`· intro h` の直後や、字下げして続きを書いた行の末尾で、そのゴールと現在の仮定を確認できます。Lean の診断はゴールの下に表示されます。
+`Raw code` では複数行の証明をまとめて編集できます。カーソルを動かすと、その位置のゴールと仮定が `Active Goal` に表示されます。`have … := by` の内側では補題のゴールを確認できます。字下げした空行でも内側の状態が表示され、字下げを戻すと外側の証明に切り替わります。`·` で分けた場合も、各場合のゴールと仮定を確認できます。Lean の診断はゴールの下に表示されます。
 
 Raw code でも Typewriter と同じ記号入力を使えます。たとえば `\<>` と打つと `⟨⟩` が入り、カーソルが括弧の間に移動します。
 

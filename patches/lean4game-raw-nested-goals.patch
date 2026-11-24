@@ -1,0 +1,131 @@
+diff --git a/client/src/Masks/Raw/Raw.tsx b/client/src/Masks/Raw/Raw.tsx
+--- a/client/src/Masks/Raw/Raw.tsx
++++ b/client/src/Masks/Raw/Raw.tsx
+@@ -35,42 +35,76 @@
+     .filter(Boolean)
+ }
+ 
+-/** Find the latest checked state at the caret, including states inside a bullet. */
++/** Find the latest checked state at the caret, including states in nested proofs. */
+ function goalAtCaret(
+   steps: ApiProofStep[],
+   text: string,
+   caret: number | null,
+ ) {
+-  const lines = nonemptyLines(text)
+-  const beforeCaret =
+-    caret === null ? lines : nonemptyLines(text.slice(0, caret))
++  const sourceLines = text.split('\n')
++  const lines = sourceLines.flatMap((line, number) => {
++    const code = line.trimEnd()
++    return code ? [{ number, code }] : []
++  })
++  const prefix = caret === null ? null : text.slice(0, caret).split('\n')
++  const caretLine = prefix ? prefix.length - 1 : sourceLines.length
++  const caretColumn = prefix?.at(-1)?.length ?? 0
+   let state = { key: '0', goals: steps[0]?.goals }
+   let startLine = 0
+   for (const [i, step] of steps.slice(1).entries()) {
+     const checkedLines = nonemptyLines(step.tactic)
+-    const firstLine = lines[startLine] ?? ''
++    const firstLine = lines[startLine]?.code ?? ''
+     const indent = firstLine.length - firstLine.trimStart().length
+     // Match complete editor lines and their relative indentation against the checked proof.
+-    const firstMismatch = checkedLines.findIndex((line, j) => {
+-      const offset = startLine + j
++    const firstUnfinished = checkedLines.findIndex((line, j) => {
++      const editorLine = lines[startLine + j]
+       return (
+-        lines[offset] !== beforeCaret[offset] ||
+-        lines[offset]?.slice(indent) !== line
++        editorLine?.code.slice(indent) !== line ||
++        editorLine.number > caretLine ||
++        (editorLine.number === caretLine && caretColumn < editorLine.code.length)
+       )
+     })
+-    if (firstMismatch === -1 && !hasError(step)) {
+-      state = { key: String(i + 1), goals: step.goals }
+-      startLine += checkedLines.length
+-      continue
+-    }
+-
+     const matchedLines =
+-      firstMismatch === -1 ? checkedLines.length : firstMismatch
+-    const focused = step.lineGoals?.slice(0, matchedLines)
+-    const line = focused?.findLastIndex(goals => goals !== null) ?? -1
+-    const goals = focused?.[line]
+-    if (goals) return { key: `${i + 1}:${line}`, goals }
+-    break
++      firstUnfinished === -1 ? checkedLines.length : firstUnfinished
++    const next = lines[startLine + matchedLines]
++    if (
++      next?.number === caretLine &&
++      next.code.slice(indent) === checkedLines[matchedLines]
++    ) {
++      const goals = step.lineBeforeGoals?.[matchedLines]
++      if (goals != null) return { key: `${i + 1}:before:${matchedLines}`, goals }
++    }
++
++    const stepFinished = firstUnfinished === -1 && !hasError(step)
++    const last = matchedLines > 0 ? lines[startLine + matchedLines - 1] : undefined
++    const onInnerLine = matchedLines > 1 && last?.number === caretLine
++    const caretSourceLine = sourceLines[caretLine]
++    const onIndentedBlank =
++      caretColumn > indent &&
++      caretSourceLine?.trim() === '' &&
++      (next === undefined || next.number > caretLine)
++    if (
++      !stepFinished &&
++      firstUnfinished === -1 &&
++      last &&
++      caretLine > last.number &&
++      caretSourceLine !== undefined
++    ) {
++      const caretIndent = caretSourceLine.trim()
++        ? caretSourceLine.length - caretSourceLine.trimStart().length
++        : caretColumn
++      // An unfinished nested proof has not added its result to the outer context.
++      if (caretIndent <= indent) break
++    }
++    if (!stepFinished || onInnerLine || onIndentedBlank) {
++      const focused = step.lineGoals?.slice(0, matchedLines)
++      const line = focused?.findLastIndex(goals => goals != null) ?? -1
++      const goals = focused?.[line]
++      if (goals != null) return { key: `${i + 1}:after:${line}`, goals }
++    }
++    if (!stepFinished) break
++    state = { key: String(i + 1), goals: step.goals }
++    startLine += checkedLines.length
+   }
+   return state
+ }
+diff --git a/client/src/api.ts b/client/src/api.ts
+--- a/client/src/api.ts
++++ b/client/src/api.ts
+@@ -65,8 +65,10 @@
+   /** the goals after this step */
+   goals: ApiGoal[]
+   diagnostics: ApiDiagnostic[]
+-  /** focused goals at the ends of nonempty lines inside a bullet step */
++  /** goals at the ends of nonempty lines of a nested proof step */
+   lineGoals?: (ApiGoal[] | null)[]
++  /** goals at the first tokens of the same nonempty lines */
++  lineBeforeGoals?: (ApiGoal[] | null)[]
+ }
+ 
+ export interface ApiGoal {
+diff --git a/server/src/api.ts b/server/src/api.ts
+--- a/server/src/api.ts
++++ b/server/src/api.ts
+@@ -65,8 +65,10 @@
+   /** the goals after this step */
+   goals: ApiGoal[]
+   diagnostics: ApiDiagnostic[]
+-  /** focused goals at the ends of nonempty lines inside a bullet step */
++  /** goals at the ends of nonempty lines of a nested proof step */
+   lineGoals?: (ApiGoal[] | null)[]
++  /** goals at the first tokens of the same nonempty lines */
++  lineBeforeGoals?: (ApiGoal[] | null)[]
+ }
+ 
+ export interface ApiGoal {

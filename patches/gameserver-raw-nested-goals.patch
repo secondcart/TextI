@@ -1,0 +1,80 @@
+diff --git a/GameServer/CheckProof/CheckProof.lean b/GameServer/CheckProof/CheckProof.lean
+--- a/GameServer/CheckProof/CheckProof.lean
++++ b/GameServer/CheckProof/CheckProof.lean
+@@ -74,10 +74,12 @@
+           res := res.push (text.positions[last]!, tactic)
+         return res
+ 
+-      let goalsAt (pos : String.Pos.Raw) (includeHints : Bool) : HoverM (Array CheckGoal) := do
+-        let some snap := snaps.find? (·.endPos >= pos) | return #[]
++      let goalsAt (pos : String.Pos.Raw) (includeHints : Bool) : HoverM (Option (Array CheckGoal)) := do
++        let some snap := snaps.find? (·.endPos >= pos) | return none
++        let infos := snap.infoTree.goalsAt? text pos
++        if infos.isEmpty then return none
+         let mut goals : Array CheckGoal := #[]
+-        for { ctxInfo := ci, tacticInfo := ti, useAfter, .. } in snap.infoTree.goalsAt? text pos do
++        for { ctxInfo := ci, tacticInfo := ti, useAfter, .. } in infos do
+           let ci := { ci with mctx := if useAfter then ti.mctxAfter else ti.mctxBefore }
+           let goalMVars := if useAfter then ti.goalsAfter else ti.goalsBefore
+           let interactiveGoals ← ci.runMetaM {} do
+@@ -94,7 +96,7 @@
+             let goal ← if p.hovers then CheckGoal.ofInteractiveWithHovers goal hints
+               else pure (CheckGoal.ofInteractive goal hints)
+             goals := goals.push goal
+-        return goals
++        return some goals
+ 
+       let mut steps : Array CheckStep := #[]
+       let mut hoverTable : HoverTable := {}
+@@ -114,24 +116,29 @@
+         let (goals, table) ← (goalsAt pos true).run hoverTable
+         hoverTable := table
+ 
++        let mut lineBeforeGoals := #[]
+         let mut lineGoals := #[]
+-        if tactic.startsWith "·" || tactic.startsWith "." then
+-          -- The next line at column zero is outside the bullet. At the preceding
+-          -- line's end, the info tree still has the local goals and hypotheses.
+-          let stop := if stepDiags.any (·.severity? == some .error) then lspPos.line
+-            else lspPos.line - 1
+-          for line in [firstLine : stop] do
++        -- Keep both boundaries of each nonempty line in a compound step. In
++        -- particular, a final line may still be inside a nested proof.
++        if tactic.contains '\n' || tactic.startsWith "·" || tactic.startsWith "." ||
++            tactic.endsWith "by" then
++          for line in [firstLine : lspPos.line] do
+             let start := text.positions[line]!
+             let source := Substring.Raw.toString ⟨text.source, start, text.positions[line + 1]!⟩
+             if source.trimAscii.isEmpty then continue
++            let startPos := ⟨start.byteIdx + source.utf8ByteSize - source.trimAsciiStart.toString.utf8ByteSize⟩
+             let endPos := ⟨start.byteIdx + source.trimAsciiEnd.toString.utf8ByteSize⟩
++            let (beforeGoals, table) ← (goalsAt startPos false).run hoverTable
++            hoverTable := table
+             let (focusedGoals, table) ← (goalsAt endPos false).run hoverTable
+             hoverTable := table
+-            lineGoals := lineGoals.push (if focusedGoals.isEmpty then none else some focusedGoals)
++            lineBeforeGoals := lineBeforeGoals.push beforeGoals
++            lineGoals := lineGoals.push focusedGoals
+ 
+         steps := steps.push {
+           tactic
+-          goals
++          goals := goals.getD #[]
++          lineBeforeGoals
+           lineGoals
+           diagnostics := stepDiags.map (CheckDiagnostic.ofInteractive p.proofStartLine) }
+ 
+diff --git a/GameServer/CheckProof/CheckResult.lean b/GameServer/CheckProof/CheckResult.lean
+--- a/GameServer/CheckProof/CheckResult.lean
++++ b/GameServer/CheckProof/CheckResult.lean
+@@ -74,7 +74,9 @@
+   /-- The goals after this step. -/
+   goals : Array CheckGoal
+   diagnostics : Array CheckDiagnostic
+-  /-- Focused goals at the ends of nonempty lines inside a bullet step. -/
++  /-- Focused goals at the first nonspace characters of nonempty lines inside a compound step. -/
++  lineBeforeGoals : Array (Option (Array CheckGoal)) := #[]
++  /-- Focused goals at the ends of the same lines. `none` means Lean has no tactic info here. -/
+   lineGoals : Array (Option (Array CheckGoal)) := #[]
+   deriving FromJson, ToJson
+ 
