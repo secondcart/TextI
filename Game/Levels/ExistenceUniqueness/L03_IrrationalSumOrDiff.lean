@@ -1,5 +1,5 @@
 import Game.Doc.EquivalenceSets
-import Game.Levels.ContradictionIrrationality.L05_SqrtTwoIrrational
+import Game.Levels.ContradictionIrrationality
 
 World "ExistenceUniqueness"
 Level 3

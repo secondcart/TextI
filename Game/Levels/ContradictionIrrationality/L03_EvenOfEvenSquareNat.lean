@@ -1,6 +1,6 @@
 import Game.Doc.ContradictionIrrationality
 import Game.Levels.ContradictionIrrationality.L11_IsEvenIffDvd
-import Game.Levels.ContrapositionParity.L05_EvenOfEvenSquare
+import Game.Levels.ContrapositionParity
 
 /-- `Nat.Prime n` は、自然数 `n` が素数であることを表します。素数は2以上で、正の約数が1と自身だけです。 -/
 DefinitionDoc Nat.Prime as "素数の定義"

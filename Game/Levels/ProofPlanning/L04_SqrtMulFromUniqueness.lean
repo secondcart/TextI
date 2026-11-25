@@ -1,6 +1,6 @@
 import Game.Doc.ProofPlanning
 import Game.Mathlib.RealSqrt
-import Game.Levels.Counterexamples.L05_NonnegativeSquareInjective
+import Game.Levels.Counterexamples
 
 /-- `Real.sqrt_nonneg x` は、Lean の平方根が0以上であることを示します。 -/
 TheoremDoc Real.sqrt_nonneg as "実数の平方根は非負"

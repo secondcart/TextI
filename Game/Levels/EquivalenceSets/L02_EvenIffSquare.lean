@@ -1,6 +1,6 @@
 import Game.Doc.EquivalenceSets
 import Game.Levels.Even
-import Game.Levels.ContrapositionParity.L05_EvenOfEvenSquare
+import Game.Levels.ContrapositionParity
 
 /-- 整数 `n` が偶数であることと、その2乗が偶数であることは同値です。 -/
 TheoremDoc even_iff_even_square as "整数とその2乗の偶数性は同値"

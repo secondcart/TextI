@@ -1,5 +1,5 @@
 import Game.Levels.ComprehensiveReview.L11_CoprimeSquareFive
-import Game.Levels.ContradictionIrrationality.L05_SqrtTwoIrrational
+import Game.Levels.ContradictionIrrationality
 
 World "ComprehensiveReview"
 Level 12

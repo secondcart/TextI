@@ -1,6 +1,6 @@
 import Game.Doc.EquivalenceSets
-import Game.Levels.ContrapositionParity.L02_OddSquare
-import Game.Levels.ContrapositionParity.L10_OddOfOddSquare
+import Game.Levels.ContrapositionParity
+import Game.Levels.ContrapositionParity
 
 World "EquivalenceSets"
 Level 10

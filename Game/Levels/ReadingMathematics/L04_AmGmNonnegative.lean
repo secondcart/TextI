@@ -1,5 +1,5 @@
 import Game.Doc.ProofPlanning
-import Game.Levels.ProofPlanning.L04_SqrtMulFromUniqueness
+import Game.Levels.ProofPlanning
 
 World "ReadingMathematics"
 Level 4

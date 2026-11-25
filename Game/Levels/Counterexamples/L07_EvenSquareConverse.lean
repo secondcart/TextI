@@ -1,5 +1,5 @@
 import Game.Doc.Counterexamples
-import Game.Levels.ContrapositionParity.L05_EvenOfEvenSquare
+import Game.Levels.ContrapositionParity
 
 World "Counterexamples"
 Level 8
