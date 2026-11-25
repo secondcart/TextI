@@ -31,6 +31,10 @@ Statement four_multiple_even (n : ℤ) :
     MultipleOfFour n → IsEven n := by
   Hint "`intro h` で、`{n}` が4の倍数だという仮定を受け取ります。"
   intro h
+  Hint "`MultipleOfFour` は `MultipleOf 4 n` の略です。`unfold MultipleOfFour at {h}` で、まずその定義を仮定の中で開きましょう。"
+  unfold MultipleOfFour at h
+  Hint "続いて `unfold MultipleOf at {h}` とすると、`{n} = 4 * k` となる整数 `k` が存在する、という命題に変わります。"
+  unfold MultipleOf at h
   Hint "`rcases {h} with ⟨k, hk⟩` で、整数 `k` と、`{n}` が `4 * k` になるという等式 `hk` を取り出しましょう。"
   rcases h with ⟨k, hk⟩
   Hint "`unfold IsEven` で、ゴールを2倍の形で書ける整数が存在するという命題に変えましょう。"
@@ -44,4 +48,4 @@ Statement four_multiple_even (n : ℤ) :
 
 NewDefinition MultipleOfFour
 
-Conclusion "4の倍数を2倍の形で書くことで、4の倍数は偶数だと示しました。"
+Conclusion "`MultipleOfFour` と `MultipleOf` を順に展開すると `∃ k : ℤ, n = 4 * k` となります。その整数 `k` に対して `2 * k` を選べば、`n = 4 * k = 2 * (2 * k)` と表せるので偶数です。ここでは `unfold ... at h` により、**ゴールではなく仮定の定義を開く**操作も練習しました。"

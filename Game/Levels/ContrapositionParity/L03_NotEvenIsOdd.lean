@@ -10,7 +10,7 @@ Title "偶数でない整数は奇数"
 Introduction "
 整数 `n` が偶数でないという仮定 `hn : ¬ IsEven n` から、`n` が奇数だと示します。第4回で使った `Int.even_or_odd' n` によって、`n = 2 * k` の場合と `n = 2 * k + 1` の場合に分けられます。
 
-偶数の場合には、偶数だという証明と、偶数でないという仮定が同時にあります。この矛盾を示せば、その場合のゴールを閉じられます。Lean では `False` が矛盾を表し、`exfalso` で現在のゴールを `False` に切り替えられます。
+偶数の場合には、偶数だという証明と、偶数でないという仮定が同時にあります。`have` で「偶数である」を明示的に示したあと、既習の `contradiction` で矛盾を見つけましょう。奇数の場合は、定義を開き、得られた整数を `use` で指定します。この問題では `use k` の後、すでにある等式の仮定によって残りのゴールも自動で閉じられます。
 "
 
 /-- 整数 `n` が偶数でないという仮定から、`n` が奇数であることを示してください。 -/
@@ -20,14 +20,16 @@ Statement not_even_is_odd (n : ℤ)
   rcases Int.even_or_odd' n with ⟨k, hk⟩
   Hint "`rcases {hk} with heven | hodd` で、二つの式の場合に分けましょう。"
   rcases hk with heven | hodd
-  · Hint "最初は `{heven}` を使える場合です。これは偶数の形なので、仮定 `{hn}` と矛盾します。`exfalso` で、矛盾を示すゴールに切り替えましょう。"
-    exfalso
-    Hint "`{hn}` は `IsEven n → False` として使えます。`apply {hn}` を実行すると、`IsEven n` を示すゴールになります。"
-    apply hn
-    Hint "偶数の定義は、整数と、その整数を2倍すると `n` になる等式を一組にした証明です。`exact ⟨{k}, {heven}⟩` でその組を渡しましょう。"
-    exact ⟨k, heven⟩
-  · Hint "次は奇数の形の場合です。`exact ⟨{k}, {hodd}⟩` で、整数と、奇数の定義に必要な等式を一組にして渡しましょう。"
-    exact ⟨k, hodd⟩
+  · Hint "最初は `{heven}` により `n = 2 * {k}` が分かる場合です。`have he : IsEven n := by` として、まず偶数であることを示します。"
+    have he : IsEven n := by
+      unfold IsEven
+      use k
+    Hint "いま `he : IsEven n` と `{hn} : ¬ IsEven n` がそろいました。`contradiction` で矛盾を確認しましょう。"
+    contradiction
+  · Hint "次は奇数の形の場合です。`unfold IsOdd` で奇数の定義を開きましょう。"
+    unfold IsOdd
+    Hint "`{hodd}` に使われている整数 `{k}` を証人に選びましょう。"
+    use k
 
 
-Conclusion "偶数の場合は仮定と矛盾し、奇数の場合は定義にあう整数と等式が得られました。"
+Conclusion "偶数の形の場合には `he : IsEven n` と `hn : ¬ IsEven n` が矛盾し、奇数の形の場合には定義に合う整数 `k` を選べました。`contradiction` は仮定の明らかな矛盾を検出し、`unfold` は定義を開き、`use` は証人を指定します。この問題では、証人を指定すると、残った等式が既存の仮定から自動的に解決されます。"

@@ -27,20 +27,14 @@ Statement square_lt_four (x : ℝ) :
   push Not
   Hint "`rcases {hx} with hlo | hhi` で、数直線の左側と右側の場合に分けましょう。"
   rcases hx with hlo | hhi
-  · Hint "`{x} ≤ -2` の場合です。`({x} + 2) ^ 2` を展開すると `{x} ^ 2 + 4 * {x} + 4` になります。平方が0以上であることから、次の下限を得られます。
-
-```lean
-have h : {x} ^ 2 ≥ -4 * {x} - 4 := by
-  linarith only [sq_nonneg ({x} + 2)]
-```"
+  · Hint "`{x} ≤ -2` の場合です。`({x} + 2) ^ 2 ≥ 0` から `{x} ^ 2` の下限を作り、`{hlo}` と組み合わせる方針を考えましょう。"
+    Hint (hidden := true) "平方を展開すると `{x} ^ 2 + 4 * {x} + 4 ≥ 0` です。`have h : {x} ^ 2 ≥ -4 * {x} - 4 := by` と書き、`linarith only [sq_nonneg ({x} + 2)]` で補助命題を示せます。"
     have h : x ^ 2 ≥ -4 * x - 4 := by
       linarith only [sq_nonneg (x + 2)]
     Hint "`{hlo}` があるので、`-4 * {x} - 4` は4以上です。`linarith only [{h}, {hlo}]` でこの下限と `{h}` を組み合わせましょう。"
     linarith only [h, hlo]
   · Hint "`2 ≤ {x}` の場合は、`({x} - 2) ^ 2` が0以上なので `{x} ^ 2 ≥ 4 * {x} - 4` です。`{hhi}` と組み合わせるために `linarith only [{hhi}, sq_nonneg ({x} - 2)]` と書きましょう。"
     linarith only [hhi, sq_nonneg (x - 2)]
-
-NewTactic «contrapose!»
 
 Conclusion "
 ### 紙に書く証明

@@ -38,11 +38,13 @@ have h2 : IsEven 2 := by
     unfold IsEven
     use 1
     norm_num
-  Hint "`{h}` はどの整数にも使えるので、`2` とその偶数の証明 `{h2}` を渡せます。`have h4 : MultipleOfFour 2 := {h} 2 {h2}` と書いて、得られる証明を `h4` と名づけましょう。"
-  have h4 : MultipleOfFour 2 := h 2 h2
+  Hint "仮定 `{h}` は任意の整数についての含意です。`have h4 : MultipleOfFour 2 := by` で補助命題を作り、`apply {h}` と `exact {h2}` を順に使いましょう。"
+  have h4 : MultipleOfFour 2 := by
+    apply h
+    exact h2
   Hint "`rcases {h4} with ⟨k, hk⟩` で、整数 `k` と、`2 = 4 * k` という等式 `hk` を取り出しましょう。"
   rcases h4 with ⟨k, hk⟩
   Hint "`{k}` は整数です。0以下なら `4 * {k}` は0以下、1以上なら4以上です。`{hk}` はどちらの場合も成り立たないので、`omega` で矛盾を示しましょう。"
   omega
 
-Conclusion "2は偶数ですが4の倍数ではありません。この一つの反例で、逆の主張を否定できました。"
+Conclusion "2は `2 = 2 * 1` と書けるので偶数ですが、`2 = 4 * k` を満たす整数 `k` はありません。この一つの反例で、逆の全称命題を否定できました。`apply h` は、全称命題を具体的な数2に当てはめる操作として使っています。"

@@ -24,15 +24,26 @@ Statement even_of_even_square_custom (n : ℤ) :
   contrapose
   Hint "`intro hn` で、`n` が偶数でないという仮定 `hn` を受け取りましょう。"
   intro hn
-  Hint "第3問の `not_even_is_odd` に整数と仮定を渡します。`have hodd : IsOdd n := not_even_is_odd n {hn}` と書くと、`n` が奇数であることを `hodd` と名づけられます。"
-  have hodd : IsOdd n :=
-    not_even_is_odd n hn
-  Hint "第2問で、奇数の2乗も奇数だと示しました。`have hodd_sq : IsOdd (n ^ 2) := odd_square_custom n {hodd}` と書き、2乗が奇数であることを `hodd_sq` と名づけましょう。"
-  have hodd_sq : IsOdd (n ^ 2) :=
-    odd_square_custom n hodd
-  Hint "第4問の定理に `n ^ 2` とその奇数の証明を渡します。`exact odd_not_even_custom (n ^ 2) {hodd_sq}` で、`n ^ 2` が偶数でないことを示しましょう。"
-  exact odd_not_even_custom (n ^ 2) hodd_sq
+  Hint "第3問の `not_even_is_odd` を使い、`n` が奇数であるという補助命題を証明しましょう。`have hodd : IsOdd n := by` に続けて `apply not_even_is_odd` と書きます。"
+  have hodd : IsOdd n := by
+    apply not_even_is_odd
+    exact hn
+  Hint "第2問の `odd_square_custom` で、`n ^ 2` が奇数だと示しましょう。ここも `have ... := by` の中で `apply` と `exact` を使います。"
+  have hodd_sq : IsOdd (n ^ 2) := by
+    apply odd_square_custom
+    exact hodd
+  Hint "最後は第4問の `odd_not_even_custom` を適用します。`n ^ 2` が奇数であるという仮定は、すでに `{hodd_sq}` で証明されています。"
+  apply odd_not_even_custom
+  exact hodd_sq
 
 NewTactic contrapose
 
-Conclusion "対偶をとると、偶数でないことから奇数を経て、2乗が偶数でないことを示せました。"
+Conclusion "
+対偶をとると、次の三段階で結論へ到達できます。
+
+1. `¬ IsEven n` から、`not_even_is_odd` により `IsOdd n`。
+2. `IsOdd n` から、`odd_square_custom` により `IsOdd (n ^ 2)`。
+3. `IsOdd (n ^ 2)` から、`odd_not_even_custom` により `¬ IsEven (n ^ 2)`。
+
+`have ... := by` で補助命題を作り、`apply` と `exact` で既習の定理をつないでいます。
+"

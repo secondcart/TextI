@@ -14,26 +14,63 @@ Introduction "
 ### 二つの整数を一つずつ調べる
 積 `a * b` が奇数だと仮定します。示すことは、`a` が奇数であることと `b` が奇数であることの両方です。結論の `∧` は、この二つを同時に求めています。
 
-前の問題では、元の整数が偶数だと仮定して、その2乗の偶奇を調べました。この問題でも、掛けた二つの整数のうち片方が偶数だと仮定すると、積の偶奇について何が言えるか考えましょう。
+まず、第4問で示した `odd_not_even_custom` を使うと、積 `a * b` が**偶数ではない**ことが分かります。この事実は `a` と `b` の両方を調べるときに使えるので、`have` で先に証明しておきましょう。
+
+次に `constructor` で二つのゴールに分けます。第3問の `not_even_is_odd` を使えば、それぞれが奇数であることを示すために、**偶数だと仮定すると矛盾する**ことを示せば十分です。
+
+### 掛け算の順序に注意する
+第1回の `even_mul` は、「左側の因子が偶数なら、その積も偶数」という定理です。`a` が偶数ならそのまま使えますが、`b` が偶数なら、掛け算の交換法則 `mul_comm` を使って `a * b` を `b * a` に書き換えます。
 "
 
 /-- 二つの整数 `a` と `b` の積が奇数ならば、`a` と `b` はどちらも奇数だと示してください。 -/
 Statement odd_of_odd_mul_custom (a b : ℤ) :
     IsOdd (a * b) → (IsOdd a ∧ IsOdd b) := by
   intro hab
-  Hint (hidden := true) "`{a}` と `{b}` の奇数性を一つずつ示します。第3問と第4問を使うと、積が奇数のときに、それぞれが偶数だという仮定から矛盾を導く方針が立てられます。"
+  Hint (hidden := true) "第4問の `odd_not_even_custom` を使い、積が偶数ではないことを `have hnot : ¬ IsEven (a * b) := by` で先に証明しましょう。その中では `apply odd_not_even_custom` と `exact {hab}` を使います。"
+  have hnot : ¬ IsEven (a * b) := by
+    apply odd_not_even_custom
+    exact hab
+  Hint (hidden := true) "ゴールは `IsOdd a ∧ IsOdd b` です。`constructor` で、`a` と `b` の奇数性を別々に示しましょう。"
   constructor
-  · apply not_even_is_odd a
+  · Hint (hidden := true) "まず `IsOdd a` を示します。第3問の `not_even_is_odd` を `apply` すると、『`a` は偶数ではない』というゴールに変わります。"
+    apply not_even_is_odd
+    Hint (hidden := true) "`intro ha` で `a` が偶数だと仮定しましょう。積が偶数でないという `{hnot}` と矛盾させます。"
     intro ha
-    apply odd_not_even_custom (a * b) hab
-    exact even_mul a b ha
-  · apply not_even_is_odd b
+    Hint (hidden := true) "`apply {hnot}` で、ゴールを `IsEven (a * b)` に変えます。"
+    apply hnot
+    Hint (hidden := true) "`apply even_mul` で、『`a` は偶数』を示すゴールに変えましょう。"
+    apply even_mul
+    exact ha
+  · Hint (hidden := true) "次に `IsOdd b` を示します。第3問の定理を使って、`b` が偶数ではないことを示しましょう。"
+    apply not_even_is_odd
     intro hb
-    apply odd_not_even_custom (a * b) hab
-    Hint (hidden := true) "第1回の積の定理では、偶数の方を先に掛ける形で使いました。`{b}` が偶数であるとき、ゴールの積をどんな順番に書き換えればこの定理を使えるでしょうか。"
-    rw [mul_comm a b]
-    exact even_mul b a hb
+    Hint (hidden := true) "`b` が偶数だと仮定しました。`apply {hnot}` で `IsEven (a * b)` を示すゴールに変えましょう。"
+    apply hnot
+    Hint (hidden := true) "`even_mul` は左側の因子が偶数であるときに使えます。`rw [mul_comm]` でゴールの `a * b` を `b * a` に書き換えましょう。`mul_comm` は掛け算の順序を入れ替える定理です。"
+    rw [mul_comm]
+    Hint (hidden := true) "ゴールが `IsEven (b * a)` になりました。`apply even_mul` で `IsEven b` に帰着させ、仮定 `{hb}` を `exact` で使いましょう。"
+    apply even_mul
+    exact hb
 
 NewTheorem mul_comm
 
-Conclusion "二つの整数のどちらを偶数と仮定しても積が偶数になるため、積が奇数なら両方が奇数だと示せました。"
+Conclusion "
+### 数学的な証明
+`a * b` が奇数であるとします。奇数は偶数ではないので、`a * b` は偶数ではありません。
+
+- `a` が偶数なら、第1回の定理により `a * b` も偶数となり、矛盾します。したがって `a` は偶数ではなく、奇数です。
+- `b` が偶数なら、交換法則より `a * b = b * a` であり、`b * a` は偶数となって、やはり矛盾します。したがって `b` も奇数です。
+
+よって、`a` と `b` はどちらも奇数です。
+
+### Lean の各操作の意味
+- `have hnot : ¬ IsEven (a * b) := by`：積が偶数ではないことを先に証明して、両方のゴールから利用できるようにします。
+- `constructor`：`IsOdd a` と `IsOdd b` の二つのゴールに分けます。
+- `apply not_even_is_odd`：奇数性の証明を、偶数ではないことの証明に切り替えます。
+- `intro ha`・`intro hb`：それぞれの因子が偶数だと仮定します。
+- `apply hnot`：矛盾を示すために、積が偶数であることを証明するゴールに変えます。
+- `rw [mul_comm]`：後半で `a * b` を `b * a` に書き換えます。
+- `apply even_mul` と `exact`：偶数の因子についての仮定から、積が偶数であることを示します。
+
+第10問と同じく、**補助命題を作り、既習の定理を一つずつ使って証明を進める**ことがポイントです。
+"
