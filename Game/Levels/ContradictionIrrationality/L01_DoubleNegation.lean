@@ -17,8 +17,10 @@ Introduction "
 Statement (P : Prop) (h : ¬¬P) : P := by
   Hint "`by_contra hn` と入力しましょう。`hn : ¬ {P}` が仮定に加わり、ゴールが `False` に変わります。"
   by_contra hn
-  Hint "`{h}` は `¬ {P} → False` として使えます。そこへ `{hn}` を渡し、`exact {h} {hn}` で矛盾を示しましょう。"
-  exact h hn
+  Hint "`{h}` の結論は `False` です。`apply {h}` によって、残るゴールを `¬ {P}` に変えましょう。"
+  apply h
+  Hint "`{hn} : ¬ {P}` はまさに必要な仮定です。`exact {hn}` で証明を終えます。"
+  exact hn
 
 NewTactic classical
 
@@ -26,5 +28,5 @@ Conclusion "
 ### 紙の証明
 > `P` が成り立たないと仮定すると、`¬ P` が成り立つ。これは仮定 `¬¬P` と矛盾する。よって排中律により `P` が成り立つ。
 
-`by_contra hn` が、否定を仮定して矛盾を示す段階への切り替えに当たります。`exact h hn` が、もとの仮定から矛盾を導く一行に当たります。
+`by_contra hn` が、否定を仮定して矛盾を示す段階への切り替えに当たります。`apply h` で「矛盾を得るには `¬ P` を示せばよい」とゴールを戻し、`exact hn` で終えます。`by_contra` 自体が古典論理を利用するため、この証明では `classical` と入力する必要はありません。
 "

@@ -29,7 +29,7 @@ Title "平方根を分数と仮定し自然数の等式を得る"
 
 Introduction "
 ### 平方根を含む実数の等式を整数の計算に移す
-自然数 `d` の平方根が、自然数 `p` と `q` を使った分数 `p / q` に等しいとします。分母 `q` は0以外です。実数の等式を2乗して分母を払えば、自然数だけで書かれた等式 `p ^ 2 = d * q ^ 2` が得られます。
+自然数 `d` の平方根が、自然数 `p` と `q` を使った分数 `p / q` に等しいとします。分母 `q` は0以外です。実数の等式を2乗し、分母を払えば、自然数だけで書かれた等式 `p ^ 2 = d * q ^ 2` が得られます。`Real.sq_sqrt` では入力が0以上であること、`field_simp` では分母が0でないことをそれぞれ確認します。
 
 `(q : ℝ)` は自然数 `q` を実数として扱うという指定です。割り算はここでは実数の割り算を使い、最後の等式は自然数に戻します。
 "
@@ -39,8 +39,10 @@ Statement nat_square_of_sqrt_eq_div (d p q : ℕ) (hq : q ≠ 0)
     (h : Real.sqrt (d : ℝ) = (p : ℝ) / (q : ℝ)) : p ^ 2 = d * q ^ 2 := by
   Hint "分母 `{q}` が0でないことを、実数の型で用意します。`have hqR : ({q} : ℝ) ≠ 0 := by exact_mod_cast {hq}` と入力しましょう。"
   have hqR : (q : ℝ) ≠ 0 := by exact_mod_cast hq
-  Hint "自然数 `{d}` を実数に移した値は0以上です。`have hsq : (Real.sqrt ({d} : ℝ)) ^ 2 = ({d} : ℝ) := Real.sq_sqrt (by positivity)` で平方根の2乗を求めましょう。"
-  have hsq : (Real.sqrt (d : ℝ)) ^ 2 = (d : ℝ) := Real.sq_sqrt (by positivity)
+  Hint "自然数 `{d}` は0以上なので、`Real.sq_sqrt` が使えます。`have hsq : (Real.sqrt ({d} : ℝ)) ^ 2 = ({d} : ℝ) := by` として、内側で `apply Real.sq_sqrt`、続いて `positivity` を使いましょう。"
+  have hsq : (Real.sqrt (d : ℝ)) ^ 2 = (d : ℝ) := by
+    apply Real.sq_sqrt
+    positivity
   Hint "`rw [{h}, div_pow] at {hsq}` で、平方根を分数に置き換え、分子と分母それぞれを2乗しましょう。"
   rw [h, div_pow] at hsq
   Hint "`field_simp [{hqR}] at {hsq}` で、分母が0でないことを使って分母を払いましょう。"
@@ -54,4 +56,4 @@ NewTactic field_simp
 NewTheorem Real.sq_sqrt Real.sqrt_pos Real.sqrt_nonneg div_pow
 NewDefinition Real.sqrt
 
-Conclusion "平方根の2乗、分母を払う操作、型の変換を分けて書きました。この等式と互いに素という条件を組み合わせると、平方根が分数で表せるかを調べられます。"
+Conclusion "まず実数で `(√d)² = d` を確認し、`rw [h, div_pow] at hsq` により `(p/q)² = p²/q²` に書き換えました。`field_simp [hqR] at hsq` は `q ≠ 0` を使って分母を払います。最後の `exact_mod_cast hsq` は、実数で得た等式を自然数の等式として使う操作です。どの段階で `ℝ` と `ℕ` を扱っているかを意識しましょう。"

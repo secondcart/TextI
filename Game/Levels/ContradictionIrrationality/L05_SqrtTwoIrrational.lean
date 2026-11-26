@@ -45,19 +45,44 @@ Introduction "
 ### 既約分数で表せると仮定する
 整数を分子と分母にした分数で表せる実数を**有理数**と呼びます。分母は0以外です。有理数として表せない実数が**無理数**です。Lean では `Irrational` で表します。
 
-非負の有理数を約分すると、分子 `p` と分母 `q` を互いに素な自然数として選べます。この表し方を**既約分数**と呼びます。`√2` が有理数だと仮定し、第7問の分子・分母の偶奇の結論と、第8問の平方根から自然数の等式への変換を組み合わせましょう。
+非負の有理数を約分すると、分子 `p` と分母 `q` を互いに素な自然数として選べます。この表し方を**既約分数**と呼びます。
+
+ここで使うのが、左の Theorems にある `nonnegative_rational_as_coprime_fraction` という定理です。名前は長いですが、意味は「**0以上の有理数は、互いに素な自然数を使った分数で表せる**」です。
+
+この定理を使うには、対象の実数 `x` について、次の2つを示します。
+- `0 ≤ x`：`x` は0以上である。
+- `¬ Irrational x`：`x` は無理数ではない（有理数である）。
+
+すると、ある自然数 `p, q` が存在し、`q ≠ 0`、`Nat.Coprime p q`、`x = (p : ℝ) / (q : ℝ)` が得られます。今回は `x = Real.sqrt 2` として使います。
+
+`√2` が有理数だと仮定し、第7問の分子・分母の偶奇の結論と、第8問の平方根から自然数の等式への変換を組み合わせましょう。
 "
 
 /-- `Real.sqrt 2` が無理数であることを示してください。 -/
 Statement irrational_sqrt_two_custom : Irrational (Real.sqrt 2) := by
   Hint "`by_contra h` で、`√2` が無理数でないと仮定しましょう。"
   by_contra h
-  Hint "`Real.sqrt_nonneg 2` は、2の平方根が0以上だという証明です。`nonnegative_rational_as_coprime_fraction` にこれと `{h}` を渡し、分子 `p`、分母 `q`、分母が0でないこと `hq`、互いに素であること `hcop`、分数の等式 `heq` を取り出しましょう。入力は `rcases nonnegative_rational_as_coprime_fraction (Real.sqrt_nonneg 2) {h} with ⟨p, q, hq, hcop, heq⟩` です。"
-  rcases nonnegative_rational_as_coprime_fraction (Real.sqrt_nonneg 2) h with ⟨p, q, hq, hcop, heq⟩
-  Hint "第8問の `nat_square_of_sqrt_eq_div` で、自然数の等式を得ます。`have hsq : {p} ^ 2 = 2 * {q} ^ 2 := nat_square_of_sqrt_eq_div 2 {p} {q} {hq} {heq}` と入力しましょう。"
-  have hsq : p ^ 2 = 2 * q ^ 2 := nat_square_of_sqrt_eq_div 2 p q hq heq
-  Hint "`coprime_square_ne` は、互いに素な分子・分母ではこの等式があり得ないことを示しました。`exact coprime_square_ne {p} {q} {hcop} {hsq}` で矛盾を示しましょう。"
-  exact coprime_square_ne p q hcop hsq
+  Hint "`Real.sqrt_nonneg` を使い、`√2 ≥ 0` を補助命題 `hnonneg` として示します。"
+  have hnonneg : 0 ≤ Real.sqrt 2 := by
+    apply Real.sqrt_nonneg
+  Hint "Introductionで紹介した `nonnegative_rational_as_coprime_fraction` を使います。この定理に必要なのは、`√2` が0以上であること（`hnonneg`）と、無理数ではないこと（`{h}`）です。まず `have hfrac : ∃ p q : ℕ, q ≠ 0 ∧ Nat.Coprime p q ∧ Real.sqrt 2 = (p : ℝ) / (q : ℝ) := by` と置き、`apply nonnegative_rational_as_coprime_fraction` の後で2つの前提を示しましょう。"
+  have hfrac : ∃ p q : ℕ, q ≠ 0 ∧ Nat.Coprime p q ∧ Real.sqrt 2 = (p : ℝ) / (q : ℝ) := by
+    apply nonnegative_rational_as_coprime_fraction
+    · exact hnonneg
+    · exact h
+  Hint "`rcases {hfrac} with ⟨p, q, hq, hcop, heq⟩` で、分子・分母と3つの条件を取り出します。"
+  rcases hfrac with ⟨p, q, hq, hcop, heq⟩
+  Hint "第8問の定理で平方根を含む等式を自然数の等式に変えます。`have hsq : {p} ^ 2 = 2 * {q} ^ 2 := by` の中で `apply nat_square_of_sqrt_eq_div`、`exact {hq}`、`exact {heq}` を使いましょう。"
+  have hsq : p ^ 2 = 2 * q ^ 2 := by
+    apply nat_square_of_sqrt_eq_div
+    · exact hq
+    · exact heq
+  Hint "第7問は、互いに素な `{p}`、`{q}` がこの等式を満たすことはないと示しました。`have hbad : {p} ^ 2 ≠ 2 * {q} ^ 2 := by` の中で `apply coprime_square_ne` と `exact {hcop}` を使い、最後に `apply hbad`、`exact {hsq}` で矛盾を示しましょう。"
+  have hbad : p ^ 2 ≠ 2 * q ^ 2 := by
+    apply coprime_square_ne
+    exact hcop
+  apply hbad
+  exact hsq
 
 NewTheorem nonnegative_rational_as_coprime_fraction exists_rat_of_not_irrational Irrational.ne_rat
 NewDefinition Irrational
@@ -66,5 +91,5 @@ Conclusion "
 ### 紙の証明
 > `√2` が有理数だと仮定する。`√2 ≥ 0` なので、`√2 = p/q` を満たす互いに素な自然数 `p, q` があり、`q ≠ 0` である。両辺を2乗して分母を払うと `p² = 2q²` となる。第7問により、この等式を満たす `p, q` の両方は偶数となるため、互いに素であることに矛盾する。よって `√2` は無理数である。
 
-分数で表す段階、自然数の等式を得る段階、偶奇から矛盾を示す段階を分けて証明しました。
+`hnonneg` で平方根が非負であると確かめ、`hfrac` で既約分数による表示を準備し、`hsq` で自然数の等式へ進みました。最後に `hbad` と `hsq` が両立しないことを示します。`hfrac` を分解すると、`p : ℕ`、`q : ℕ`、`hq : q ≠ 0`、`hcop : Nat.Coprime p q`、`heq : √2 = p/q` が得られるので、一つずつ用途を確認しましょう.
 "

@@ -25,14 +25,17 @@ Introduction "
 
 /-- 自然数 `n` の平方が3の倍数なら、`n` も3の倍数であることを示してください。 -/
 Statement three_dvd_nat (n : ℕ) (h : 3 ∣ n ^ 2) : 3 ∣ n := by
-  Hint "`Nat.mod_eq_zero_of_dvd` で仮定を、平方の余りが0であるという等式に変えます。`have hzero : {n} ^ 2 % 3 = 0 := Nat.mod_eq_zero_of_dvd {h}` と書きましょう。"
-  have hzero : n ^ 2 % 3 = 0 := Nat.mod_eq_zero_of_dvd h
+  Hint "`Nat.mod_eq_zero_of_dvd` は整除から余り0を導く定理です。`have hzero : {n} ^ 2 % 3 = 0 := by` の中で `apply Nat.mod_eq_zero_of_dvd`、`exact {h}` を使いましょう。"
+  have hzero : n ^ 2 % 3 = 0 := by
+    apply Nat.mod_eq_zero_of_dvd
+    exact h
   Hint "`omega` は、自然数を3で割った余りが0、1、2のどれかであることを示せます。`have hcases : {n} % 3 = 0 ∨ {n} % 3 = 1 ∨ {n} % 3 = 2 := by omega` と書きましょう。"
   have hcases : n % 3 = 0 ∨ n % 3 = 1 ∨ n % 3 = 2 := by omega
   Hint "`rcases {hcases} with h0 | h1 | h2` で、もとの余りを三つの場合に分けましょう。"
   rcases hcases with h0 | h1 | h2
-  · Hint "余りが0なので3で割り切れます。`exact Nat.dvd_of_mod_eq_zero {h0}` と書きましょう。"
-    exact Nat.dvd_of_mod_eq_zero h0
+  · Hint "余りが0なので3で割り切れます。`apply Nat.dvd_of_mod_eq_zero`、`exact {h0}` で示しましょう。"
+    apply Nat.dvd_of_mod_eq_zero
+    exact h0
   · Hint "余りが1の場合、平方の余りは1です。`have hrem : {n} ^ 2 % 3 = 1 := by rw [Nat.pow_mod, {h1}]` と書くと、`omega` で `{hzero}` との矛盾を示せます。"
     have hrem : n ^ 2 % 3 = 1 := by rw [Nat.pow_mod, h1]
     omega
@@ -42,4 +45,4 @@ Statement three_dvd_nat (n : ℕ) (h : 3 ∣ n ^ 2) : 3 ∣ n := by
 
 NewTheorem Nat.mod_eq_zero_of_dvd Nat.dvd_of_mod_eq_zero Nat.pow_mod
 
-Conclusion "余りが1または2なら平方の余りは1になります。したがって平方が3で割り切れるとき、元の余りは0です。"
+Conclusion "除法の原理により、自然数を3で割った余りは0、1、2のいずれかです。`Nat.pow_mod` を使うと、`n % 3 = 1` または `2` のとき `n² % 3 = 1` と分かります。平方が3で割り切れるという仮定と矛盾するため、`n % 3 = 0` しか残りません。`omega` は余りの場合分けと矛盾の算術を補助します。"

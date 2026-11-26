@@ -1,6 +1,9 @@
 import Game.Doc.ContradictionIrrationality
 import Mathlib.Data.Nat.Factorial.Basic
 
+/-- `Nat.Prime n` は、自然数 `n` が素数であることを表します。素数は2以上で、正の約数が1と自身だけです。 -/
+DefinitionDoc Nat.Prime as "素数の定義"
+
 /-- `n.factorial` は `1` から `n` までの自然数の積です。`0.factorial = 1` です。 -/
 DefinitionDoc Nat.factorial as "自然数の階乗"
 
@@ -39,41 +42,105 @@ Level 11
 Title "ユークリッドの方法で大きい素数を見つける"
 
 Introduction "
-### 階乗に1を足した数に注目する
-`Nat.Prime p` は、自然数 `p` が素数であるという命題です。素数は2以上の自然数で、正の約数が1と自分自身だけです。ここでは、どの自然数 `N` に対しても `N` より大きい素数があることを示します。
+### 素数に上限があると仮定すると？
+`Nat.Prime p` は自然数 `p` が素数であるという命題です。ここでは、**どんな自然数 `N` よりも大きい素数が存在する**ことを示します。
 
-`N.factorial` は `1` から `N` までの自然数をすべて掛けた数です。`N = 0` では `0.factorial = 1` とします。`N.factorial + 1` は2以上なので素因数を持ちます。その最小の素因数を `p` とすると、定義から `p` は `N.factorial + 1` を割ります。`p` が `N` 以下なら階乗も割りますが、このとき階乗と `N.factorial + 1` の差について何がいえるでしょうか。
+今回は背理法を使います。もしこの主張が成り立たなければ、**すべての素数がある自然数 `N` 以下**ということになります。まず、この仮定をLeanで取り出しましょう。
+
+次に、数学では `X = N! + 1` と置きます。`N!` は `1` から `N` までの自然数の積（階乗）で、Leanでは `N.factorial` と書きます（`0! = 1`）。`X` は2以上なので、少なくとも一つ素因数を持ちます。Leanでは `X` という略記を新しく導入せず、`N.factorial + 1` とそのまま書きます。
+
+**`N! + 1` 自体が素数とは限りません。** 素数の場合と合成数の場合に分けず、`(N.factorial + 1).minFac`（最小の素因数）を利用します。そこからどんな矛盾が得られるか考えましょう。
+
+この問題は発展課題です。新しい定理の名前を暗記する必要はありません。左のTheoremsと、必要なときに開けるヒントを使って構いません。
 "
-
 /-- どの自然数 `N` に対しても、`N` より大きい素数があることを示してください。 -/
 Statement : ∀ N : ℕ, ∃ p : ℕ, Nat.Prime p ∧ N < p := by
-  Hint "`intro N` で任意の自然数を受け取りましょう。"
-  intro N
-  Hint (hidden := true) "`Nat.factorial_pos` から階乗が正だと分かります。そこに1を足した数は1ではないことを示し、`Nat.minFac_prime` で最小の素因数が素数だと確かめましょう。"
-  have hpos : 0 < N.factorial := Nat.factorial_pos N
-  have hM : N.factorial + 1 ≠ 1 := by omega
-  have hp : Nat.Prime (N.factorial + 1).minFac := Nat.minFac_prime hM
-  Hint (hidden := true) "最小の素因数と `{hp}` を先に渡し、`N` より大きいことだけを `?_` に残します。`refine ⟨({N}.factorial + 1).minFac, {hp}, ?_⟩` と書けます。"
-  refine ⟨(N.factorial + 1).minFac, hp, ?_⟩
-  Hint (hidden := true) "背理法で、この素因数が `{N}` 以下だと仮定しましょう。そのとき `Nat.dvd_factorial` により `{N}.factorial` も割り切れます。"
+  Hint "背理法を使います。`by_contra h` で主張を否定してから、`push Not at h` で否定を内側に移しましょう。"
   by_contra h
-  have hle : (N.factorial + 1).minFac ≤ N := by omega
-  have h1 : (N.factorial + 1).minFac ∣ N.factorial := Nat.dvd_factorial (Nat.Prime.pos hp) hle
-  have h2 : (N.factorial + 1).minFac ∣ N.factorial + 1 := Nat.minFac_dvd _
-  Hint (hidden := true) "`Nat.dvd_add_right` と `{h1}`、`{h2}` を使って、差の1も割り切れると示せます。1を割る自然数は1ですが、素数は1より大きいことと矛盾します。"
-  have h3 : (N.factorial + 1).minFac ∣ 1 := (Nat.dvd_add_right h1).mp h2
-  have hone : (N.factorial + 1).minFac = 1 := Nat.dvd_one.mp h3
-  have hlt : 1 < (N.factorial + 1).minFac := Nat.Prime.one_lt hp
-  omega
+  push Not at h
+  Hint "`h` は『素数をすべて上から抑える自然数が存在する』という意味になりました。`rcases h with ⟨N, hN⟩` で、その自然数 `N` と性質 `hN` を取り出します。"
+  rcases h with ⟨N, hN⟩
 
+  Hint (hidden := true) "次は `N.factorial + 1` の最小素因数を考えます。`Nat.factorial_pos` から `N.factorial > 0` を示せます。すると `N.factorial + 1 ≠ 1` となり、`Nat.minFac_prime` が使えます。"
+  have hpos : 0 < N.factorial := by
+    apply Nat.factorial_pos
+  have hM : N.factorial + 1 ≠ 1 := by
+    omega
+  have hp : Nat.Prime (N.factorial + 1).minFac := by
+    apply Nat.minFac_prime
+    exact hM
+
+  Hint (hidden := true) "`hp` は、選んだ最小素因数が素数だという事実です。すべての素数が `N` 以下という仮定 `hN` に `apply hN`、`exact hp` で当てはめましょう。"
+  have hle : (N.factorial + 1).minFac ≤ N := by
+    apply hN
+    exact hp
+
+  Hint (hidden := true) "素数 `p` が正で `p ≤ N` なら、`Nat.dvd_factorial` により `p ∣ N.factorial` です。また `Nat.minFac_dvd` により、選んだ素因数は `N.factorial + 1` を割ります。"
+  have h1 : (N.factorial + 1).minFac ∣ N.factorial := by
+    apply Nat.dvd_factorial
+    · apply Nat.Prime.pos
+      exact hp
+    · exact hle
+  have h2 : (N.factorial + 1).minFac ∣ N.factorial + 1 := by
+    apply Nat.minFac_dvd
+
+  Hint (hidden := true) "同じ数が `N.factorial` と `N.factorial + 1` を割るなら、差の1も割ります。`Nat.dvd_add_right` の同値を使って `h3` を示し、その後 `Nat.dvd_one` と素数の性質を合わせて矛盾を導きましょう。"
+  have h3 : (N.factorial + 1).minFac ∣ 1 := by
+    apply (Nat.dvd_add_right h1).mp
+    exact h2
+  have hone : (N.factorial + 1).minFac = 1 := by
+    apply Nat.dvd_one.mp
+    exact h3
+  have hlt : 1 < (N.factorial + 1).minFac := by
+    apply Nat.Prime.one_lt
+    exact hp
+  omega
 NewTactic refine
-NewTheorem Nat.factorial_pos Nat.dvd_factorial Nat.minFac_prime Nat.minFac_dvd
-NewTheorem Nat.Prime.pos Nat.Prime.one_lt Nat.dvd_add_right Nat.dvd_one
-NewDefinition Nat.factorial Nat.minFac
+NewTheorem Nat.factorial_pos Nat.dvd_factorial Nat.minFac_prime Nat.minFac_dvd Nat.Prime.pos Nat.Prime.one_lt Nat.dvd_add_right Nat.dvd_one
+NewDefinition Nat.Prime Nat.factorial Nat.minFac
 
 Conclusion "
-### 紙の証明
-> `N! + 1` の最小の素因数を `p` とする。もし `p ≤ N` なら、`p` は `1, …, N` の一つなので `N!` を割る。また、選び方から `p` は `N! + 1` を割る。したがって差の1も割ることになり、素数であることと矛盾する。よって `N < p` を満たす素数がある。
+### 今回の証明：素数に上限があると仮定する
+> 『どんな自然数よりも大きい素数がある』が偽だと仮定する。すると、すべての素数が `N` 以下となる自然数 `N` が存在する。`X = N! + 1 ≥ 2` とし、その素因数 `p` を取る。仮定より `p ≤ N` なので `p ∣ N!` である。一方、素因数の定義から `p ∣ N! + 1` である。したがって `p ∣ 1` となるが、素数は1より大きいので矛盾する。
 
-有限個の素数に上限を置いても、その上限を超える素数が得られます。
+Leanでは最初に `by_contra h`、`push Not at h`、`rcases h with ⟨N, hN⟩` と進めました。`push Not at h` は、否定を仮定 `h` の内側に移す書き方です。続く `apply hN`、`exact hp` は、選んだ素因数が素数なので `N` 以下であると示す部分に対応します。
+
+`Nat.minFac_prime` と `Nat.minFac_dvd` は、最小素因数が素数であり、元の数を割り切ることを保証します。`Nat.dvd_factorial` は `p ≤ N` から階乗の整除を示し、`Nat.dvd_add_right` は差の1へ帰着させます。
+
+### 別解：任意のNから、Nより大きい素数を構成する
+背理法を冒頭から使わず、任意の `N` を取り、`N! + 1` の最小素因数が `N` より大きいことを示しても証明できます。次は変更前の模範解答です。`refine` は、証人と一部の証明を指定し、残りのゴールだけを `?_` として残すタクティクです。
+
+```lean
+intro N
+have hpos : 0 < N.factorial := by
+  apply Nat.factorial_pos
+have hM : N.factorial + 1 ≠ 1 := by
+  omega
+have hp : Nat.Prime (N.factorial + 1).minFac := by
+  apply Nat.minFac_prime
+  exact hM
+refine ⟨(N.factorial + 1).minFac, hp, ?_⟩
+by_contra h
+have hle : (N.factorial + 1).minFac ≤ N := by
+  omega
+have h1 : (N.factorial + 1).minFac ∣ N.factorial := by
+  apply Nat.dvd_factorial
+  · apply Nat.Prime.pos
+    exact hp
+  · exact hle
+have h2 : (N.factorial + 1).minFac ∣ N.factorial + 1 := by
+  apply Nat.minFac_dvd
+have h3 : (N.factorial + 1).minFac ∣ 1 := by
+  apply (Nat.dvd_add_right h1).mp
+  exact h2
+have hone : (N.factorial + 1).minFac = 1 := by
+  apply Nat.dvd_one.mp
+  exact h3
+have hlt : 1 < (N.factorial + 1).minFac := by
+  apply Nat.Prime.one_lt
+  exact hp
+omega
+```
+
+どちらも `N! + 1` の素因数を使い、**同じ数が階乗と階乗に1を足した数の両方を割ることはできない**という事実から矛盾を導いています。証明の出発点が異なることに注目しましょう。
 "

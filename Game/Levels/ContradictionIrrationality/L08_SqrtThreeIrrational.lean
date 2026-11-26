@@ -17,9 +17,13 @@ Introduction "
 
 /-- 3の平方根が無理数であることを示してください。 -/
 Statement irrational_sqrt_three_custom : Irrational (Real.sqrt 3) := by
-  Hint (hidden := true) "`irrational_sqrt_of_coprime_square_ne` には、自然数と、その数について互いに素な分子・分母では平方の等式が成り立たないという証明を渡します。後者を前の問題から探しましょう。"
-  exact irrational_sqrt_of_coprime_square_ne 3 coprime_square_three_ne
+  Hint (hidden := true) "`irrational_sqrt_of_coprime_square_ne` を `apply` すると、`√3` の無理数性の代わりに「互いに素な自然数の平方が3倍の関係にならない」というゴールが現れます。"
+  apply irrational_sqrt_of_coprime_square_ne
+  Hint (hidden := true) "`intro p q hcop` で互いに素な自然数を任意に取り、前の問題の定理 `coprime_square_three_ne` を適用します。"
+  intro p q hcop
+  apply coprime_square_three_ne
+  exact hcop
 
 NewTheorem irrational_sqrt_of_coprime_square_ne
 
-Conclusion "余りの計算から分子と分母の共通の約数を導き、既約分数では表せないことを示しました。同じ流れは、別の自然数の平方根を考えるときにも使えます。"
+Conclusion "`irrational_sqrt_of_coprime_square_ne` は、「互いに素な分子・分母では `p² = d q²` が起こらない」なら `√d` が無理数だと結論する定理です。`apply` でゴールをその前提に切り替え、前問の `coprime_square_three_ne` を適用しました。√2と√3はどちらも、既約分数の存在を仮定して共通の約数から矛盾を導く証明です。"

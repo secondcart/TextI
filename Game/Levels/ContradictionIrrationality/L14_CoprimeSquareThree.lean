@@ -18,17 +18,29 @@ Introduction "
 /-- `p` と `q` が互いに素なら、`p ^ 2 ≠ 3 * q ^ 2` が成り立つことを示してください。 -/
 Statement coprime_square_three_ne (p q : ℕ) (hcop : Nat.Coprime p q) :
     p ^ 2 ≠ 3 * q ^ 2 := by
-  Hint (hidden := true) "等式を仮定し、平方の整除から元の数の整除を導く前の問題の結果を使いましょう。"
+  Hint (hidden := true) "まず `intro hsq` で等式を仮定します。`p² = 3q²` から `3 ∣ p²` を示し、前問の `three_dvd_nat` で `3 ∣ p` を導きましょう。"
   intro hsq
-  have hp : 3 ∣ p := three_dvd_nat p ⟨q ^ 2, hsq⟩
+  have hp2 : 3 ∣ p ^ 2 := by
+    exact ⟨q ^ 2, hsq⟩
+  have hp : 3 ∣ p := by
+    apply three_dvd_nat
+    exact hp2
+  Hint (hidden := true) "`obtain ⟨k, rfl⟩ := hp` で `p = 3k` と置きます。これを等式に代入して `q² = 3k²` を示すのが次の目標です。"
   obtain ⟨k, rfl⟩ := hp
   Hint (hidden := true) "`(3 * {k}) ^ 2 = 9 * {k} ^ 2` と展開すると、もとの等式を整理して `{q} ^ 2` が3の倍数だと分かります。第7問で使った、平方から元の数へ進む手順を繰り返しましょう。"
   have hscaled : (3 * k) ^ 2 = 9 * k ^ 2 := by ring
   have hqeq : q ^ 2 = 3 * k ^ 2 := by linarith only [hscaled, hsq]
-  have hq : 3 ∣ q := three_dvd_nat q ⟨k ^ 2, hqeq⟩
-  Hint (hidden := true) "`3` は両方を割るので最大公約数も割ります。最大公約数が1であるという仮定を使いましょう。"
-  have hgcd : 3 ∣ Nat.gcd (3 * k) q := Nat.dvd_gcd ⟨k, rfl⟩ hq
+  have hq2 : 3 ∣ q ^ 2 := by
+    exact ⟨k ^ 2, hqeq⟩
+  have hq : 3 ∣ q := by
+    apply three_dvd_nat
+    exact hq2
+  Hint (hidden := true) "`3` が `3 * k` と `q` の両方を割るので、`Nat.dvd_gcd` を使いましょう。ゴールは最大公約数が1であるという仮定と矛盾します。"
+  have hgcd : 3 ∣ Nat.gcd (3 * k) q := by
+    apply Nat.dvd_gcd
+    · exact ⟨k, rfl⟩
+    · exact hq
   rw [hcop] at hgcd
   norm_num at hgcd
 
-Conclusion "平方の余りを調べた結果から、分子と分母がともに3の倍数になると分かりました。これは、互いに素であることに矛盾します。"
+Conclusion "第7問では `p² = 2q²` から2を共通の約数に取りました。今回は `p² = 3q²` から3を共通の約数に取ります。`p = 3k` を代入して整理すると `q² = 3k²`、よって `q` も3の倍数です。3が最大公約数1を割ることになり矛盾します。第7問と同じ証明構造が使われています。"
