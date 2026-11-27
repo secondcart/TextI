@@ -2,7 +2,7 @@ import Game.Doc.EquivalenceSets
 
 World "EquivalenceSets"
 Level 9
-Title "三つの集合の条件を一周してつなぐ"
+Title "集合に関する三つの条件を一周してつなぐ"
 
 Introduction "
 同じ集合 `A` と `B` について、三つの条件を考えます。
@@ -25,9 +25,13 @@ Statement {α : Type*} (A B : Set α) :
     ext x
     constructor
     · intro hx
-      exact hx.1
+      rcases hx with ⟨ha, hb⟩
+      exact ha
     · intro hx
-      exact ⟨hx, h hx⟩
+      constructor
+      · exact hx
+      · apply h
+        exact hx
   · constructor
     · intro h
       Hint (hidden := true) "共通部分が `{A}` と等しいとき、`{A}` の要素は `{B}` にも入ります。和集合を左右のどちらかに属するという条件で読んでみましょう。"
@@ -35,18 +39,23 @@ Statement {α : Type*} (A B : Set α) :
       · intro x hx
         rcases hx with ha | hb
         · rw [← h] at ha
-          exact ha.2
+          rcases ha with ⟨hA, hB⟩
+          exact hB
         · exact hb
       · intro x hx
-        exact Or.inr hx
-    · intro h x hx
+        right
+        exact hx
+    · intro h
+      intro x hx
       Hint (hidden := true) "`{x}` は `{A}` の要素です。和集合の要素でもあることを示し、和集合と `{B}` の等号を使いましょう。"
-      have hu : x ∈ A ∪ B := Or.inl hx
+      have hu : x ∈ A ∪ B := by
+        left
+        exact hx
       rw [h] at hu
       exact hu
 
 Conclusion "
-(1) → (2) → (3) → (1) の順につながりました。どの条件から始めても残りの二つへ進めるので、三条件のうち一つが成り立てば、すべて成り立ちます。
+(1) → (2) → (3) → (1) の順につながりました。どの条件から始めても残りの二つへ進めるので、三条件のうち一つが成り立てば、すべて成り立ちます。今回も、共通部分は `rcases` と `constructor`、和集合は `left` と `right` で扱えます。
 
 ### 紙に書くとき
 > (2) が成り立つとする。和集合の任意の要素は A または B に属する。A に属するときは A ∩ B = A より共通部分にも属するので、B に属する。B に属するときも B の要素である。よって A ∪ B ⊆ B である。B の要素は和集合に属するから逆の包含も成り立ち、A ∪ B = B である。

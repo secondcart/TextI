@@ -15,7 +15,7 @@ Introduction "
 二つの集合が等しいとは、どの要素も、一方に入るときにもう一方にも入るということです。集合の等号がゴールのときに `ext x` と書くと、任意の要素 `x` について、左の集合に入ることと右の集合に入ることが同値だと示すゴールになります。
 
 ### 「かつ」と「または」を組み替える
-これまでと同じく、共通部分に入るとは両方の集合に入ること、和集合に入るとは少なくとも一方に入ることです。`Or.inl` と `Or.inr` は、それぞれ左側と右側の証明から「または」の証明を作ります。例えば `⟨ha, Or.inl hb⟩` は、`A` に入る証明 `ha` と、`B` に入る証明 `hb` から作った `B ∪ C` に入る証明を組にしたものです。
+これまでと同じく、共通部分に入るとは両方の集合に入ること、和集合に入るとは少なくとも一方に入ることです。和集合がゴールのときは `left` または `right` でどちらの側を示すか選べます。共通部分がゴールのときは `constructor` で二つに分けられます。
 "
 
 /-- `A ∩ (B ∪ C)` と `(A ∩ B) ∪ (A ∩ C)` が同じ集合であることを示してください。 -/
@@ -45,14 +45,31 @@ Statement {α : Type*} (A B C : Set α) :
     rcases hx with hab | hac
     · Hint "`rcases {hab} with ⟨ha, hb⟩` で、`{x}` が `{A}` と `{B}` のそれぞれに入ることを取り出します。"
       rcases hab with ⟨ha, hb⟩
-      Hint "`Or.inl {hb}` で、`{x}` が `{B} ∪ {C}` に入る証明を作れます。`exact ⟨{ha}, Or.inl {hb}⟩` で組にしましょう。"
-      exact ⟨ha, Or.inl hb⟩
+      Hint "ゴールは `{x} ∈ {A} ∩ ({B} ∪ {C})` です。まず `constructor` で、二つの所属に分けましょう。"
+      constructor
+      · Hint "`{x} ∈ {A}` は仮定 `ha` で示せます。"
+        exact ha
+      · Hint "`{x} ∈ {B} ∪ {C}` では `left` で `{B}` の側を選びます。"
+        left
+        Hint "`{x} ∈ {B}` は仮定 `hb` で示せます。"
+        exact hb
     · Hint "`rcases {hac} with ⟨ha, hc⟩` で、`{x}` が `{A}` と `{C}` に入ることを取り出します。"
       rcases hac with ⟨ha, hc⟩
-      Hint "今度は `Or.inr {hc}` で、`{x}` が `{B} ∪ {C}` に入る証明を作れます。`exact ⟨{ha}, Or.inr {hc}⟩` で組にしましょう。"
-      exact ⟨ha, Or.inr hc⟩
+      Hint "同じく共通部分のゴールを `constructor` で二つに分けましょう。"
+      constructor
+      · Hint "`{x} ∈ {A}` は仮定 `ha` で示せます。"
+        exact ha
+      · Hint "`{x} ∈ {B} ∪ {C}` では `right` で `{C}` の側を選びます。"
+        right
+        Hint "`{x} ∈ {C}` は仮定 `hc` で示せます。"
+        exact hc
 
 NewTactic ext
 NewDefinition Or.inl Or.inr
 
-Conclusion "どの要素についても二つの集合に入る条件が同値なので、集合の等号を示せました。"
+Conclusion "
+どの要素についても二つの集合に入る条件が同値なので、集合の等号を示せました。特に、`constructor`、`left`、`right` を使うと、共通部分と和集合への所属を順番に証明できます。
+
+### 補足：`Or.inl` と `Or.inr`
+Leanには、「または」の証明を一行で作る別の書き方もあります。例えば `ha : x ∈ A` と `hb : x ∈ B` があれば、`exact ⟨ha, Or.inl hb⟩` で `x ∈ A ∩ (B ∪ C)` を示せます。右側の `C` を使う場合は `Or.inr hc` と書けます。最初は `left` と `right` が使えれば十分です。
+"
