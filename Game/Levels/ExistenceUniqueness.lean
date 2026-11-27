@@ -1,9 +1,9 @@
 import Game.Levels.ExistenceUniqueness.L01_QuadraticRoot
 import Game.Levels.ExistenceUniqueness.L02_ByCases
 import Game.Levels.ExistenceUniqueness.L03_IrrationalSumOrDiff
-import Game.Levels.ExistenceUniqueness.L04_LinearExistsUnique
-import Game.Levels.ExistenceUniqueness.L05_PositiveSquareUnique
-import Game.Levels.ExistenceUniqueness.L06_AdditiveUnique
+import Game.Levels.ExistenceUniqueness.L04_AdditiveUnique
+import Game.Levels.ExistenceUniqueness.L05_LinearExistsUnique
+import Game.Levels.ExistenceUniqueness.L06_PositiveSquareUnique
 import Game.Levels.ExistenceUniqueness.L07_NoRealSquareNegative
 import Game.Levels.ExistenceUniqueness.L08_TwoRealSquareRoots
 import Game.Levels.ExistenceUniqueness.L09_UniqueRealSquareZero
@@ -14,7 +14,7 @@ Title "存在と一意性"
 Introduction "
 第8回では、条件を満たす対象があることと、条件を満たす対象が高々一つであることをそれぞれ確かめます。両方が分かると、条件を満たす対象がただ一つあると結論できます。
 
-存在は、具体的な値を選んで確かめる方法でも、すべての場合を尽くして各場合で存在することを示す方法でも証明できます。一意性では、条件を満たす任意の値が同じになる理由を説明します。3問目と6〜9問目は演習で、ヒントを必要なときに開けます。
+存在命題は具体的な値を選んで確かめられます。また、「または」で結ばれた主張は、場合分けによっていずれか一方が成り立つことを示せます。一意性では、条件を満たす任意の値が同じになる理由を説明します。3問目と7〜9問目は演習で、ヒントを必要なときに開けます。4問目からは、簡単な例で「ただ一つ存在する」の証明を始め、少しずつ一般的な問題へ進みます。
 "
 
 Conclusion "第8回をクリアしました。条件を満たす値を見つける証明、場合分けで存在を示す証明、解が一つと決まることの証明を練習しました。"

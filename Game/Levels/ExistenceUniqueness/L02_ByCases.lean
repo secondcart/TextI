@@ -17,11 +17,15 @@ Statement (P E : Prop)
     (hnP : ¬ P → E) : E := by
   Hint "`by_cases hp : {P}` を実行して、`{P}` の真偽で場合を分けましょう。"
   by_cases hp : P
-  · Hint "この場合は `{hp} : {P}` があります。`exact {hP} {hp}` と書くと `{E}` の証明になります。"
-    exact hP hp
-  · Hint "こちらの場合は `{hp} : ¬ {P}` が使えます。`exact {hnP} {hp}` で `{E}` を示しましょう。"
-    exact hnP hp
+  · Hint "この場合は `{hp} : {P}` があります。`apply {hP}` でゴールを `{P}` に変え、`exact {hp}` で閉じましょう。"
+    apply hP
+    exact hp
+  · Hint "こちらの場合は `{hp} : ¬ {P}` が使えます。`apply {hnP}` でゴールを `¬ {P}` に変え、`exact {hp}` で閉じましょう。"
+    apply hnP
+    exact hp
 
 NewTactic by_cases
 
-Conclusion "命題が成り立つ場合と成り立たない場合の両方で、同じ結論を示しました。"
+Conclusion "命題が成り立つ場合と成り立たない場合の両方で、同じ結論を示しました。
+
+ここでは `apply hP` のあと `exact hp` と、二段階に分けて書きました。慣れてきたら `exact hP hp` のように一行でも書けますが、まずはゴールの変化を確かめましょう。"

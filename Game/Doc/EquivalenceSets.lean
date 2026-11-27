@@ -15,3 +15,12 @@ TheoremDoc mul_left_cancel₀ as "0でない左の因子を消す"
 
 /-- 実数の積 `u * v` が0になることは、`u = 0` または `v = 0` であることと同値です。積が0だという証明に `mul_eq_zero.mp` を使うと、この二つの場合を取り出せます。 -/
 TheoremDoc mul_eq_zero as "積が0なら少なくとも片方が0"
+
+/-- `refine ⟨x, hx, ?_⟩` は、存在と一意性のゴールなどで、既に分かっている部分を渡し、`?_` の箇所だけを新しいゴールとして残します。 -/
+TacticDoc refine
+
+/-- `field_simp [ha]` は、分母が0ではないことを示す `ha` を使って分数のある等式の分母を払い、通常の多項式の計算に帰着させます。 -/
+TacticDoc field_simp
+
+/-- `exists_rat_of_not_irrational` は、無理数ではない実数 `t` が、ある有理数 `q` に対して `t = (q : ℝ)` と表せることを保証します。 -/
+TheoremDoc exists_rat_of_not_irrational as "無理数でない数の有理数表示"

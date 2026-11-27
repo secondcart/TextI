@@ -15,7 +15,10 @@ Statement : ∃! x : ℝ, x ^ 2 = 0 := by
   · norm_num
   · intro y hy
     rw [pow_two] at hy
-    rcases mul_eq_zero.mp hy with hz | hz
+    have hor : y = 0 ∨ y = 0 := by
+      apply mul_eq_zero.mp
+      exact hy
+    rcases hor with hz | hz
     · exact hz
     · exact hz
 
@@ -24,4 +27,6 @@ Conclusion "
 > 0 の平方は0である。逆に実数 y が y² = 0 を満たすなら yy = 0 だから、二つの因子の少なくとも一方は0である。どちらの因子も y なので y = 0 である。よって0が唯一の解である。
 
 最初の文が存在を、続く文が一意性を示しています。
+
+`rw [pow_two] at hy` で `y ^ 2` を `y * y` に変え、`mul_eq_zero.mp` によって `y = 0 ∨ y = 0` を得ました。二つの場合がまったく同じ命題なので、どちらの分岐も `exact hz` で終わります。
 "
