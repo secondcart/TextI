@@ -16,9 +16,9 @@ Statement :
     ∀ x : ℝ, ∃ y : ℝ, x < y := by
   Hint "`intro x` で任意の実数 `x` を受け取りましょう。"
   intro x
-  Hint "`refine ⟨{x} + 1, ?_⟩` で、受け取った `{x}` より1大きい実数を `y` に選びましょう。"
+  Hint "`refine ⟨x + 1, ?_⟩` で、受け取った `x` より1大きい実数を `y` に選びましょう。"
   refine ⟨x + 1, ?_⟩
-  Hint "残った `{x} < {x} + 1` を `linarith` で示しましょう。"
+  Hint "残った `x < x + 1` を `linarith` で示しましょう。"
   linarith
 
-Conclusion "任意の実数を受け取り、その値に応じてより大きい数を選んで、不等式を証明しました。"
+Conclusion "`intro x` で受け取った実数に応じて、`refine ⟨x + 1, ?_⟩` で証人を選びました。先にどの `x` について考えるかを決めてから `y` を選べる点が、`∀ x, ∃ y` という量化順序の重要なところです。最後の `linarith` は `x < x + 1` を確認しています。"
