@@ -1,5 +1,8 @@
 import Game.Doc.Induction
 
+/-- `Nat.prime_two` は、自然数 `2` が素数であることを示す定理です。 -/
+TheoremDoc Nat.prime_two as "2は素数である"
+
 /-- `decide` は、Lean が計算で真偽を判定できる命題を、その判定結果が真の場合に証明します。具体的な自然数の割り切りや素数性などを確かめるときに使えます。 -/
 TacticDoc decide
 

@@ -1,17 +1,17 @@
 import Game.Levels.Counterexamples.L01_PrimeTwoNotOddContradiction
 import Game.Levels.Counterexamples.L02_PrimeTwoCounterexample
 import Game.Levels.Counterexamples.L03_FiniteChecks
-import Game.Levels.Counterexamples.L03_PrimePolynomialAtForty
-import Game.Levels.Counterexamples.L04_PrimePolynomialCounterexample
-import Game.Levels.Counterexamples.L05_NonnegativeSquareInjective
-import Game.Levels.Counterexamples.L06_SquareNegationEquality
-import Game.Levels.Counterexamples.L07_EvenSquareConverse
+import Game.Levels.Counterexamples.L04_PrimePolynomialAtForty
+import Game.Levels.Counterexamples.L05_PrimePolynomialCounterexample
+import Game.Levels.Counterexamples.L06_NonnegativeSquareInjective
+import Game.Levels.Counterexamples.L07_SquareNegationEquality
+import Game.Levels.Counterexamples.L08_EvenSquareConverse
 import Game.Levels.Counterexamples.L09_PositiveSquareThreeAtMostOne
-import Game.Levels.Counterexamples.L08_PositiveSquareThreeUnique
-import Game.Levels.Counterexamples.L09_SquaresCounterexample
-import Game.Levels.Counterexamples.L10_DivisibilityCounterexample
-import Game.Levels.Counterexamples.L11_ContinuousNoMaximum
-import Game.Levels.Counterexamples.L12_SquaredInequalityCounterexample
+import Game.Levels.Counterexamples.L10_PositiveSquareThreeUnique
+import Game.Levels.Counterexamples.L11_SquaresCounterexample
+import Game.Levels.Counterexamples.L12_DivisibilityCounterexample
+import Game.Levels.Counterexamples.L13_ContinuousNoMaximum
+import Game.Levels.Counterexamples.L14_SquaredInequalityCounterexample
 
 World "Counterexamples"
 Title "反例と「証明になっていない」の見分け方"
@@ -32,4 +32,4 @@ Introduction "
 前半は Chat で議論を一行ずつ読み解きます。後半の反例では、条件を破る値を自分で考え、必要なときにヒントを開きましょう。
 "
 
-Conclusion "第10回をクリアしました。仮定を満たして結論を破る例を示し、全称命題を否定しました。証明するときは、含意の向きや、存在と一意性の両方が求められているかを確かめましょう。"
+Conclusion "第10回をクリアしました。反例によって偽の命題を否定することと、正しい主張でも証明が足りない場合を見分けることを学びました。含意の向きや、存在と一意性の両方が示されているかを確かめましょう。"

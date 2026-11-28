@@ -10,6 +10,8 @@ Title "40を反例にして素数についての主張を否定する"
 
 Introduction "
 ### 因数から反例を確かめる
+`Nat.not_prime_mul` は、1と異なる二つの自然数の積が素数ではないことを示す定理です。今回は前問の計算とこの定理を組み合わせます。
+
 `∀ n : ℕ, Nat.Prime (n ^ 2 + n + 41)` は、どの自然数を代入しても式の値が素数になるという主張です。前問で計算したように、40を代入すると `41 * 41` となります。41は1と異なるので、これは素数の条件に反します。
 "
 
@@ -17,14 +19,20 @@ Introduction "
 Statement : ¬ (∀ n : ℕ, Nat.Prime (n ^ 2 + n + 41)) := by
   Hint "`intro h` で、どの自然数を代入しても値が素数だと仮定します。"
   intro h
-  Hint "`have hp := {h} 40` で40を代入したときの素数性を取り出します。"
-  have hp := h 40
+  Hint "`have hp : Nat.Prime ((40 : ℕ) ^ 2 + 40 + 41) := by` で、40を代入した場合の素数性を取り出します。続けて `apply h` と書き、全称命題の仮定を使いましょう。"
+  have hp : Nat.Prime ((40 : ℕ) ^ 2 + 40 + 41) := by
+    apply h
   Hint "`have hf : (40 : ℕ) ^ 2 + 40 + 41 = 41 * 41 := by norm_num` と書き、因数の形を記録します。"
   have hf : (40 : ℕ) ^ 2 + 40 + 41 = 41 * 41 := by norm_num
-  Hint "`rw [{hf}] at {hp}` で、素数だと主張している数を積の形に変えます。"
+  Hint "`rw [hf] at hp` で、素数だと主張している数を積の形に変えます。"
   rw [hf] at hp
-  Hint "`Nat.not_prime_mul` に両因子が1でないという証明を渡すと矛盾します。`exact Nat.not_prime_mul (by norm_num) (by norm_num) {hp}` で示します。"
-  exact Nat.not_prime_mul (by norm_num) (by norm_num) hp
+  Hint "`Nat.not_prime_mul` は、両因子が1でない積が素数ではないと示す定理です。まず `have hn : ¬ Nat.Prime (41 * 41) := by` でこの事実を証明し、`apply hn` と `exact hp` で矛盾を導きましょう。"
+  have hn : ¬ Nat.Prime (41 * 41) := by
+    apply Nat.not_prime_mul
+    · norm_num
+    · norm_num
+  apply hn
+  exact hp
 
 NewTheorem Nat.not_prime_mul
 

@@ -16,7 +16,9 @@ Introduction "
 
 /-- `n ^ 2` が偶数であるとき、元の整数 `n` も偶数であることを示してください。 -/
 Statement (n : ℤ) : IsEven (n ^ 2) → IsEven n := by
-  Hint "`even_of_even_square_custom` は、整数を受け取ると、2乗の偶数性から元の数の偶数性を導く証明です。`exact even_of_even_square_custom {n}` で使いましょう。"
-  exact even_of_even_square_custom n
+  Hint "`intro hsq` で、`IsEven (n ^ 2)` を仮定しましょう。次に `even_of_even_square_custom` を `apply` し、最後に `exact hsq` で証明を完成させます。"
+  intro hsq
+  apply even_of_even_square_custom
+  exact hsq
 
 Conclusion "仮定と結論の位置を読み取り、必要な向きの定理を選べました。"

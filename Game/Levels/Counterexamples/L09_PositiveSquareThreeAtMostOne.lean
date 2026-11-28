@@ -1,4 +1,4 @@
-import Game.Levels.Counterexamples.L05_NonnegativeSquareInjective
+import Game.Levels.Counterexamples.L06_NonnegativeSquareInjective
 
 /-- 2乗すると3になる正の実数が二つあれば、その二つは等しくなります。 -/
 TheoremDoc positive_square_three_at_most_one as "2乗が3になる正の実数は高々一つ"
@@ -19,12 +19,18 @@ Introduction "
 /-- 2乗すると3になる正の実数が二つあれば、その二つが等しいことを示してください。 -/
 Statement positive_square_three_at_most_one (x y : ℝ)
     (hx : 0 < x ∧ x ^ 2 = 3) (hy : 0 < y ∧ y ^ 2 = 3) : x = y := by
-  Hint "第6問で、平方が等しい非負の実数は等しいと示しました。`apply nonneg_eq_of_sq_eq_custom` で必要な三つの条件を確認します。"
+  Hint "`hx` と `hy` はそれぞれ「正であること」と「平方が3であること」の組です。`rcases hx with ⟨hxpos, hxsq⟩` と `rcases hy with ⟨hypos, hysq⟩` で条件を分けましょう。"
+  rcases hx with ⟨hxpos, hxsq⟩
+  rcases hy with ⟨hypos, hysq⟩
+  Hint "第6問で示した `nonneg_eq_of_sq_eq_custom` を `apply` すると、非負性の二つのゴールと、平方の等式のゴールが現れます。"
   apply nonneg_eq_of_sq_eq_custom
-  · Hint "`{hx}.1` は正であることを表します。`linarith only [{hx}.1]` で0以上であることを示します。"
-    linarith only [hx.1]
-  · linarith only [hy.1]
-  · Hint "`{hx}.2` と `{hy}.2` により、どちらの平方も3です。`rw [{hx}.2, {hy}.2]` を使います。"
-    rw [hx.2, hy.2]
+  · Hint "`0 < x` という仮定 `hxpos` から `0 ≤ x` を示します。`linarith only [hxpos]` を使いましょう。"
+    linarith only [hxpos]
+  · Hint "同様に、`hypos` から `0 ≤ y` を示しましょう。"
+    linarith only [hypos]
+  · Hint "`hxsq` と `hysq` により、どちらの平方も3です。`rw [hxsq, hysq]` で書き換えましょう。"
+    rw [hxsq, hysq]
 
-Conclusion "任意の候補を二つ取ると一致することを示しました。次は実際に条件を満たす数を示します。"
+NewTheorem nonneg_eq_of_sq_eq_custom
+
+Conclusion "任意の候補を二つ取ると一致することを示しました。これは『高々一つ』という一意性の証明です。次は実際に条件を満たす数を示し、存在も証明します。"

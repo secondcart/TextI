@@ -1,0 +1,36 @@
+import Game.Doc.Counterexamples
+import Game.Mathlib.RealContinuity
+
+World "Counterexamples"
+Level 13
+Title "最大値をとらない連続関数"
+
+Introduction "
+### 連続関数の最大値
+`f : ℝ → ℝ` は、実数を入力して実数を返す関数です。入力できる範囲は実数全体です。`Continuous f` は、入力をある点に近づけたときに出力もその点での値に近づく、という連続性を表します。
+
+`fun x : ℝ => x` は、入力された実数 `x` をそのまま返す関数（恒等関数）を表します。この関数の連続性は、左のTheoremsにある `continuous_id` で示せます。
+
+`∃ m : ℝ, ∀ x : ℝ, f x ≤ f m` は、どの入力 `x` の値も `f m` 以下となるような `m` がある、つまり `f` が最大値をとるという意味です。どの入力を選んでも、さらに大きな値が得られるような連続関数を考えてみましょう。
+"
+
+/-- 実数全体で定義された連続関数が、必ずしも最大値をとらないことを示してください。 -/
+Statement :
+    ¬ (∀ f : ℝ → ℝ, Continuous f → ∃ m : ℝ, ∀ x : ℝ, f x ≤ f m) := by
+  intro h
+  Hint (hidden := true) "入力と出力が同じになる恒等関数 `fun x : ℝ => x` を考えてみましょう。その連続性は `continuous_id` で示せます。"
+  have hid : Continuous (fun x : ℝ => x) := by
+    exact continuous_id
+  have hmax : ∃ m : ℝ, ∀ x : ℝ,
+      (fun t : ℝ => t) x ≤ (fun t : ℝ => t) m := by
+    apply h
+    exact hid
+  rcases hmax with ⟨m, hm⟩
+  Hint (hidden := true) "最大となる入力 `m` があると仮定しました。`m + 1` を入力すれば、仮定 `hm` からどのような不等式が出るでしょうか。"
+  have hbad : m + 1 ≤ m := by
+    apply hm
+  linarith
+
+NewTheorem continuous_id
+
+Conclusion "恒等関数は実数全体で連続ですが、どの入力 `m` を選んでも `m + 1` というさらに大きい値が存在します。これは「閉区間のような範囲を指定しない連続関数は、必ず最大値をとるとは限らない」ことを示しています。"

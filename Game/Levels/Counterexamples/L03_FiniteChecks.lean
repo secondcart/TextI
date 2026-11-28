@@ -19,12 +19,12 @@ Statement : ∀ n : ℕ, 1 ≤ n → n ≤ 4 → Nat.Prime (n ^ 2 + n + 41) := b
   Hint "この範囲にある自然数は四つです。次の二行の `have` は、Typewriter では Ctrl+Enter で改行してまとめて入力できます。
 
 ```lean
-have hc : {n} = 1 ∨ {n} = 2 ∨ {n} = 3 ∨ {n} = 4 := by
+have hc : n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 := by
   omega
 ```"
   have hc : n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 := by
     omega
-  Hint "`rcases {hc} with h | h | h | h` で、確認する四つの場合に分けます。各場合で `rw [h]` と `decide` を使い、具体的な値が素数であることを確かめます。"
+  Hint "`rcases hc with h | h | h | h` で、`n = 1`、`n = 2`、`n = 3`、`n = 4` の四つに場合分けします。各場合で `rw [h]` として具体的な自然数に書き換え、`decide` で素数性を計算します。"
   rcases hc with h | h | h | h
   · rw [h]
     decide
