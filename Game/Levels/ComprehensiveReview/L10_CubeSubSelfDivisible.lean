@@ -41,9 +41,12 @@ Statement six_dvd_cube_sub_self (n : ℤ) : (6 : ℤ) ∣ n ^ 3 - n := by
   rcases hthree with ⟨q, hq⟩
   rcases Int.even_or_odd' q with ⟨r, heven | hodd⟩
   · exact ⟨r, by rw [hq, heven]; ring⟩
-  · exfalso
+  · apply False.elim
     rcases htwo with ⟨s, hs⟩
     rw [hq, hodd] at hs
     omega
 
-Conclusion "式を因数分解して既習の結果と余りによる場合分けを使い、2の倍数であり3の倍数でもあることを示しました。"
+Conclusion "式を因数分解して既習の結果と余りによる場合分けを使い、2の倍数であり3の倍数でもあることを示しました。
+
+最後に n³−n=3q と書くと、左辺は偶数です。q が奇数なら3q も奇数となって矛盾するため、q=2r となる整数 r が存在します。したがって n³−n=6r であり、r が n³−n の6による整除を示す証人です。2と3が互いに素であることを使う別解もあります。
+"

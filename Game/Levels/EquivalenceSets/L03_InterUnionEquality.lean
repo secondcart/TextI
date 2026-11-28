@@ -11,6 +11,9 @@ Level 5
 Title "共通部分と和集合の分配を示す"
 
 Introduction "
+### 準備：二方向の包含
+集合 X と Y が等しいことを示すには、X の任意の元が Y に属し、Y の任意の元が X に属することを示せば十分です。各方向の仮定と結論を言葉で確認しましょう。第6問ではこの方法そのものを短い命題で練習します。
+
 ### 集合の等号を要素で調べる
 二つの集合が等しいとは、どの要素も、一方に入るときにもう一方にも入るということです。集合の等号がゴールのときに `ext x` と書くと、任意の要素 `x` について、左の集合に入ることと右の集合に入ることが同値だと示すゴールになります。
 
@@ -25,19 +28,19 @@ Statement {α : Type*} (A B C : Set α) :
   ext x
   Hint "`constructor` で、`{x}` が左の集合に入れば右にも入ることと、右の集合に入れば左にも入ることを示すゴールに分けましょう。"
   constructor
-  · Hint "まず左から右です。`intro hx` で、`{x}` が左の集合に入るという仮定を受け取りましょう。"
+  · Hint (hidden := true) "まず左から右です。`intro hx` で、`{x}` が左の集合に入るという仮定を受け取りましょう。"
     intro hx
-    Hint "`rcases {hx} with ⟨ha, hbc⟩` で、`{x}` が `{A}` に入ることと、`{B} ∪ {C}` に入ることを取り出しましょう。"
+    Hint (hidden := true) "`rcases {hx} with ⟨ha, hbc⟩` で、`{x}` が `{A}` に入ることと、`{B} ∪ {C}` に入ることを取り出しましょう。"
     rcases hx with ⟨ha, hbc⟩
-    Hint "`rcases {hbc} with hb | hc` で、和集合の二つの場合に分けましょう。"
+    Hint (hidden := true) "`rcases {hbc} with hb | hc` で、和集合の二つの場合に分けましょう。"
     rcases hbc with hb | hc
-    · Hint "`{x}` は `{B}` に入っているので、`left` で `{A} ∩ {B}` の側を選びましょう。"
+    · Hint (hidden := true) "`{x}` は `{B}` に入っているので、`left` で `{A} ∩ {B}` の側を選びましょう。"
       left
-      Hint "二つの所属の証明を `exact ⟨{ha}, {hb}⟩` で組にしましょう。"
+      Hint (hidden := true) "二つの所属の証明を `exact ⟨{ha}, {hb}⟩` で組にしましょう。"
       exact ⟨ha, hb⟩
-    · Hint "`{x}` は `{C}` に入っているので、`right` で `{A} ∩ {C}` の側を選びましょう。"
+    · Hint (hidden := true) "`{x}` は `{C}` に入っているので、`right` で `{A} ∩ {C}` の側を選びましょう。"
       right
-      Hint "この場合も、`exact ⟨{ha}, {hc}⟩` で二つの証明を組にしましょう。"
+      Hint (hidden := true) "この場合も、`exact ⟨{ha}, {hc}⟩` で二つの証明を組にしましょう。"
       exact ⟨ha, hc⟩
   · Hint "次は右から左です。`intro hx` で、`{x}` が右の和集合に入るという仮定を受け取りましょう。"
     intro hx

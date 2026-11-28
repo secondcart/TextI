@@ -32,7 +32,7 @@ Statement (x : ℝ) (hx : 0 < x) :
       have hd : (x - 1) ^ 2 / x = 0 := by linarith only [heq]
       have hs : (x - 1) ^ 2 = 0 := by
         field_simp [hx0] at hd
-        simpa only [mul_zero] using hd
+        simpa using hd
       rw [pow_two] at hs
       rcases mul_eq_zero.mp hs with h | h
       · linarith only [h]
@@ -45,4 +45,6 @@ NewTheorem div_nonneg
 
 Conclusion "
 紙では、x + 1/x − 2 = (x − 1)²/x と整理します。分子は平方で0以上、分母は正なので差は非負です。差が0になるのは分子が0になるときで、これは x = 1 と同値です。
+
+等式の分母を払うには x≠0 で十分です。一方、商の非負性を示す箇所では分母が正であることを使いました。平方が0なら、零積の性質から x−1=0 となります。
 "

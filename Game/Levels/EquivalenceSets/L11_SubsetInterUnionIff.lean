@@ -28,6 +28,7 @@ Statement {α : Type*} (A B : Set α) :
       rcases hx with ⟨ha, hb⟩
       exact ha
     · intro hx
+      Hint (hidden := true) "今の方向では A の元が共通部分にも属することを示します。A への所属は既知なので、仮定の包含を使って B への所属を示しましょう。"
       constructor
       · exact hx
       · apply h
@@ -43,6 +44,7 @@ Statement {α : Type*} (A B : Set α) :
           exact hB
         · exact hb
       · intro x hx
+        Hint (hidden := true) "逆の包含です。B の任意の元が和集合に属することを、和集合の右側の条件で示しましょう。"
         right
         exact hx
     · intro h
