@@ -18,14 +18,14 @@ Introduction "
 
 /-- 自然数 `n` に対して、`n + 1 ≤ 2 ^ n` を帰納法で示してください。 -/
 Statement pow_two_ge_succ (n : ℕ) : n + 1 ≤ 2 ^ n := by
-  Hint "`induction {n}` で、基底と帰納段階のゴールに分けましょう。"
+  Hint "`induction n` で、基底と帰納段階のゴールに分けましょう。"
   induction n
   · Hint "基底では `0 + 1 ≤ 2 ^ 0` を確かめます。`norm_num` で両辺を計算しましょう。"
     norm_num
   · Hint "帰納段階に進みました。`rename_i k ih` で自然数と帰納法の仮定に名前をつけ、`rw [pow_succ]` で右辺の累乗を一段展開しましょう。"
     rename_i k ih
     rw [pow_succ]
-    Hint "右辺が `2 ^ {k} * 2` になりました。2倍は定数倍なので、`omega` で仮定 `{ih}` とゴールの関係を確かめられます。"
+    Hint "帰納法の仮定 `ih` は `k + 1 ≤ 2 ^ k` です。右辺を2倍でき、さらに `k + 2 ≤ 2 * (k + 1)` なので、`omega` で残った不等式を示せます。"
     omega
 
 NewTheorem pow_succ

@@ -3,29 +3,36 @@ import Game.Doc.Induction
 set_option tactic.hygienic true
 
 World "Induction"
-Level 12
-Title "発展　帰納法で 0 + n = n を示す"
+Level 1
+Title "帰納法の最初の一歩：0 + n = n"
 
 Introduction "
-自然数の足し算は後ろの数について順に定義できます。左の数を `a` とすると、`a + 0` は `a` で、`a + (k + 1)` は `a + k` の次の数です。
+### 数学的帰納法の基本
+すべての自然数 `n` に対して主張 `P n` を示すには、(1) `P 0` が成り立つこと（**基底**）、(2) `P k` が成り立つと仮定すれば `P (k + 1)` も成り立つこと（**帰納段階**）を示します。
 
-この問題では、左に0を足した場合の等式を右側の数について帰納法で確かめます。見慣れた等式でも、定義からどのようにつながるか見てみましょう。
+Lean の `induction n` は、この二つを別々のゴールにします。帰納段階では `rename_i k ih` と書くと、対象の自然数を `k`、`P k` という帰納法の仮定を `ih` と名付けられます。`Nat.succ k` は `k + 1` と同じ意味です。
+
+### 今回の等式
+自然数の足し算は、右の数について順に定義できます。`a + 0 = a`、`a + (k + 1) = (a + k) + 1` です。この後者を表す定理 `Nat.add_succ` を使い、`ih : 0 + k = k` から `0 + (k + 1) = k + 1` を示しましょう。
 "
 
 /-- どの自然数 `n` についても `0 + n = n` と示してください。 -/
 Statement (n : ℕ) : 0 + n = n := by
-  Hint (hidden := true) "右側の自然数について帰納法を使いましょう。基底での等式は、0を足す定義だけで確かめられます。"
+  Hint "`induction n` で、`n = 0` の場合と `n = k + 1` の場合に分けましょう。"
   induction n
-  · rfl
-  · rename_i k ih
-    Hint (hidden := true) "次の数での等式は、帰納法の仮定から自然数の計算で従います。"
-    omega
+  · Hint "基底は `n = 0` の場合です。`0 + 0 = 0` を `rfl` で確かめましょう。"
+    rfl
+  · Hint "帰納段階の自然数と仮定を `rename_i k ih` で命名しましょう。"
+    rename_i k ih
+    Hint "今のゴールは `0 + (k + 1) = k + 1`、帰納法の仮定 `ih` は `0 + k = k` です。`rw [Nat.add_succ, ih]` で左辺を順に書き換えましょう。"
+    rw [Nat.add_succ, ih]
 
-NewTactic simpa
+NewTactic induction rename_i
 NewTheorem Nat.add_succ congrArg
+NewDefinition Nat.succ
 
 Conclusion "
-0の場合を示し、`k` の場合から `k + 1` の場合を導いたので、すべての自然数について証明できました。
+基底では `0 + 0 = 0` を `rfl` で確かめました。帰納段階では、`Nat.add_succ` で `0 + (k + 1)` を `(0 + k) + 1` に変え、帰納法の仮定 `ih : 0 + k = k` で書き換えました。
 
-帰納段階を足し算の定義からたどる書き方もあります。 `congrArg Nat.succ ih` で仮定の両辺を次の数にし、`simpa only [Nat.add_succ] using congrArg Nat.succ ih` でゴールとの形の違いをそろえます。
+この二つが揃ったので、任意の自然数について `0 + n = n` を証明できました。ここでは自動化の `omega` ではなく、**帰納法の仮定を使った一手**が見えることを大切にしています。
 "

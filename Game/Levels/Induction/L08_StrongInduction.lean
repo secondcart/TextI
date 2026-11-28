@@ -3,7 +3,7 @@ import Game.Doc.Induction
 set_option tactic.hygienic true
 
 World "Induction"
-Level 7
+Level 8
 Title "小さいすべての数を仮定する強い帰納法"
 
 Introduction "
@@ -21,12 +21,15 @@ Statement (P : ℕ → Prop)
     ∀ n, P n := by
   Hint "まず `intro n` で、任意の自然数 `n` を受け取りましょう。"
   intro n
-  Hint "`induction {n} using Nat.strong_induction_on` で、強い帰納法の定理を使って帰納段階に進みましょう。"
+  Hint "`induction n using Nat.strong_induction_on` で、強い帰納法の定理を使って帰納段階に進みましょう。"
   induction n using Nat.strong_induction_on
-  Hint "`rename_i k ih` で自然数と帰納法の仮定に名前をつけます。`ih` は `∀ m, m < k → P m` です。`exact {step} k ih` で、この仮定を `step` に渡しましょう。"
+  Hint "`rename_i k ih` で自然数と帰納法の仮定に名前を付けます。`ih : ∀ m, m < k → P m` が得られます。"
   rename_i k ih
-  exact step k ih
+  Hint "いまのゴールは `P k` です。`apply step` すると、`k` より小さい任意の数について `P` が成立することが新しいゴールになります。"
+  apply step
+  Hint "このゴールは、そのまま帰納法の仮定 `ih` です。"
+  exact ih
 
 NewTheorem Nat.strong_induction_on
 
-Conclusion "次に示す数より小さいすべての数についての仮定を `step` に渡し、強い帰納法で結論を得ました。"
+Conclusion "`apply step` によってゴールを `P k` から `∀ m, m < k → P m` へ変え、帰納法の仮定 `ih` で閉じました。通常の帰納法のように直前の数だけではなく、`k` より小さいすべての数が使える点が強い帰納法の特徴です。"

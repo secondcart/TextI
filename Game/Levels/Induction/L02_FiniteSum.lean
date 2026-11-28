@@ -18,4 +18,6 @@ Statement : (∑ i ∈ Finset.range 5, i) = 10 := by
   Hint "この和は、決まった5個の自然数を足す計算です。`norm_num` で値を確かめましょう。"
   norm_num
 
-Conclusion "有限集合の範囲と、各要素について足す式を読み取れました。"
+NewDefinition Finset.range
+
+Conclusion "`Finset.range 5` が `0, 1, 2, 3, 4` を表し、`∑` でそれらを足すと10になると確認できました。次の問題では、この有限和を帰納法で扱います。"

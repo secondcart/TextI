@@ -6,7 +6,7 @@ set_option tactic.hygienic true
 TheoremDoc Nat.exists_dvd_of_not_prime2 as "合成数には2以上で元より小さい約数がある"
 
 World "Induction"
-Level 8
+Level 9
 Title "2以上の自然数には素因数がある"
 
 Introduction "
@@ -15,6 +15,8 @@ Introduction "
 2以上の自然数 `n` について考えます。 `n` 自身が素数なら、`n` は自分自身の素因数です。素数でない場合は2以上で `n` より小さい約数 `m` を選べます。ここで、`m` の素因数が存在すると仮定できれば、その素因数が `n` も割り切ります。
 
 `m` は `n` の一つ手前とは限りません。小さいすべての数に対する仮定を使える強い帰納法が役立ちます。
+
+ここで使う `Nat.exists_dvd_of_not_prime2` は、`2 ≤ k` かつ `k` が素数でないとき、`m ∣ k`、`2 ≤ m`、`m < k` を満たす自然数 `m` の存在を保証します。左のTheoremsにもありますが、まずこの数学的な意味を押さえておきましょう。
 "
 
 /-- 2以上の自然数は、それを割り切る素数を少なくとも一つもつことを示してください。 -/
@@ -25,19 +27,29 @@ Statement : ∀ n : ℕ, 2 ≤ n → ∃ p : ℕ, Nat.Prime p ∧ p ∣ n := by
   Hint "`rename_i k ih` で自然数と帰納法の仮定を命名し、`intro hk` で `2 ≤ k` の仮定を受け取りましょう。"
   rename_i k ih
   intro hk
-  Hint "`by_cases hp : Nat.Prime {k}` で `{k}` が素数かどうかの場合に分けます。"
+  Hint "`by_cases hp : Nat.Prime k` で `k` が素数かどうかの場合に分けます。"
   by_cases hp : Nat.Prime k
-  · Hint "`{k}` が素数の場合には、`{k} = {k} * 1` を使えます。`refine ⟨{k}, {hp}, 1, ?_⟩` で素数と商を選び、等式は `ring` で示しましょう。"
+  · Hint "`k` 自身が素数なら、探している素因数は `k` です。`refine ⟨k, hp, 1, ?_⟩` とすると、素数 `k` を選び、`k = k * 1` を示すゴールが残ります。"
     refine ⟨k, hp, 1, ?_⟩
     ring
-  · Hint "`obtain ⟨m, hmk, hm2, hmlt⟩ := Nat.exists_dvd_of_not_prime2 {hk} {hp}` で約数を取り出しましょう。"
-    obtain ⟨m, hmk, hm2, hmlt⟩ := Nat.exists_dvd_of_not_prime2 hk hp
-    Hint "`{m}` は `{k}` より小さく2以上です。 `obtain ⟨p, hpp, hpm⟩ := {ih} {m} {hmlt} {hm2}` で帰納法の仮定を使うと、`{m}` の素因数が得られます。"
-    obtain ⟨p, hpp, hpm⟩ := ih m hmlt hm2
-    Hint "`{hmk}` と `{hpm}` から商を取り出します。 `rcases {hmk} with ⟨b, hb⟩` と `rcases {hpm} with ⟨a, ha⟩` で、二つの割り切れる条件を等式として使えます。"
+  · Hint "`k` が素数でない場合、`Nat.exists_dvd_of_not_prime2` で、`k` を割り切る2以上かつ `k` 未満の数が存在することを示します。"
+    have hex : ∃ m : ℕ, m ∣ k ∧ 2 ≤ m ∧ m < k := by
+      apply Nat.exists_dvd_of_not_prime2
+      · exact hk
+      · exact hp
+    Hint "存在を示したので、`rcases hex with ⟨m, hmk, hm2, hmlt⟩` で、小さい約数 `m` と三つの性質を取り出しましょう。"
+    rcases hex with ⟨m, hmk, hm2, hmlt⟩
+    Hint "次は `m` に強い帰納法の仮定 `ih` を適用し、`m` の素因数があると証明します。必要なのは `m < k` と `2 ≤ m` です。"
+    have hprime : ∃ p : ℕ, Nat.Prime p ∧ p ∣ m := by
+      apply ih
+      · exact hmlt
+      · exact hm2
+    Hint "`rcases hprime with ⟨p, hpp, hpm⟩` で素因数 `p` を取り出します。"
+    rcases hprime with ⟨p, hpp, hpm⟩
+    Hint "`m ∣ k` と `p ∣ m` から、それぞれ商を取り出します。`rcases hmk with ⟨b, hb⟩`、`rcases hpm with ⟨a, ha⟩` を使いましょう。"
     rcases hmk with ⟨b, hb⟩
     rcases hpm with ⟨a, ha⟩
-    Hint "`{k} = {m} * {b}` と `{m} = {p} * {a}` から、`{p}` に掛ける整数が分かります。`refine ⟨{p}, {hpp}, {a} * {b}, ?_⟩`、`rw [{hb}, {ha}]`、`ring` の順に書きましょう。"
+    Hint "`k = m * b` と `m = p * a` が得られました。これを合わせると `k = p * (a * b)` です。`refine ⟨p, hpp, a * b, ?_⟩` で証人を指定し、`rw [hb, ha]`、`ring` と進めましょう。"
     refine ⟨p, hpp, a * b, ?_⟩
     rw [hb, ha]
     ring
@@ -48,5 +60,5 @@ Conclusion "
 ### 紙に書くとき
 > n ≥ 2 とし、2以上で n より小さい数には素因数があると仮定する。n が素数なら n 自身が素因数である。そうでなければ、2 ≤ m < n を満たす n の約数 m を取る。帰納法の仮定により m の素因数 p がある。m = pa、n = mb と書けば n = p(ab) なので、p は n の素因数である。
 
-小さい約数 m についての帰納法の仮定が、次の数の素因数を見つける根拠になりました。
+補助定理で小さい約数 `m` を得てから、`have hprime` で **`m` の素因数が存在する**という中間命題を証明しました。その二段階が強い帰納法の核心です。
 "

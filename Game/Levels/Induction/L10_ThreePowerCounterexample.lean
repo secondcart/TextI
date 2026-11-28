@@ -1,7 +1,7 @@
 import Game.Doc.Induction
 
 World "Induction"
-Level 9
+Level 10
 Title "平方と累乗の不等式を3で調べる"
 
 Introduction "
