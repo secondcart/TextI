@@ -34,8 +34,8 @@ jobs:
       - name: build game
         run: lake build
 
-      - name: build Gameserver
-        run: lake build Gameserver
+      - name: build GameServer
+        run: lake build GameServer
 
       - name: empty the .ilean files
         run: find -L .lake -name '*.ilean' -exec truncate -s 0 {} +

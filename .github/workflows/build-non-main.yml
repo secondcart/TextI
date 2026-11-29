@@ -35,5 +35,5 @@ jobs:
       - name: build game
         run: lake build
 
-      - name: build Gameserver
-        run: lake build Gameserver
+      - name: build GameServer
+        run: lake build GameServer
