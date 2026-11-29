@@ -7,7 +7,10 @@
 
 ## ゲームをプレイする
 
-現在、Lean Game Server での公開に向けて準備中です。公開後、この欄にプレイ用リンクを掲載します。
+[Lean 4で学ぶ数学の証明](https://adam.math.hhu.de/g/secondcart/texti)
+
+ブラウザから無料で学習できます。
+Lean 4のインストールは不要です。
 
 ## 対象読者
 
