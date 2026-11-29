@@ -9,5 +9,5 @@ TheoremDoc le_of_lt as "厳密な不等式から等号を含む不等式を示�
 /-- 実数では、`sub_eq_zero` は `b - c = 0 ↔ b = c` を表します。`.mp` で差が0であることから等号を、`.mpr` で等号から差が0であることを示します。 -/
 TheoremDoc sub_eq_zero as "差が0であることと等しいことの同値"
 
-/-- `False.elim h` は、矛盾の証明 `h : False` から、現在のゴールを示します。矛盾が生じる場合を閉じるときに使えます。 -/
+/-- `False.elim h` は、矛盾の証明 `h : False` から、現在のゴールを示します。矛盾が生じる場合を閉じるときに使えます。例えば `ha : a ≠ 0` は `a = 0 → False` なので、`hzero : a = 0` があれば `ha hzero : False` が得られます。その証明を `False.elim` に渡します。 -/
 DefinitionDoc False.elim as "矛盾からゴールを示す"
