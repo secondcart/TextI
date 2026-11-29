@@ -1,7 +1,7 @@
 import Game.Doc.ParityInequalitiesSets
 
 World "ParityInequalitiesSets"
-Level 9
+Level 10
 Title "3離れた二つの整数の積は偶数"
 
 Introduction "

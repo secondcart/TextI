@@ -29,4 +29,7 @@ Statement multiple_of_iff_dvd (m n : ℤ) : MultipleOf m n ↔ m ∣ n := by
 
 Conclusion "
 `MultipleOf m n` と `m ∣ n` が同値であることを、両方向で確認しました。`m ∣ n` は数学書でもよく使う整除記号です。`m ∣ n` は「`m` は `n` を割り切る」であり、`n ∣ m` と取り違えないようにしましょう。
+
+
+整除の定義は m=0 の場合も使えます。0∣n は n=0 のとき、かつそのときに限り成立します。0で割る計算をしているわけではありません。
 "

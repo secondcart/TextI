@@ -30,10 +30,13 @@ Statement (n : ℕ) (hn : 4 ≤ n) : n ^ 2 ≤ 2 ^ n := by
       exact hk
     Hint (hidden := true) "`hmul` と `hk` から `(k + 1) ^ 2 ≤ 2 * k ^ 2` が従います。`nlinarith` を使いましょう。"
     have h : (k + 1) ^ 2 ≤ 2 * k ^ 2 := by
-      nlinarith [hmul]
+      nlinarith [hmul, hk]
     Hint (hidden := true) "帰納法の仮定 `ih` の両辺を2倍すると、今示した `h` とつなぐための不等式が得られます。"
     omega
 
 NewTheorem Nat.le_induction Nat.mul_le_mul_left
 
-Conclusion "4を基底として、`k ≥ 4` と帰納法の仮定を使いました。特に `hmul : 4k ≤ k²` を先に証明してから `(k + 1)² ≤ 2k²` につなげています。`rw [pow_succ (2 : ℕ) k]` と明示したのは、左辺の平方ではなく右辺の `2 ^ (k + 1)` を展開するためです。"
+Conclusion "4を基底として、`k ≥ 4` と帰納法の仮定を使いました。特に `hmul : 4k ≤ k²` を先に証明してから `(k + 1)² ≤ 2k²` につなげています。`rw [pow_succ (2 : ℕ) k]` と明示したのは、左辺の平方ではなく右辺の `2 ^ (k + 1)` を展開するためです。
+
+最後の `omega` は `h : (k+1)^2 ≤ 2*k^2` と、帰納法の仮定 `ih : k^2 ≤ 2^k` をつなぐ計算です。どちらの不等式も必要な理由を説明してみましょう。
+"

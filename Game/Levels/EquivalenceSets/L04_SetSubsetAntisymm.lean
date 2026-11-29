@@ -4,7 +4,7 @@ import Game.Doc.EquivalenceSets
 TheoremDoc Set.Subset.antisymm as "互いに含まれる集合は等しい"
 
 World "EquivalenceSets"
-Level 6
+Level 7
 Title "二方向の包含から集合の等号を示す"
 
 Introduction "

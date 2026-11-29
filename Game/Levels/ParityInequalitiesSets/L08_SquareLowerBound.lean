@@ -1,7 +1,7 @@
 import Game.Doc.ParityInequalitiesSets
 
 World "ParityInequalitiesSets"
-Level 8
+Level 9
 Title "実数の2乗に1を足すと、その実数の2倍以上になる"
 
 Introduction "

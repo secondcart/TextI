@@ -39,5 +39,5 @@ Conclusion "
 ### `nlinarith` を使う別解
 `nlinarith` は、2乗を含む式の整理も扱えます。この問題なら、`nlinarith [sq_nonneg (x - y)]` でも証明できます。ここで `sq_nonneg (x - y)` は `(x - y) ^ 2 ≥ 0` という手がかりです。`nlinarith` が何も手がかりを与えずに証明方針を発見しているわけではありません。
 
-次の第8問や第11問では、`ring` と `linarith only` による方法、または `nlinarith` による方法を自分で選んでみましょう。
+次の第9問や第12問では、`ring` と `linarith only` による方法、または `nlinarith` による方法を自分で選んでみましょう。
 "

@@ -1,7 +1,7 @@
 import Game.Doc.ParityInequalitiesSets
 
 World "ParityInequalitiesSets"
-Level 5
+Level 6
 Title "共通部分と和集合を組み合わせる"
 
 Introduction "

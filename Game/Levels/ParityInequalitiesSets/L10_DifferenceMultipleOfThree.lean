@@ -1,7 +1,7 @@
 import Game.Doc.ParityInequalitiesSets
 
 World "ParityInequalitiesSets"
-Level 10
+Level 11
 Title "3の倍数どうしの差も3の倍数"
 
 Introduction "

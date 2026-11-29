@@ -1,7 +1,7 @@
 import Game.Doc.ParityInequalitiesSets
 
 World "ParityInequalitiesSets"
-Level 12
+Level 13
 Title "和の2乗の上界を反例で調べる"
 
 Introduction "

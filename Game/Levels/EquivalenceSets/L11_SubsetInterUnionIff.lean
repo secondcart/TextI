@@ -1,7 +1,7 @@
 import Game.Doc.EquivalenceSets
 
 World "EquivalenceSets"
-Level 9
+Level 10
 Title "集合に関する三つの条件を一周してつなぐ"
 
 Introduction "

@@ -1,7 +1,7 @@
 import Game.Doc.ParityInequalitiesSets
 
 World "ParityInequalitiesSets"
-Level 6
+Level 7
 Title "3倍しても上限を超えない正の実数を選ぶ"
 
 Introduction "

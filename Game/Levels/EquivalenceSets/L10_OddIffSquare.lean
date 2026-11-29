@@ -2,7 +2,7 @@ import Game.Doc.EquivalenceSets
 import Game.Levels.ContrapositionParity
 
 World "EquivalenceSets"
-Level 10
+Level 11
 Title "整数とその2乗の奇数性は同値"
 
 Introduction "

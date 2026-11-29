@@ -1,7 +1,7 @@
 import Game.Doc.ParityInequalitiesSets
 
 World "ParityInequalitiesSets"
-Level 7
+Level 8
 Title "奇数どうしの和は偶数"
 
 Introduction "

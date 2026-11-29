@@ -3,9 +3,12 @@ import Game.Levels.ContradictionIrrationality
 
 World "ExistenceUniqueness"
 Level 3
-Title "平方根を足した数と引いた数の少なくとも一方は無理数"
+Title "発展：平方根を足した数と引いた数の少なくとも一方は無理数"
 
 Introduction "
+### 発展課題の読み方
+この問題は第6回の無理数性の復習を兼ねます。まず紙で、二つの数が有理数なら差はどうなるかを考えます。次に型変換を含む Lean の証明を、(1) 場合分け、(2) 有理数 p と q の取り出し、(3) √2 の有理数表示との矛盾、に分けて進めましょう。最初からすべてを自力で入力する必要はありません。
+
 ### どちらが成立するかを決めずに証明する
 実数 `x` について、`x + Real.sqrt 2` と `x - Real.sqrt 2` の少なくとも一方が無理数であることを示します。 `∨` は「または」を表し、両方が無理数である場合も含みます。
 
@@ -32,12 +35,12 @@ Introduction "
 Statement (x : ℝ) :
     Irrational (x + Real.sqrt 2) ∨
     Irrational (x - Real.sqrt 2) := by
-  Hint (hidden := true) "左側が無理数かどうかを `by_cases hsum : Irrational ({x} + Real.sqrt 2)` で場合分けしましょう。"
+  Hint "左側が無理数かどうかを `by_cases hsum : Irrational ({x} + Real.sqrt 2)` で場合分けしましょう。"
   by_cases hsum : Irrational (x + Real.sqrt 2)
   · left
     exact hsum
   · right
-    Hint (hidden := true) "右側が無理数でないと仮定して矛盾を示します。`by_contra hdiff` とすると `hdiff : ¬ Irrational ({x} - Real.sqrt 2)` が得られます。"
+    Hint "右側が無理数でないと仮定して矛盾を示します。`by_contra hdiff` とすると `hdiff : ¬ Irrational ({x} - Real.sqrt 2)` が得られます。"
     by_contra hdiff
     Hint (hidden := true) "`exists_rat_of_not_irrational` に `hsum` を使い、`{x} + √2` を有理数 `p` で表します。証人は既習の `rcases` で取り出せます。"
     have hp_exists : ∃ p : ℚ, x + Real.sqrt 2 = (p : ℝ) := by

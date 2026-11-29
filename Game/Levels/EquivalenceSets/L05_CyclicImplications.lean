@@ -1,7 +1,7 @@
 import Game.Doc.EquivalenceSets
 
 World "EquivalenceSets"
-Level 7
+Level 8
 Title "三つの含意をつないで同値を示す"
 
 Introduction "

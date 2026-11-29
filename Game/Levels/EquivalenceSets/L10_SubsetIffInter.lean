@@ -1,7 +1,7 @@
 import Game.Doc.EquivalenceSets
 
 World "EquivalenceSets"
-Level 8
+Level 9
 Title "部分集合と共通部分の等号の同値"
 
 Introduction "
