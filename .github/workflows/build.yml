@@ -37,6 +37,9 @@ jobs:
       - name: build GameServer
         run: lake build GameServer
 
+      - name: Patch game data for frontend compatibility
+        run: python3 scripts/patch_gamedata_compat.py
+
       - name: empty the .ilean files
         run: find -L .lake -name '*.ilean' -exec truncate -s 0 {} +
 
