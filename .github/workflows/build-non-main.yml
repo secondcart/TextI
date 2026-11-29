@@ -1,0 +1,39 @@
+name: build-non-main
+run-name: Build the game
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches-ignore:
+      - 'main'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: check Lean version
+        run: |
+          cat lean-toolchain
+          lean --version
+          lake --version
+
+      - name: check dependency manifest
+        run: test -f lake-manifest.json
+
+      - name: get Mathlib cache
+        run: lake exe cache get
+
+      - name: build game
+        run: lake build
+
+      - name: build Gameserver
+        run: lake build Gameserver
