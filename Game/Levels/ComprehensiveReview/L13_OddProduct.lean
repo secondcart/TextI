@@ -22,4 +22,6 @@ Statement (a b : ℤ) (ha : IsOdd a) (hb : IsOdd b) : IsOdd (a * b) := by
   rw [hm, hn]
   ring
 
-Conclusion "奇数の定義を二つの仮定から使い、積を2の倍数に1を足した形に表しました。"
+Conclusion "
+奇数の定義を二つの仮定から使い、積を2の倍数に1を足した形に表しました。逆に積が奇数なら、因子は必ず両方とも奇数になるでしょうか。次の問題で調べます。
+"

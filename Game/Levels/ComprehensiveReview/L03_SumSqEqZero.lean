@@ -17,24 +17,23 @@ Introduction "
 /-- 実数 `x` と `y` の平方の和が0なら、両方の数が0であることを示してください。 -/
 Statement sum_sq_eq_zero (x y : ℝ) (h : x ^ 2 + y ^ 2 = 0) :
     x = 0 ∧ y = 0 := by
-  Hint (hidden := true) "二つの非負な数を足して0になるなら、それぞれが0です。`sq_nonneg` で平方の非負性を使い、`have hx2 : {x} ^ 2 = 0 := by nlinarith only [{h}, sq_nonneg {x}, sq_nonneg {y}]` と書いてみましょう。"
+  Hint (hidden := true) "二つの非負な数を足して0になるとき、それぞれの数はどうなりますか。平方の非負性を使いましょう。"
   have hx2 : x ^ 2 = 0 := by nlinarith only [h, sq_nonneg x, sq_nonneg y]
-  Hint (hidden := true) "`{y}` の平方も、同じ三つの事実から0だと分かります。`have hy2 : {y} ^ 2 = 0 := by nlinarith only [{h}, sq_nonneg {x}, sq_nonneg {y}]` と書きます。"
+  Hint (hidden := true) "もう一方の平方も同じ理由で0になります。`nlinarith only` に和の等式と二つの平方の非負性を渡せます。"
   have hy2 : y ^ 2 = 0 := by nlinarith only [h, sq_nonneg x, sq_nonneg y]
-  Hint (hidden := true) "ここまでで両方の平方が0だと分かりました。`constructor` で `∧` の両側を別々のゴールにしましょう。"
+  Hint (hidden := true) "結論は連言です。二つの等式を別々に示しましょう。"
   constructor
-  · Hint (hidden := true) "平方を掛け算の形に直しましょう。`have hxx : {x} * {x} = 0 := by simpa [pow_two] using {hx2}` と書くと、すでにある等式を `pow_two` で書き換えて使えます。"
-    have hxx : x * x = 0 := by simpa [pow_two] using hx2
-    Hint (hidden := true) "`mul_eq_zero.mp` は、積が0なら少なくとも一方の因子が0だと示します。`rcases mul_eq_zero.mp {hxx} with hx | hx` で、どちらの因子が0かに応じて場合を分けます。"
-    rcases mul_eq_zero.mp hxx with hx | hx
-    · Hint (hidden := true) "両方の因子が `{x}` なので、どちらの場合も `exact {hx}` で示せます。"
-      exact hx
+  · Hint (hidden := true) "`rw [pow_two] at {hx2}` で積が0という等式に直します。`mul_eq_zero.mp` から二つの場合を取り出しましょう。"
+    rw [pow_two] at hx2
+    rcases mul_eq_zero.mp hx2 with hx | hx
     · exact hx
-  · Hint (hidden := true) "`{y}` についても、まず平方を積に直します。`have hyy : {y} * {y} = 0 := by simpa [pow_two] using {hy2}` と書きましょう。"
-    have hyy : y * y = 0 := by simpa [pow_two] using hy2
-    Hint (hidden := true) "`rcases mul_eq_zero.mp {hyy} with hy | hy` で二つの場合に分けます。それぞれの仮定はゴールそのものです。"
-    rcases mul_eq_zero.mp hyy with hy | hy
+    · exact hx
+  · Hint (hidden := true) "もう一方も同じ方針です。紙の証明で『同様に』と省略される部分を自分で書いてみましょう。"
+    rw [pow_two] at hy2
+    rcases mul_eq_zero.mp hy2 with hy | hy
     · exact hy
     · exact hy
 
-Conclusion "平方が非負であることを使い、各平方が0だと分かってから、元の数も0であることを示しました。"
+Conclusion "
+平方が非負であることから各平方が0となり、積が0なら少なくとも片方の因子が0という性質から元の数も0になります。紙の証明で「同様に」と省略できる箇所をLeanで再現しました。`nlinarith` は平方の等式を導く計算に使いましたが、証明の方針は平方の非負性です。
+"

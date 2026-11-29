@@ -10,22 +10,30 @@ Title "5で割った余りから平方の性質を調べる"
 
 Introduction "
 `n % 5` は、自然数 `n` を5で割った余りです。もとの数の余りと、平方の余りを比べます。これを使って、平方が5の倍数になるのはどの場合か考えましょう。
+
+第2問と同じく、商を k、余りを r として n=5k+r と表します。平方を展開すると n²=25k²+10kr+r² となるため、平方の余りは r² の余りと一致します。r が0, 1, 2, 3, 4 のとき、平方の余りは順に0, 1, 4, 4, 1です。余りが0でない場合に、平方が5の倍数という仮定とどう矛盾するか考えましょう。
 "
 
 /-- 自然数 `n` の平方が5で割り切れるとき、`n` も5で割り切れることを示してください。 -/
 Statement five_dvd_of_square_nat (n : ℕ) (h : 5 ∣ n ^ 2) : 5 ∣ n := by
-  Hint (hidden := true) "もとの数の余りは0から4までのいずれかです。それぞれを2乗し、平方を5で割った余りを調べましょう。"
+  Hint (hidden := true) "第2問を思い出しましょう。まず平方が5倍になることを表す整数（ここでは自然数）を取り出します。"
   rcases h with ⟨m, hm⟩
-  have hc : n % 5 = 0 ∨ n % 5 = 1 ∨ n % 5 = 2 ∨ n % 5 = 3 ∨ n % 5 = 4 := by omega
-  rcases hc with h0 | h1 | h2 | h3 | h4
-  · omega
-  · have hr : n ^ 2 % 5 = 1 := by rw [Nat.pow_mod, h1]
+  Hint (hidden := true) "商 n / 5 を証人に選び、余り0から4の五つの形を `omega` で示せます。"
+  have hc : ∃ k : ℕ, n = 5 * k ∨ n = 5 * k + 1 ∨ n = 5 * k + 2 ∨ n = 5 * k + 3 ∨ n = 5 * k + 4 := by
+    use n / 5
     omega
-  · have hr : n ^ 2 % 5 = 4 := by rw [Nat.pow_mod, h2]
+  rcases hc with ⟨k, h0 | h1 | h2 | h3 | h4⟩
+  · exact ⟨k, h0⟩
+  · Hint (hidden := true) "余り1の場合は平方を5倍の式に1を足した形にします。`rw` と `ring` で等式を作り、`omega` で矛盾を示しましょう。"
+    have hr : n ^ 2 = 5 * (5 * k ^ 2 + 2 * k) + 1 := by rw [h1]; ring
     omega
-  · have hr : n ^ 2 % 5 = 4 := by rw [Nat.pow_mod, h3]
+  · have hr : n ^ 2 = 5 * (5 * k ^ 2 + 4 * k) + 4 := by rw [h2]; ring
     omega
-  · have hr : n ^ 2 % 5 = 1 := by rw [Nat.pow_mod, h4]
+  · have hr : n ^ 2 = 5 * (5 * k ^ 2 + 6 * k + 1) + 4 := by rw [h3]; ring
+    omega
+  · have hr : n ^ 2 = 5 * (5 * k ^ 2 + 8 * k + 3) + 1 := by rw [h4]; ring
     omega
 
-Conclusion "平方の余りが0になるのは、元の数の余りが0の場合です。この性質を分子と分母の両方に使います。"
+Conclusion "
+平方の余りが0になるのは、元の数の余りが0の場合だけです。余り1〜4の場合は平方を5倍の自然数に1または4を足した形に直し、仮定との矛盾を `omega` で示しました。第2問と同じ証明方針で、割る数が変わっても使える考え方です。この性質を次問で二つの数に適用します。
+"

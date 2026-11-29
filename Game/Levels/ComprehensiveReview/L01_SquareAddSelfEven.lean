@@ -16,14 +16,16 @@ Introduction "
 
 /-- 任意の整数 `n` について、`n ^ 2 + n` が2の倍数であることを示してください。 -/
 Statement square_add_self_even (n : ℤ) : (2 : ℤ) ∣ n ^ 2 + n := by
-  Hint (hidden := true) "整数は偶数か奇数です。`rcases Int.even_or_odd' {n} with ⟨k, heven | hodd⟩` で二つの形を取り出せます。"
+  Hint (hidden := true) "整数は偶数か奇数です。第4回の偶奇の場合分けを思い出し、どちらの場合も和を2と整数の積にしましょう。困ったら `Int.even_or_odd'` の型を確認して `rcases` を使います。"
   rcases Int.even_or_odd' n with ⟨k, heven | hodd⟩
-  · Hint (hidden := true) "偶数の場合は `{heven}` により、和が `4 * {k} ^ 2 + 2 * {k}` になります。2をくくって `refine ⟨2 * {k} ^ 2 + {k}, ?_⟩` で整数を選び、`rw [{heven}]` と `ring` で等式を示しましょう。"
+  · Hint (hidden := true) "偶数の場合は `{heven}` を代入して展開し、2をくくった残りを証人にします。`refine` で証人を選びましょう。"
     refine ⟨2 * k ^ 2 + k, ?_⟩
+    Hint (hidden := true) "選んだ整数で等式を示す段階です。`rw [{heven}]` と `ring` を使いましょう。"
     rw [heven]
     ring
-  · Hint (hidden := true) "奇数の場合は `{hodd}` により、和が `4 * {k} ^ 2 + 6 * {k} + 2` になります。2をくくって `refine ⟨2 * {k} ^ 2 + 3 * {k} + 1, ?_⟩` で整数を選び、`rw [{hodd}]` と `ring` で等式を示しましょう。"
+  · Hint (hidden := true) "奇数の場合も `{hodd}` を代入して展開し、2をくくった残りを証人にします。"
     refine ⟨2 * k ^ 2 + 3 * k + 1, ?_⟩
+    Hint (hidden := true) "選んだ整数で等式を示す段階です。`rw [{hodd}]` と `ring` を使いましょう。"
     rw [hodd]
     ring
 

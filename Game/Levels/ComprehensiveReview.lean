@@ -5,15 +5,15 @@ import Game.Levels.ComprehensiveReview.L04_UnionEqIffSubset
 import Game.Levels.ComprehensiveReview.L05_SixDvdSevenPow
 import Game.Levels.ComprehensiveReview.L06_SumNaturalsBound
 import Game.Levels.ComprehensiveReview.L07_DivisibilityDifference
-import Game.Levels.ComprehensiveReview.L07_DivisibilityCounterexample
+import Game.Levels.ComprehensiveReview.L08_DivisibilityCounterexample
 import Game.Levels.ComprehensiveReview.L09_ProductOfDivisorsCounterexample
 import Game.Levels.ComprehensiveReview.L10_FiveDvdSquare
 import Game.Levels.ComprehensiveReview.L11_CoprimeSquareFive
-import Game.Levels.ComprehensiveReview.L08_SqrtFiveIrrational
-import Game.Levels.ComprehensiveReview.L09_OddProduct
+import Game.Levels.ComprehensiveReview.L12_SqrtFiveIrrational
+import Game.Levels.ComprehensiveReview.L13_OddProduct
 import Game.Levels.ComprehensiveReview.L14_OddProductConverse
-import Game.Levels.ComprehensiveReview.L10_CubeSubSelfDivisible
-import Game.Levels.ComprehensiveReview.L11_LinearSystemUnique
+import Game.Levels.ComprehensiveReview.L15_CubeSubSelfDivisible
+import Game.Levels.ComprehensiveReview.L16_LinearSystemUnique
 
 World "ComprehensiveReview"
 Title "総合演習"
@@ -23,7 +23,13 @@ Introduction "
 
 まず変数の型を確かめ、仮定と結論を読み分けましょう。結論が定義で書き換えられるなら、示すべき等式や見つけるべき数を具体的にします。次に、仮定からその形を作れそうか考えます。直接証明に加え、対偶、背理法、場合分け、数学的帰納法など、これまで出会った方法を思い出しましょう。一つの問題に複数の証明方法が見つかることもあります。
 
-全16問の証明欄は空欄から始まります。1〜5問目には、必要に応じて手順を一つずつ確認できるヒントがあります。6〜16問目では、証明の方針を考えるための手がかりを開けます。証明を書き終えたら、なぜその方法を選んだか、自分の言葉で振り返ってみましょう。
+全16問の証明欄は空欄から始まります。まずはヒントを開かずに、命題の論理構造と証明方針を紙に書いてみましょう。1〜5問目では方針から具体的な手順へと進むヒントがあり、6〜16問目でも必要に応じて手がかりを確認できます。ヒントを使っても構いませんが、その後に見ずに再現してみましょう。全称命題を否定するときは反例がすべての仮定を満たすこと、同値では両方向を示すこと、存在と一意性では二つの条件を区別することを意識してください。証明を書き終えたら、なぜその方法を選んだか、自分の言葉で振り返ってみましょう。
 "
 
-Conclusion "第14回の総合演習をクリアしました。命題の形と使える仮定を確認し、問題に合わせて証明方法を選び、これまでの13回で学んだ技法を組み合わせました。"
+Conclusion "
+全14回の学習が終了しました。最初は偶数の定義から証明を始め、論理と量化記号、直接証明、対偶、背理法、同値、存在と一意性、数学的帰納法、反例、読みやすい証明、証明の組み立て方、数学書の読み方を学びました。最終回では、問題に合わせて方法を選び、以前に証明した結果を組み合わせました。
+
+振り返りとして、命題の型・仮定・結論を読めるか、各行の根拠を説明できるか、仮定を外した場合の反例を考えられるか、証明を見ずに再構成できるかを確認しましょう。分からないところは前の回に戻って構いません。
+
+これから数学書を読むときにも、定義を確認し、仮定と結論を読み分け、証明の方針を考えてみましょう。省略された計算や論理は紙やLeanで補い、必要なら以前の定理に戻ります。このゲームのクリアは大学数学の学習の終わりではなく、自分で学び進めるための出発点です。
+"

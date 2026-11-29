@@ -17,28 +17,31 @@ Introduction "
 /-- 和集合 `A ∪ B` が `B` に等しいことと、`A` が `B` に含まれることが同値であると示してください。 -/
 Statement union_eq_iff_subset {α : Type*} (A B : Set α) :
     A ∪ B = B ↔ A ⊆ B := by
-  Hint (hidden := true) "まず `constructor` で、同値を二つの向きに分けます。"
+  Hint (hidden := true) "同値命題は二方向を別々に考えます。"
   constructor
-  · Hint (hidden := true) "一つ目の向きでは `intro h` で集合の等号を受け取ります。次に `intro x hx` で、`{A}` に属する任意の要素 `x` とその所属の証明 `hx` を受け取ります。"
-    intro h
+  · intro h
     intro x hx
-    Hint (hidden := true) "`{x}` は `{A}` に属するので、和集合 `{A} ∪ {B}` にも属します。`have h_union : {x} ∈ {A} ∪ {B} := Or.inl {hx}` と書きます。`Or.inl` は「または」の左側の証明を使います。"
-    have h_union : x ∈ A ∪ B := Or.inl hx
-    Hint (hidden := true) "等号 `{h}` を使い、`rw [{h}] at {h_union}` で和集合を `{B}` に置き換えます。得られた仮定を `exact {h_union}` で使いましょう。"
-    rw [h] at h_union
-    exact h_union
-  · Hint (hidden := true) "逆の向きでは `intro h` で包含関係を受け取り、`apply Set.Subset.antisymm` で集合の等号を二方向の包含に分けましょう。"
-    intro h
-    apply Set.Subset.antisymm
-    · Hint (hidden := true) "和集合から任意の要素を受け取るため `intro x hx` と書きます。その要素がどちらの集合に属するかを `rcases hx with ha | hb` で場合分けしましょう。"
-      intro x hx
+    Hint (hidden := true) "Aの任意の要素は和集合にも属します。所属を表す論理和の左側を `left` で示しましょう。"
+    have hu : x ∈ A ∪ B := by
+      left
+      exact hx
+    Hint (hidden := true) "和集合を仮定の等号でBに置き換えると、欲しい所属が得られます。"
+    rw [h] at hu
+    exact hu
+  · intro h
+    Hint (hidden := true) "集合の等号を、任意の要素の所属の同値に帰着させます。`ext x` を使いましょう。"
+    ext x
+    constructor
+    · intro hx
+      Hint (hidden := true) "和集合への所属は論理和です。`rcases` で場合分けし、包含の仮定が必要な場合を見極めましょう。"
       rcases hx with ha | hb
-      · Hint (hidden := true) "`{x}` は `{A}` に属します。仮定 `{h}` を使うと `{B}` にも属するので、`exact {h} {ha}` で示せます。"
-        exact h ha
-      · Hint (hidden := true) "ここでは `{x}` が `{B}` に属する証明がすでにあります。`exact {hb}` でゴールを示せます。"
-        exact hb
-    · Hint (hidden := true) "今度は `{B}` に属する要素を `intro x hx` で受け取ります。`exact Or.inr hx` と書くと、和集合の所属を表す「または」の右側を満たせます。"
-      intro x hx
-      exact Or.inr hx
+      · exact h ha
+      · exact hb
+    · intro hx
+      Hint (hidden := true) "Bへの所属が分かっています。和集合への所属を示すには `right` を使えます。"
+      right
+      exact hx
 
-Conclusion "同値の二方向を示し、集合の等号を証明する向きではさらに二方向の包含を使いました。"
+Conclusion "
+同値の二方向を示しました。集合の等号を証明する向きでは `ext` により、任意の要素について所属が同値であることを示しました。包含の仮定は、Aの要素をBの要素とみなす場合に使っています。
+"

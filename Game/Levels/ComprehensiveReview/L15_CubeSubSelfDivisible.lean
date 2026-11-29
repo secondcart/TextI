@@ -10,6 +10,8 @@ Title "立方から元の数を引くと6の倍数になる"
 Introduction "
 ### 立方と元の数の差
 任意の整数 `n` について、差 `n ^ 3 - n` が6の倍数であることを示します。まず式の形から、これまでに示した性質を使えそうか考えましょう。途中で別の性質が必要になったら、その性質を補題として先に示すこともできます。
+
+証明を組み立てる際は、まず2による整除、次に3による整除、最後に6による整除という三つの段階に分けられないか考えましょう。第9問で見たように、二つの整除性だけから積による整除性を無条件に結論づけることはできません。最後の段階も根拠を示す必要があります。
 "
 
 /-- 任意の整数 `n` について、`n ^ 3 - n` が6の倍数であることを示してください。 -/
@@ -41,7 +43,7 @@ Statement six_dvd_cube_sub_self (n : ℤ) : (6 : ℤ) ∣ n ^ 3 - n := by
   rcases hthree with ⟨q, hq⟩
   rcases Int.even_or_odd' q with ⟨r, heven | hodd⟩
   · exact ⟨r, by rw [hq, heven]; ring⟩
-  · apply False.elim
+  · exfalso
     rcases htwo with ⟨s, hs⟩
     rw [hq, hodd] at hs
     omega
