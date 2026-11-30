@@ -29,30 +29,30 @@ Statement : ∀ n : ℕ, 2 ≤ n → ∃ p : ℕ, Nat.Prime p ∧ p ∣ n := by
   intro hk
   Hint "`by_cases hp : Nat.Prime k` で `k` が素数かどうかの場合に分けます。"
   by_cases hp : Nat.Prime k
-  · Hint "`k` 自身が素数なら、探している素因数は `k` です。`refine ⟨k, hp, 1, ?_⟩` とすると、素数 `k` を選び、`k = k * 1` を示すゴールが残ります。"
-    refine ⟨k, hp, 1, ?_⟩
-    ring
-  · Hint "`k` が素数でない場合、`Nat.exists_dvd_of_not_prime2` で、`k` を割り切る2以上かつ `k` 未満の数が存在することを示します。"
-    have hex : ∃ m : ℕ, m ∣ k ∧ 2 ≤ m ∧ m < k := by
-      apply Nat.exists_dvd_of_not_prime2
-      · exact hk
-      · exact hp
-    Hint "存在を示したので、`rcases hex with ⟨m, hmk, hm2, hmlt⟩` で、小さい約数 `m` と三つの性質を取り出しましょう。"
-    rcases hex with ⟨m, hmk, hm2, hmlt⟩
-    Hint "次は `m` に強い帰納法の仮定 `ih` を適用し、`m` の素因数があると証明します。必要なのは `m < k` と `2 ≤ m` です。"
-    have hprime : ∃ p : ℕ, Nat.Prime p ∧ p ∣ m := by
-      apply ih
-      · exact hmlt
-      · exact hm2
-    Hint "`rcases hprime with ⟨p, hpp, hpm⟩` で素因数 `p` を取り出します。"
-    rcases hprime with ⟨p, hpp, hpm⟩
-    Hint "`m ∣ k` と `p ∣ m` から、それぞれ商を取り出します。`rcases hmk with ⟨b, hb⟩`、`rcases hpm with ⟨a, ha⟩` を使いましょう。"
-    rcases hmk with ⟨b, hb⟩
-    rcases hpm with ⟨a, ha⟩
-    Hint "`k = m * b` と `m = p * a` が得られました。これを合わせると `k = p * (a * b)` です。`refine ⟨p, hpp, a * b, ?_⟩` で証人を指定し、`rw [hb, ha]`、`ring` と進めましょう。"
-    refine ⟨p, hpp, a * b, ?_⟩
-    rw [hb, ha]
-    ring
+  Hint "`k` 自身が素数なら、探している素因数は `k` です。`refine ⟨k, hp, 1, ?_⟩` とすると、素数 `k` を選び、`k = k * 1` を示すゴールが残ります。"
+  refine ⟨k, hp, 1, ?_⟩
+  ring
+  Hint "`k` が素数でない場合、`Nat.exists_dvd_of_not_prime2` で、`k` を割り切る2以上かつ `k` 未満の数が存在することを示します。"
+  have hex : ∃ m : ℕ, m ∣ k ∧ 2 ≤ m ∧ m < k
+  apply Nat.exists_dvd_of_not_prime2
+  exact hk
+  exact hp
+  Hint "存在を示したので、`rcases hex with ⟨m, hmk, hm2, hmlt⟩` で、小さい約数 `m` と三つの性質を取り出しましょう。"
+  rcases hex with ⟨m, hmk, hm2, hmlt⟩
+  Hint "次は `m` に強い帰納法の仮定 `ih` を適用し、`m` の素因数があると証明します。必要なのは `m < k` と `2 ≤ m` です。"
+  have hprime : ∃ p : ℕ, Nat.Prime p ∧ p ∣ m
+  apply ih
+  exact hmlt
+  exact hm2
+  Hint "`rcases hprime with ⟨p, hpp, hpm⟩` で素因数 `p` を取り出します。"
+  rcases hprime with ⟨p, hpp, hpm⟩
+  Hint "`m ∣ k` と `p ∣ m` から、それぞれ商を取り出します。`rcases hmk with ⟨b, hb⟩`、`rcases hpm with ⟨a, ha⟩` を使いましょう。"
+  rcases hmk with ⟨b, hb⟩
+  rcases hpm with ⟨a, ha⟩
+  Hint "`k = m * b` と `m = p * a` が得られました。これを合わせると `k = p * (a * b)` です。`refine ⟨p, hpp, a * b, ?_⟩` で証人を指定し、`rw [hb, ha]`、`ring` と進めましょう。"
+  refine ⟨p, hpp, a * b, ?_⟩
+  rw [hb, ha]
+  ring
 
 NewTheorem Nat.exists_dvd_of_not_prime2
 

@@ -30,22 +30,22 @@ Introduction "
 Statement (n : ℤ) : IsOdd n ↔ ∃ k : ℤ, n = 2 * k - 1 := by
   Hint "`constructor` で左右の含意に分けましょう。"
   constructor
-  · Hint "`intro h` と書き、左の条件を仮定として受け取ります。"
-    intro h
-    Hint "`rcases {h} with ⟨k, hk⟩` で奇数の定義にある整数と等式を得られます。"
-    rcases h with ⟨k, hk⟩
-    Hint "`2 * {k} + 1` と `2 * ({k} + 1) - 1` は同じです。`use {k} + 1` で整数を選び、`rw [{hk}]` と `ring` で等式を確かめましょう。"
-    use k + 1
-    rw [hk]
-    ring
-  · Hint "逆向きでは `intro h` に続けて `rcases h with ⟨k, hk⟩` と書き、`n = 2 * k - 1` と表せる整数を受け取ります。"
-    intro h
-    rcases h with ⟨k, hk⟩
-    Hint "`unfold IsOdd` でゴールを奇数の定義に戻しましょう。今度は `2 * {k} - 1` を、どの整数を2倍して1を足した形にできますか。"
-    unfold IsOdd
-    use k - 1
-    rw [hk]
-    ring
+  Hint "`intro h` と書き、左の条件を仮定として受け取ります。"
+  intro h
+  Hint "`rcases {h} with ⟨k, hk⟩` で奇数の定義にある整数と等式を得られます。"
+  rcases h with ⟨k, hk⟩
+  Hint "`2 * {k} + 1` と `2 * ({k} + 1) - 1` は同じです。`use {k} + 1` で整数を選び、`rw [{hk}]` と `ring` で等式を確かめましょう。"
+  use k + 1
+  rw [hk]
+  ring
+  Hint "逆向きでは `intro h` に続けて `rcases h with ⟨k, hk⟩` と書き、`n = 2 * k - 1` と表せる整数を受け取ります。"
+  intro h
+  rcases h with ⟨k, hk⟩
+  Hint "`unfold IsOdd` でゴールを奇数の定義に戻しましょう。今度は `2 * {k} - 1` を、どの整数を2倍して1を足した形にできますか。"
+  unfold IsOdd
+  use k - 1
+  rw [hk]
+  ring
 
 NewDefinition IsOdd
 

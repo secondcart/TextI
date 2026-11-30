@@ -27,22 +27,22 @@ Statement consecutive_product_even (n : ℤ) :
   rcases Int.even_or_odd' n with ⟨k, hk⟩
   Hint "`{hk}` は `∨` を含む仮定です。`rcases {hk} with heven | hodd` で二つの場合に分けましょう。"
   rcases hk with heven | hodd
-  · Hint "まず `{heven}` を使える場合です。`unfold IsEven` で積を2倍の形に書くゴールにしましょう。"
-    unfold IsEven
-    Hint "`n = 2 * {k}` なので、積は `(2 * {k}) * (n + 1)` と書けます。2をくくった `use {k} * (n + 1)` で整数を指定しましょう。"
-    use k * (n + 1)
-    Hint "`rw [{heven}]` で `n` を偶数の式に置き換えましょう。"
-    rw [heven]
-    Hint "`ring` で、2をくくった形が元の積と等しいことを確かめましょう。"
-    ring
-  · Hint "次は `{hodd}` を使える場合です。ここでも `unfold IsEven` で偶数の定義を開きましょう。"
-    unfold IsEven
-    Hint "`n = 2 * {k} + 1` なので、`n + 1` は `2 * ({k} + 1)` です。積の2を除いた `use n * ({k} + 1)` で整数を指定しましょう。"
-    use n * (k + 1)
-    Hint "`rw [{hodd}]` で `n` を奇数の式に置き換えましょう。"
-    rw [hodd]
-    Hint "残りの等式も `ring` で確かめられます。"
-    ring
+  Hint "まず `{heven}` を使える場合です。`unfold IsEven` で積を2倍の形に書くゴールにしましょう。"
+  unfold IsEven
+  Hint "`n = 2 * {k}` なので、積は `(2 * {k}) * (n + 1)` と書けます。2をくくった `use {k} * (n + 1)` で整数を指定しましょう。"
+  use k * (n + 1)
+  Hint "`rw [{heven}]` で `n` を偶数の式に置き換えましょう。"
+  rw [heven]
+  Hint "`ring` で、2をくくった形が元の積と等しいことを確かめましょう。"
+  ring
+  Hint "次は `{hodd}` を使える場合です。ここでも `unfold IsEven` で偶数の定義を開きましょう。"
+  unfold IsEven
+  Hint "`n = 2 * {k} + 1` なので、`n + 1` は `2 * ({k} + 1)` です。積の2を除いた `use n * ({k} + 1)` で整数を指定しましょう。"
+  use n * (k + 1)
+  Hint "`rw [{hodd}]` で `n` を奇数の式に置き換えましょう。"
+  rw [hodd]
+  Hint "残りの等式も `ring` で確かめられます。"
+  ring
 
 NewTheorem Int.even_or_odd'
 

@@ -23,12 +23,11 @@ Statement (a b : ℤ)
   rcases hb with ⟨l, hl⟩
   Hint (hidden := true) "`hk` と `hl` で和を書き換えると、末尾に足される1が二つあります。この二つをまとめると、和から2をくくれます。"
   refine ⟨(k + l + 1 : ℤ), ?_⟩
-  calc
-    a + b = (2 * k + 1) + (2 * l + 1) := by rw [hk, hl]
-    _ = 2 * (k + l + 1) := by ring
+  rw [hk, hl]
+  ring
 
 Conclusion "
 紙では、`a = 2k + 1`、`b = 2l + 1` と別々の整数で表します。すると `a + b = 2(k + l + 1)` なので、`k + l + 1` が偶数の定義に必要な証人です。
 
-模範解答では `rcases ha with ⟨k, hk⟩` と `rcases hb with ⟨l, hl⟩` で証人を区別しました。`calc` の最初の行で `rw [hk, hl]` を使い、次の行で `ring` により2をくくっています。元の証明案が間違っていたのは、**二つの証人が同じ値だと勝手に仮定したこと**です。
+模範解答では `rcases ha with ⟨k, hk⟩` と `rcases hb with ⟨l, hl⟩` で証人を区別しました。最初に `rw [hk, hl]` を使い、次の行で `ring` により2をくくっています。元の証明案が間違っていたのは、**二つの証人が同じ値だと勝手に仮定したこと**です。
 "

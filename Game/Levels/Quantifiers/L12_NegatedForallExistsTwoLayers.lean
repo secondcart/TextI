@@ -18,13 +18,13 @@ Statement (R : ℝ → ℝ → Prop) :
   Hint (hidden := true) "まず左の存在命題と、右を否定するための全称命題をそれぞれ仮定し、`rcases` で反例となる `x` を取り出しましょう。"
   intro h hall
   rcases h with ⟨x, hx⟩
-  Hint (hidden := true) "`have he : ∃ y, R {x} y := by` を置き、`apply {hall}` で `x` に対する存在命題を導きましょう。"
-  have he : ∃ y, R x y := by
-    apply hall
+  Hint (hidden := true) "`have he : ∃ y, R {x} y` を置き、`apply {hall}` で `x` に対する存在命題を導きましょう。"
+  have he : ∃ y, R x y
+  apply hall
   rcases he with ⟨y, hy⟩
-  Hint (hidden := true) "`{hx}` はすべての `y` について `¬ R {x} y` です。`have hnot : ¬ R {x} {y} := by` と置き、`apply {hx}` で証明しましょう。"
-  have hnot : ¬ R x y := by
-    apply hx
+  Hint (hidden := true) "`{hx}` はすべての `y` について `¬ R {x} y` です。`have hnot : ¬ R {x} {y}` と置き、`apply {hx}` で証明しましょう。"
+  have hnot : ¬ R x y
+  apply hx
   Hint (hidden := true) "`{hnot}` と `{hy}` は矛盾します。`apply {hnot}` の後、`exact {hy}` で証明を閉じましょう。"
   apply hnot
   exact hy

@@ -17,12 +17,12 @@ Statement (P E : Prop)
     (hnP : ¬ P → E) : E := by
   Hint "`by_cases hp : {P}` を実行して、`{P}` の真偽で場合を分けましょう。"
   by_cases hp : P
-  · Hint "この場合は `{hp} : {P}` があります。`apply {hP}` でゴールを `{P}` に変え、`exact {hp}` で閉じましょう。"
-    apply hP
-    exact hp
-  · Hint "こちらの場合は `{hp} : ¬ {P}` が使えます。`apply {hnP}` でゴールを `¬ {P}` に変え、`exact {hp}` で閉じましょう。"
-    apply hnP
-    exact hp
+  Hint "この場合は `{hp} : {P}` があります。`apply {hP}` でゴールを `{P}` に変え、`exact {hp}` で閉じましょう。"
+  apply hP
+  exact hp
+  Hint "こちらの場合は `{hp} : ¬ {P}` が使えます。`apply {hnP}` でゴールを `¬ {P}` に変え、`exact {hp}` で閉じましょう。"
+  apply hnP
+  exact hp
 
 NewTactic by_cases
 

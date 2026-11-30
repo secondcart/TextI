@@ -17,36 +17,39 @@ Introduction "
 /-- 任意の整数 `n` について、`n ^ 3 - n` が6の倍数であることを示してください。 -/
 Statement six_dvd_cube_sub_self (n : ℤ) : (6 : ℤ) ∣ n ^ 3 - n := by
   Hint (hidden := true) "差を連続する三つの整数の積に分解できます。そのうち二つをまとめると、第1問で調べた平方と元の数の和が現れます。まず積が2の倍数になる理由を考えましょう。"
-  have htwo : (2 : ℤ) ∣ n ^ 3 - n := by
-    rcases square_add_self_even n with ⟨k, hk⟩
-    refine ⟨k * (n - 1), ?_⟩
-    calc
-      n ^ 3 - n = (n ^ 2 + n) * (n - 1) := by ring
-      _ = (2 * k) * (n - 1) := by rw [hk]
-      _ = 2 * (k * (n - 1)) := by ring
+  have htwo : (2 : ℤ) ∣ n ^ 3 - n
+  rcases square_add_self_even n with ⟨k, hk⟩
+  refine ⟨k * (n - 1), ?_⟩
+  have hfactor : n ^ 3 - n = (n ^ 2 + n) * (n - 1)
+  ring
+  rw [hfactor]
+  rw [hk]
+  ring
   Hint (hidden := true) "続いて積が3の倍数であることを示しましょう。元の数を3で割った余りが0、1、2の場合に、連続する三つの整数のうちどれが3の倍数になるでしょうか。"
-  have hthree : (3 : ℤ) ∣ n ^ 3 - n := by
-    have hcases : ∃ k : ℤ, n = 3 * k ∨ n = 3 * k + 1 ∨ n = 3 * k + 2 := by
-      use n / 3
-      omega
-    rcases hcases with ⟨k, h0 | h1 | h2⟩
-    · refine ⟨k * (n ^ 2 - 1), ?_⟩
-      rw [h0]
-      ring
-    · refine ⟨k * n * (n + 1), ?_⟩
-      rw [h1]
-      ring
-    · refine ⟨(k + 1) * n * (n - 1), ?_⟩
-      rw [h2]
-      ring
+  have hthree : (3 : ℤ) ∣ n ^ 3 - n
+  have hcases : ∃ k : ℤ, n = 3 * k ∨ n = 3 * k + 1 ∨ n = 3 * k + 2
+  use n / 3
+  omega
+  rcases hcases with ⟨k, h0 | h1 | h2⟩
+  refine ⟨k * (n ^ 2 - 1), ?_⟩
+  rw [h0]
+  ring
+  refine ⟨k * n * (n + 1), ?_⟩
+  rw [h1]
+  ring
+  refine ⟨(k + 1) * n * (n - 1), ?_⟩
+  rw [h2]
+  ring
   Hint (hidden := true) "3の倍数だという証明から、3を掛ける整数を取り出します。その整数が偶数か奇数かで分け、奇数の場合は元の積が偶数だという事実と両立するか確かめましょう。"
   rcases hthree with ⟨q, hq⟩
   rcases Int.even_or_odd' q with ⟨r, heven | hodd⟩
-  · exact ⟨r, by rw [hq, heven]; ring⟩
-  · exfalso
-    rcases htwo with ⟨s, hs⟩
-    rw [hq, hodd] at hs
-    omega
+  refine ⟨r, ?_⟩
+  rw [hq, heven]
+  ring
+  exfalso
+  rcases htwo with ⟨s, hs⟩
+  rw [hq, hodd] at hs
+  omega
 
 Conclusion "式を因数分解して既習の結果と余りによる場合分けを使い、2の倍数であり3の倍数でもあることを示しました。
 

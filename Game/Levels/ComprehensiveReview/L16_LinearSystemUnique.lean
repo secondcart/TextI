@@ -16,16 +16,18 @@ Introduction "
 Statement (a b : ℝ) : ∃! p : ℝ × ℝ, p.1 + p.2 = a ∧ 2 * p.1 - p.2 = b := by
   Hint (hidden := true) "二つの等式を足すと第2成分が消えます。第1成分を `a` と `b` で表し、その式を代入して第2成分も表しましょう。"
   refine ⟨((a + b) / 3, (2 * a - b) / 3), ?_, ?_⟩
-  · constructor
-    · linarith
-    · linarith
-  · intro p hp
-    Hint (hidden := true) "任意の解を成分に分け、二つの式から各成分が候補の値に等しいと示しましょう。"
-    rcases p with ⟨x, y⟩
-    rcases hp with ⟨h₁, h₂⟩
-    have hx : x = (a + b) / 3 := by linarith only [h₁, h₂]
-    have hy : y = (2 * a - b) / 3 := by linarith only [h₁, h₂]
-    rw [hx, hy]
+  constructor
+  linarith
+  linarith
+  intro p hp
+  Hint (hidden := true) "任意の解を成分に分け、二つの式から各成分が候補の値に等しいと示しましょう。"
+  rcases p with ⟨x, y⟩
+  rcases hp with ⟨h₁, h₂⟩
+  have hx : x = (a + b) / 3
+  linarith only [h₁, h₂]
+  have hy : y = (2 * a - b) / 3
+  linarith only [h₁, h₂]
+  rw [hx, hy]
 
 Conclusion "
 紙では、二式を足して 3x=a+b を得ます。その値を一式目に戻すと y=(2a−b)/3 です。候補を代入して二つの式を満たすことを確かめたのが存在性の証明です。任意の解について同じ計算で候補と一致することを示したのが一意性の証明です。

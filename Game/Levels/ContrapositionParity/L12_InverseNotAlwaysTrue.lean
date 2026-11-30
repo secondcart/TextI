@@ -18,13 +18,13 @@ Statement : ¬ (∀ n : ℤ, ¬ MultipleOfFour n → ¬ IsEven n) := by
   use 2
   Hint (hidden := true) "`2` が4の倍数ではないことと、偶数であることの両方を示します。`constructor` で二つに分けましょう。"
   constructor
-  · Hint (hidden := true) "`¬ MultipleOfFour 2` を示すには、4の倍数だと仮定して `2 = 4 * k` という不可能な等式を取り出します。"
-    intro hm
-    rcases hm with ⟨k, hk⟩
-    omega
-  · Hint (hidden := true) "2は `2 * 1` と書けます。偶数の定義を展開し、証人1を選びましょう。"
-    unfold IsEven
-    use 1
-    norm_num
+  Hint (hidden := true) "`¬ MultipleOfFour 2` を示すには、4の倍数だと仮定して `2 = 4 * k` という不可能な等式を取り出します。"
+  intro hm
+  rcases hm with ⟨k, hk⟩
+  omega
+  Hint (hidden := true) "2は `2 * 1` と書けます。偶数の定義を展開し、証人1を選びましょう。"
+  unfold IsEven
+  use 1
+  norm_num
 
 Conclusion "`push Not` で裏の否定を `∃ n : ℤ, ¬ MultipleOfFour n ∧ IsEven n` という反例の存在に直しました。`n = 2` を選ぶと、2は4の倍数ではない一方で偶数です。逆と裏は互いに対偶なので、真偽はいつも一致します。別の証明法として、裏の全称命題を仮定し、2に当てはめて矛盾を導くこともできます。"

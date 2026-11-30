@@ -21,15 +21,15 @@ Statement (n : ℕ) :
   Hint (hidden := true) "第7問のように `symm` で左右を交換し、`Nat.div_eq_of_eq_mul_right` で割り算を掛け算の等式に帰着しましょう。"
   symm
   apply Nat.div_eq_of_eq_mul_right
-  · Hint (hidden := true) "分母が正であること、すなわち `0 < 6` を `norm_num` で示します。"
-    norm_num
-  · Hint (hidden := true) "残った掛け算の等式を `induction n` で証明しましょう。"
-    induction n
-    · simp
-    · rename_i k ih
-      Hint (hidden := true) "新しく加わる平方数は `((k + 1) ^ 2)` です。和を分け、6を分配してから、帰納法の仮定を逆向きに使います。"
-      rw [Finset.sum_range_succ, mul_add 6, ← ih]
-      ring
+  Hint (hidden := true) "分母が正であること、すなわち `0 < 6` を `norm_num` で示します。"
+  norm_num
+  Hint (hidden := true) "残った掛け算の等式を `induction n` で証明しましょう。"
+  induction n
+  simp
+  rename_i k ih
+  Hint (hidden := true) "新しく加わる平方数は `((k + 1) ^ 2)` です。和を分け、6を分配してから、帰納法の仮定を逆向きに使います。"
+  rw [Finset.sum_range_succ, mul_add 6, ← ih]
+  ring
 
 NewTactic simpa
 

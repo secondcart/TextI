@@ -16,11 +16,11 @@ Statement :
     ¬ (∀ x y : ℝ, x ^ 2 = y ^ 2 → x = y) := by
   intro h
   Hint (hidden := true) "正の数と負の数で、0から同じ距離にあるものを考えてみましょう。まず両者の2乗が等しいことを `have hsq` で示し、続いて仮定 `h` に適用します。"
-  have hsq : (1 : ℝ) ^ 2 = (-1 : ℝ) ^ 2 := by
-    norm_num
-  have heq : (1 : ℝ) = -1 := by
-    apply h
-    exact hsq
+  have hsq : (1 : ℝ) ^ 2 = (-1 : ℝ) ^ 2
+  norm_num
+  have heq : (1 : ℝ) = -1
+  apply h
+  exact hsq
   Hint (hidden := true) "`heq` の両辺は具体的な値です。その等式が成り立つかを計算で確かめられます。"
   norm_num at heq
 

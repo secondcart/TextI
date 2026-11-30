@@ -11,20 +11,21 @@ Introduction "
 ### 全称命題を仮定して反例を当てはめる
 `intro hall` と書き、すべての実数が0以上だと仮定します。反例として `-1` を選ぶと、仮定から `0 ≤ -1` が導かれますが、これは成り立ちません。
 
-Leanでは `(0 : ℝ)` と書くと、数字の `0` を**実数型 `ℝ` の値**として指定できます。今回は `0 ≤ (-1 : ℝ)` という補助命題を置きます。`have ... := by` の中で `apply hall` と書けば、全称命題を反例の `-1` に適用できます。
+Leanでは `(0 : ℝ)` と書くと、数字の `0` を**実数型 `ℝ` の値**として指定できます。今回は `0 ≤ (-1 : ℝ)` という補助命題を置きます。`have ...` の後で `apply hall` と書けば、全称命題を反例の `-1` に適用できます。
 "
 
 /-- 0以上にならない実数があることを使い、すべての実数が0以上であるという主張を否定してください。 -/
 Statement : ¬ (∀ x : ℝ, 0 ≤ x) := by
   intro hall
-  Hint "反例は `-1` です。`have hbad : (0 : ℝ) ≤ -1 := by` で補助命題を置き、その中で `apply {hall}` を使いましょう。"
-  have hbad : (0 : ℝ) ≤ -1 := by
-    apply hall
+  Hint "反例は `-1` です。`have hbad : (0 : ℝ) ≤ -1` で補助命題を置き、次の手で `apply {hall}` を使いましょう。"
+  have hbad : (0 : ℝ) ≤ -1
+  apply hall
   Hint "`{hbad}` の両辺は数だけなので、`norm_num at {hbad}` で計算すると矛盾を示せます。"
   norm_num at hbad
 
--- Lean4Game checks the `Not` keyword of `push Not` against the tactic inventory.
-/-- `push Not` の `Not` は、内側に移す対象が否定であることを指定します。 -/
+  -- Lean4Game checks the `Not` keyword of `push Not` against the tactic inventory.
+  /-- `push Not` の `Not` は、内側に移す対象が否定であることを指定します。 -/
+
 TacticDoc «Not»
 NewTactic push
 NewHiddenTactic «Not»

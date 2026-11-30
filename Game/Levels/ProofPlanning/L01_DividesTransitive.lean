@@ -30,18 +30,16 @@ Statement divides_transitive
   rcases hbc with ⟨n, hn⟩
   Hint (hidden := true) "二つの等式をつなぐと `{c} = ({a} * {m}) * {n} = {a} * ({m} * {n})` になります。証人は `{m} * {n}` です。`refine ⟨{m} * {n}, ?_⟩` で選びましょう。"
   refine ⟨m * n, ?_⟩
-  Hint (hidden := true) "仮定の等式をつないで、残った等式を示しましょう。`:= {hn}` では、手元にある等式の証明を直接渡します。Typewriter では Ctrl+Enter で改行し、式を字下げして `calc` 全体を書いてから Enter で実行します。
+  Hint (hidden := true) "仮定の等式をつないで、残った等式を示しましょう。`rw [{hn}]` と `rw [{hm}]` で、手元にある等式を順に代入します。各タクティクを1行ずつ入力し、ゴールの変化を確認しましょう。
 
 ```lean
-calc
-  {c} = {b} * {n} := {hn}
-  _ = ({a} * {m}) * {n} := by rw [{hm}]
-  _ = {a} * ({m} * {n}) := by ring
+rw [{hn}]
+rw [{hm}]
+ring
 ```"
-  calc
-    c = b * n := hn
-    _ = (a * m) * n := by rw [hm]
-    _ = a * (m * n) := by ring
+  rw [hn]
+  rw [hm]
+  ring
 
 Conclusion "結論を定義に戻して必要な整数の形を先に決め、二つの仮定からその整数を作りました。
 

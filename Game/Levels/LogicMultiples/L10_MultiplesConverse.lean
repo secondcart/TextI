@@ -15,7 +15,9 @@ Introduction "
 全称命題（「すべての整数について」）を否定するには、条件を破る整数を**一つ**見つければ十分です。Leanの `∀ n : ℤ` は「すべての整数 `n` について」を意味します。
 
 ### 補助的な事実を作る `have`
-`have hs : P := by ...` は、まず命題 `P` を証明して `hs` と名付ける書き方です。数学の証明で「まず補助的な事実を示す」と書くことに対応します。
+`have hs : P` と入力すると、先に `P` を示す新しいゴールができます。元のゴールの証明はまだ終わっていません。次の入力欄で `P` を一手ずつ証明し、そのゴールが閉じると元のゴールに戻り、`hs : P` を使えるようになります。数学で「まず補助的な事実を示す」と書くことに対応します。
+
+例えば、`have h5 : MultipleOf 5 5`、`unfold MultipleOf`、`use 1`、`norm_num` を順に実行します。`have` の後に `:= by` を付けたり字下げしたりする必要はありません。
 
 今回使う `MultipleOf m n` は「`n` は `m` の倍数」という意味です。まず反例を選び、それが5の倍数であることを確認し、仮定から10の倍数でもあると導いて矛盾を示します。
 
@@ -33,14 +35,19 @@ Statement : ¬ (∀ n : ℤ, MultipleOf 5 n → MultipleOf 10 n) := by
   Hint (hidden := true) "5の倍数をいくつか並べ、10で割ると余りが出る数を選びましょう。"
   intro h
   Hint (hidden := true) "反例として `n = 5` を選びます。`have` を使い、まず `MultipleOf 5 5` を示しましょう。`unfold MultipleOf` のあと、`use 1` で存在する整数を指定できます。"
-  have h5 : MultipleOf 5 5 := by
-    unfold MultipleOf
-    use 1
-    norm_num
+  have h5 : MultipleOf 5 5
+  Hint "新しいゴールは `MultipleOf 5 5` です。`unfold MultipleOf` で定義に戻しましょう。"
+  unfold MultipleOf
+  Hint "5 = 5 × 1 なので `use 1` で証人を指定します。"
+  use 1
+  Hint "残った数値の等式を `norm_num` で確かめましょう。"
+  norm_num
   Hint (hidden := true) "次に `MultipleOf 10 5` を補助命題として示します。仮定 `{h}` を使うには `apply h`、残ったゴールには `exact h5` が使えます。"
-  have h10 : MultipleOf 10 5 := by
-    apply h
-    exact h5
+  have h10 : MultipleOf 10 5
+  Hint "今は10の倍数であることを示すゴールです。仮定 `{h}` を `apply {h}` で使います。"
+  apply h
+  Hint "5の倍数であることは先ほど証明しました。`exact {h5}` で補助命題のゴールを閉じます。"
+  exact h5
   Hint (hidden := true) "`{h10}` は『5は10の倍数』という仮定です。倍数の定義に戻し、`rcases h10 with ⟨k, hk⟩` で整数 `k` と等式を取り出しましょう。"
   rcases h10 with ⟨k, hk⟩
   Hint (hidden := true) "`{hk}` から `5 = 10 * k` が成り立つはずですが、整数 `k` でこれは不可能です。`omega` で矛盾を確認しましょう。"

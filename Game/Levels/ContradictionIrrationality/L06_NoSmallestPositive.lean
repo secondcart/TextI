@@ -22,7 +22,8 @@ Statement :
   rcases h with ⟨m, hm⟩
   rcases hm with ⟨mpos, mx⟩
   Hint (hidden := true) "数直線で、0と `{m}` の間に入る数を考えましょう。その数が正であるとわかれば、仮定 `{mx}` を使えます。"
-  have hm2 : 0 < m / 2 := by linarith only [mpos]
+  have hm2 : 0 < m / 2
+  linarith only [mpos]
   Hint "`apply {mx} at {hm2}` と入力しましょう。普通の `apply` はゴールに作用しますが、`apply … at …` は指定した仮定に作用します。今ある `{hm2} : 0 < {m}/2` から、`{hm2} : {m} ≤ {m}/2` が得られます。"
   apply mx at hm2
   Hint (hidden := true) "同じ `{m}` について、正であるという仮定と、自分の半分以下だという仮定が両立するかを `linarith` で調べましょう。"
@@ -40,8 +41,8 @@ push Not
 intro m h
 use m / 2
 constructor
-· linarith
-· linarith
+linarith
+linarith
 ```
 
 `use m / 2` は、存在することを示したい実数を具体的に選ぶ操作です。`constructor` の後は、`0 < m / 2` と `m / 2 < m` をそれぞれ確認します。
@@ -53,8 +54,8 @@ constructor
 intro h
 rcases h with ⟨m, hm⟩
 rcases hm with ⟨mpos, mx⟩
-have hm2 : 0 < m / 2 := by
-  linarith only [mpos]
+have hm2 : 0 < m / 2
+linarith only [mpos]
 apply mx at hm2
 linarith only [mpos, hm2]
 ```

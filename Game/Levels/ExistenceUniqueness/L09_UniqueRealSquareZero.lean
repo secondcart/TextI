@@ -12,15 +12,15 @@ Introduction "
 Statement : ∃! x : ℝ, x ^ 2 = 0 := by
   Hint (hidden := true) "平方が0になる値を一つ選びます。一意性を示すときは平方を同じ数どうしの積として考え、その積が0になる条件を使いましょう。"
   refine ⟨0, ?_, ?_⟩
-  · norm_num
-  · intro y hy
-    rw [pow_two] at hy
-    have hor : y = 0 ∨ y = 0 := by
-      apply mul_eq_zero.mp
-      exact hy
-    rcases hor with hz | hz
-    · exact hz
-    · exact hz
+  norm_num
+  intro y hy
+  rw [pow_two] at hy
+  have hor : y = 0 ∨ y = 0
+  apply mul_eq_zero.mp
+  exact hy
+  rcases hor with hz | hz
+  exact hz
+  exact hz
 
 Conclusion "
 ### 紙に書くとき

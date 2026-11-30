@@ -21,9 +21,9 @@ Statement no_largest_integer :
   intro h
   Hint "`rcases {h} with ⟨M, hM⟩` で、整数 `M` と、どの整数も `M` 以下だという証明 `hM` を取り出しましょう。"
   rcases h with ⟨M, hM⟩
-  Hint "`{hM}` はどの整数も `{M}` 以下という仮定です。`have` で `{M} + 1 ≤ {M}` を取り出し、`apply {hM}` で示しましょう。`have` の内部は2文字分インデントします。"
-  have hbad : M + 1 ≤ M := by
-    apply hM
+  Hint "`{hM}` はどの整数も `{M}` 以下という仮定です。`have` で `{M} + 1 ≤ {M}` を取り出し、`apply {hM}` で示しましょう。`have` の後は新しいゴールを同じ位置から一手ずつ証明します。"
+  have hbad : M + 1 ≤ M
+  apply hM
   Hint "`{M} + 1` は `{M}` より大きいので、`{hbad}` は成り立ちません。整数の不等式の矛盾を `omega` で示しましょう。"
   omega
 

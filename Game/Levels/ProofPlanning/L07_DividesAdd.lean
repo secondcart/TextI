@@ -30,10 +30,9 @@ Statement (a b c : ℤ)
   rcases hac with ⟨l, hl⟩
   Hint (hidden := true) "`{hk}` と `{hl}` で和を書き換えると、両方の項に `{a}` が掛かっています。共通の因子をくくったとき、どんな整数が残るでしょうか。"
   refine ⟨k + l, ?_⟩
-  Hint (hidden := true) "選んだ証人について等式を示します。左辺に二つの仮定を代入してから、分配法則で整理します。`calc` と `rw`、`ring` を組み合わせる方法があります。"
-  calc
-    b + c = a * k + a * l := by rw [hk, hl]
-    _ = a * (k + l) := by ring
+  Hint (hidden := true) "選んだ証人について等式を示します。左辺に二つの仮定を代入してから、分配法則で整理します。`rw` と `ring` を順に使う方法があります。"
+  rw [hk, hl]
+  ring
 
 Conclusion "仮定から得た二つの等式を使って、和を `a` の整数倍として表せました。
 

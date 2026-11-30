@@ -22,8 +22,8 @@ Statement (x : ℝ) :
   intro h
   Hint (hidden := true) "仮定 `{h}` の『または』を二つの場合に分けて考えましょう。それぞれの値を2乗すると、元の値とどんな関係になりますか。"
   rcases h with hzero | hone
-  · nlinarith
-  · nlinarith
+  nlinarith
+  nlinarith
 
 NewTactic «contrapose!»
 

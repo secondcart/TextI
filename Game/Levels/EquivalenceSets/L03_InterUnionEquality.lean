@@ -28,44 +28,44 @@ Statement {α : Type*} (A B C : Set α) :
   ext x
   Hint "`constructor` で、`{x}` が左の集合に入れば右にも入ることと、右の集合に入れば左にも入ることを示すゴールに分けましょう。"
   constructor
-  · Hint (hidden := true) "まず左から右です。`intro hx` で、`{x}` が左の集合に入るという仮定を受け取りましょう。"
-    intro hx
-    Hint (hidden := true) "`rcases {hx} with ⟨ha, hbc⟩` で、`{x}` が `{A}` に入ることと、`{B} ∪ {C}` に入ることを取り出しましょう。"
-    rcases hx with ⟨ha, hbc⟩
-    Hint (hidden := true) "`rcases {hbc} with hb | hc` で、和集合の二つの場合に分けましょう。"
-    rcases hbc with hb | hc
-    · Hint (hidden := true) "`{x}` は `{B}` に入っているので、`left` で `{A} ∩ {B}` の側を選びましょう。"
-      left
-      Hint (hidden := true) "二つの所属の証明を `exact ⟨{ha}, {hb}⟩` で組にしましょう。"
-      exact ⟨ha, hb⟩
-    · Hint (hidden := true) "`{x}` は `{C}` に入っているので、`right` で `{A} ∩ {C}` の側を選びましょう。"
-      right
-      Hint (hidden := true) "この場合も、`exact ⟨{ha}, {hc}⟩` で二つの証明を組にしましょう。"
-      exact ⟨ha, hc⟩
-  · Hint "次は右から左です。`intro hx` で、`{x}` が右の和集合に入るという仮定を受け取りましょう。"
-    intro hx
-    Hint "`rcases {hx} with hab | hac` で、`{A} ∩ {B}` に入る場合と `{A} ∩ {C}` に入る場合に分けましょう。"
-    rcases hx with hab | hac
-    · Hint "`rcases {hab} with ⟨ha, hb⟩` で、`{x}` が `{A}` と `{B}` のそれぞれに入ることを取り出します。"
-      rcases hab with ⟨ha, hb⟩
-      Hint "ゴールは `{x} ∈ {A} ∩ ({B} ∪ {C})` です。まず `constructor` で、二つの所属に分けましょう。"
-      constructor
-      · Hint "`{x} ∈ {A}` は仮定 `ha` で示せます。"
-        exact ha
-      · Hint "`{x} ∈ {B} ∪ {C}` では `left` で `{B}` の側を選びます。"
-        left
-        Hint "`{x} ∈ {B}` は仮定 `hb` で示せます。"
-        exact hb
-    · Hint "`rcases {hac} with ⟨ha, hc⟩` で、`{x}` が `{A}` と `{C}` に入ることを取り出します。"
-      rcases hac with ⟨ha, hc⟩
-      Hint "同じく共通部分のゴールを `constructor` で二つに分けましょう。"
-      constructor
-      · Hint "`{x} ∈ {A}` は仮定 `ha` で示せます。"
-        exact ha
-      · Hint "`{x} ∈ {B} ∪ {C}` では `right` で `{C}` の側を選びます。"
-        right
-        Hint "`{x} ∈ {C}` は仮定 `hc` で示せます。"
-        exact hc
+  Hint (hidden := true) "まず左から右です。`intro hx` で、`{x}` が左の集合に入るという仮定を受け取りましょう。"
+  intro hx
+  Hint (hidden := true) "`rcases {hx} with ⟨ha, hbc⟩` で、`{x}` が `{A}` に入ることと、`{B} ∪ {C}` に入ることを取り出しましょう。"
+  rcases hx with ⟨ha, hbc⟩
+  Hint (hidden := true) "`rcases {hbc} with hb | hc` で、和集合の二つの場合に分けましょう。"
+  rcases hbc with hb | hc
+  Hint (hidden := true) "`{x}` は `{B}` に入っているので、`left` で `{A} ∩ {B}` の側を選びましょう。"
+  left
+  Hint (hidden := true) "二つの所属の証明を `exact ⟨{ha}, {hb}⟩` で組にしましょう。"
+  exact ⟨ha, hb⟩
+  Hint (hidden := true) "`{x}` は `{C}` に入っているので、`right` で `{A} ∩ {C}` の側を選びましょう。"
+  right
+  Hint (hidden := true) "この場合も、`exact ⟨{ha}, {hc}⟩` で二つの証明を組にしましょう。"
+  exact ⟨ha, hc⟩
+  Hint "次は右から左です。`intro hx` で、`{x}` が右の和集合に入るという仮定を受け取りましょう。"
+  intro hx
+  Hint "`rcases {hx} with hab | hac` で、`{A} ∩ {B}` に入る場合と `{A} ∩ {C}` に入る場合に分けましょう。"
+  rcases hx with hab | hac
+  Hint "`rcases {hab} with ⟨ha, hb⟩` で、`{x}` が `{A}` と `{B}` のそれぞれに入ることを取り出します。"
+  rcases hab with ⟨ha, hb⟩
+  Hint "ゴールは `{x} ∈ {A} ∩ ({B} ∪ {C})` です。まず `constructor` で、二つの所属に分けましょう。"
+  constructor
+  Hint "`{x} ∈ {A}` は仮定 `ha` で示せます。"
+  exact ha
+  Hint "`{x} ∈ {B} ∪ {C}` では `left` で `{B}` の側を選びます。"
+  left
+  Hint "`{x} ∈ {B}` は仮定 `hb` で示せます。"
+  exact hb
+  Hint "`rcases {hac} with ⟨ha, hc⟩` で、`{x}` が `{A}` と `{C}` に入ることを取り出します。"
+  rcases hac with ⟨ha, hc⟩
+  Hint "同じく共通部分のゴールを `constructor` で二つに分けましょう。"
+  constructor
+  Hint "`{x} ∈ {A}` は仮定 `ha` で示せます。"
+  exact ha
+  Hint "`{x} ∈ {B} ∪ {C}` では `right` で `{C}` の側を選びます。"
+  right
+  Hint "`{x} ∈ {C}` は仮定 `hc` で示せます。"
+  exact hc
 
 NewDefinition Or.inl Or.inr
 

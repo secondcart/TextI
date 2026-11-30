@@ -20,9 +20,9 @@ Statement :
   use 2
   Hint "`constructor` で、選んだ数が素数であることと、奇数でないことを示す二つのゴールに分けましょう。"
   constructor
-  · Hint "`exact Nat.prime_two` で、2が素数であることを示しましょう。"
-    exact Nat.prime_two
-  · Hint "残りは `¬ Odd (2 : ℕ)` です。`norm_num` は具体的な数の計算を使って命題を確認するタクティクです。2が奇数ではないことを確かめましょう。"
-    norm_num
+  Hint "`exact Nat.prime_two` で、2が素数であることを示しましょう。"
+  exact Nat.prime_two
+  Hint "残りは `¬ Odd (2 : ℕ)` です。`norm_num` は具体的な数の計算を使って命題を確認するタクティクです。2が奇数ではないことを確かめましょう。"
+  norm_num
 
 Conclusion "素数でありながら奇数でない2を示し、一つの反例で全称命題を否定しました。"

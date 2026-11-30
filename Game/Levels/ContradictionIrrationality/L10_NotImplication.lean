@@ -16,17 +16,17 @@ Statement (P Q : Prop) : ¬ (P → Q) → P ∧ ¬ Q := by
   Hint "`intro h` で含意の否定を受け取ります。次に `constructor` で二つのゴールに分けましょう。"
   intro h
   constructor
-  · Hint "`by_contra hp` で `¬ {P}` を仮定し、`apply {h}` で `{P} → {Q}` を示すゴールにします。"
-    by_contra hp
-    apply h
-    Hint "`intro hp'` で `{P}` を受け取ると、`{hp} : ¬ {P}` と両立しません。`contradiction` でこの矛盾を検出しましょう。"
-    intro hp'
-    contradiction
-  · Hint "ゴールの `¬ {Q}` は `intro hq` で `{Q}` を仮定します。`apply {h}` で `{P} → {Q}` を示すゴールに移りましょう。"
-    intro hq
-    apply h
-    Hint "`intro hp` で仮定を受け取ったあと、手元にある `exact {hq}` で結論を示しましょう。"
-    intro hp
-    exact hq
+  Hint "`by_contra hp` で `¬ {P}` を仮定し、`apply {h}` で `{P} → {Q}` を示すゴールにします。"
+  by_contra hp
+  apply h
+  Hint "`intro hp'` で `{P}` を受け取ると、`{hp} : ¬ {P}` と両立しません。`contradiction` でこの矛盾を検出しましょう。"
+  intro hp'
+  contradiction
+  Hint "ゴールの `¬ {Q}` は `intro hq` で `{Q}` を仮定します。`apply {h}` で `{P} → {Q}` を示すゴールに移りましょう。"
+  intro hq
+  apply h
+  Hint "`intro hp` で仮定を受け取ったあと、手元にある `exact {hq}` で結論を示しましょう。"
+  intro hp
+  exact hq
 
 Conclusion "`¬ (P → Q)` が成り立つなら、`P` が偽であっても `Q` が真であっても `P → Q` を証明できてしまうため矛盾します。したがって `P` は成り立ち、`Q` は成り立ちません。左と右の二つの主張を別々に示した点が重要です。"

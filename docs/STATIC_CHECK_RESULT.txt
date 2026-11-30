@@ -13,6 +13,5 @@ OK ProofPlanning: 11 levels
 OK ReadingMathematics: 7 levels
 OK ComprehensiveReview: 16 levels
 OK 160 registered levels; Statement/Introduction/Conclusion; no explicit sorry/admit in extracted model proofs
+OK flat model proofs: no nested by/cdot/calc/case/combinators or indented tactic lines
 NOT checked: Lean elaboration, theorem whitelist, runtime difficulty restrictions, clear status, UI
-
-Original 156 level files preserved; exactly one original Statement changed: Game/Levels/Quantifiers/L06_NoLargestReal.lean

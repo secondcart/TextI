@@ -18,18 +18,22 @@ Statement (a b : ℤ) : IsOdd (a * b) → IsOdd a ∧ IsOdd b := by
   intro hab
   rcases hab with ⟨k, hk⟩
   constructor
-  · rcases Int.even_or_odd' a with ⟨m, hm | hm⟩
-    · Hint (hidden := true) "a が偶数なら積も2の倍数です。積を2と整数の積に表し、奇数という仮定と矛盾させましょう。"
-      have he : a * b = 2 * (m * b) := by rw [hm]; ring
-      exfalso
-      omega
-    · exact ⟨m, hm⟩
-  · Hint (hidden := true) "もう一方の因子にも同じ議論が使えます。偶数の場合に矛盾を示し、奇数の場合には証人を使います。"
-    rcases Int.even_or_odd' b with ⟨n, hn | hn⟩
-    · have he : a * b = 2 * (a * n) := by rw [hn]; ring
-      exfalso
-      omega
-    · exact ⟨n, hn⟩
+  rcases Int.even_or_odd' a with ⟨m, hm | hm⟩
+  Hint (hidden := true) "a が偶数なら積も2の倍数です。積を2と整数の積に表し、奇数という仮定と矛盾させましょう。"
+  have he : a * b = 2 * (m * b)
+  rw [hm]
+  ring
+  exfalso
+  omega
+  exact ⟨m, hm⟩
+  Hint (hidden := true) "もう一方の因子にも同じ議論が使えます。偶数の場合に矛盾を示し、奇数の場合には証人を使います。"
+  rcases Int.even_or_odd' b with ⟨n, hn | hn⟩
+  have he : a * b = 2 * (a * n)
+  rw [hn]
+  ring
+  exfalso
+  omega
+  exact ⟨n, hn⟩
 
 NewTactic exfalso
 

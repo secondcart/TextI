@@ -17,24 +17,24 @@ Introduction "
 
 /-- 正で、2乗すると3になる実数がただ一つ存在することを示してください。 -/
 Statement : ∃! x : ℝ, 0 < x ∧ x ^ 2 = 3 := by
-  Hint "`have hpos : 0 < Real.sqrt 3 := by` と書きましょう。`apply Real.sqrt_pos.mpr` とすると `0 < 3` がゴールに残るので、`norm_num` で示します。"
-  have hpos : 0 < Real.sqrt 3 := by
-    apply Real.sqrt_pos.mpr
-    norm_num
-  Hint "`have hsq : (Real.sqrt 3) ^ 2 = 3 := by` と書きましょう。`apply Real.sq_sqrt` の後、`0 ≤ 3` を `norm_num` で示します。"
-  have hsq : (Real.sqrt 3) ^ 2 = 3 := by
-    apply Real.sq_sqrt
-    norm_num
+  Hint "`have hpos : 0 < Real.sqrt 3` と書きましょう。`apply Real.sqrt_pos.mpr` とすると `0 < 3` がゴールに残るので、`norm_num` で示します。"
+  have hpos : 0 < Real.sqrt 3
+  apply Real.sqrt_pos.mpr
+  norm_num
+  Hint "`have hsq : (Real.sqrt 3) ^ 2 = 3` と書きましょう。`apply Real.sq_sqrt` の後、`0 ≤ 3` を `norm_num` で示します。"
+  have hsq : (Real.sqrt 3) ^ 2 = 3
+  apply Real.sq_sqrt
+  norm_num
   Hint "`refine ⟨Real.sqrt 3, ⟨hpos, hsq⟩, ?_⟩` で、候補と二つの条件の証明を渡しましょう。`?_` のところに一意性のゴールが残ります。"
   refine ⟨Real.sqrt 3, ⟨hpos, hsq⟩, ?_⟩
   Hint "一意性のゴールでは、任意の解 `y` とその条件 `hy` を `intro y hy` で受け取ります。"
   intro y hy
   Hint "前問の `positive_square_three_at_most_one` を `apply` すると、`y` が条件を満たす証明と `Real.sqrt 3` が条件を満たす証明が必要です。"
   apply positive_square_three_at_most_one
-  · exact hy
-  · constructor
-    · exact hpos
-    · exact hsq
+  exact hy
+  constructor
+  exact hpos
+  exact hsq
 
 NewTheorem positive_square_three_at_most_one
 

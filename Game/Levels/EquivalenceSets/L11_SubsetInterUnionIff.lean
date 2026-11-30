@@ -21,40 +21,40 @@ Statement {α : Type*} (A B : Set α) :
     (A ∪ B = B → A ⊆ B) := by
   Hint (hidden := true) "最初の矢印では、`{A}` の要素がすべて `{B}` に入ると仮定します。共通部分に入る条件と `{A}` に入る条件を、任意の要素について比べましょう。"
   constructor
-  · intro h
-    ext x
-    constructor
-    · intro hx
-      rcases hx with ⟨ha, hb⟩
-      exact ha
-    · intro hx
-      Hint (hidden := true) "今の方向では A の元が共通部分にも属することを示します。A への所属は既知なので、仮定の包含を使って B への所属を示しましょう。"
-      constructor
-      · exact hx
-      · apply h
-        exact hx
-  · constructor
-    · intro h
-      Hint (hidden := true) "共通部分が `{A}` と等しいとき、`{A}` の要素は `{B}` にも入ります。和集合を左右のどちらかに属するという条件で読んでみましょう。"
-      apply Set.Subset.antisymm
-      · intro x hx
-        rcases hx with ha | hb
-        · rw [← h] at ha
-          rcases ha with ⟨hA, hB⟩
-          exact hB
-        · exact hb
-      · intro x hx
-        Hint (hidden := true) "逆の包含です。B の任意の元が和集合に属することを、和集合の右側の条件で示しましょう。"
-        right
-        exact hx
-    · intro h
-      intro x hx
-      Hint (hidden := true) "`{x}` は `{A}` の要素です。和集合の要素でもあることを示し、和集合と `{B}` の等号を使いましょう。"
-      have hu : x ∈ A ∪ B := by
-        left
-        exact hx
-      rw [h] at hu
-      exact hu
+  intro h
+  ext x
+  constructor
+  intro hx
+  rcases hx with ⟨ha, hb⟩
+  exact ha
+  intro hx
+  Hint (hidden := true) "今の方向では A の元が共通部分にも属することを示します。A への所属は既知なので、仮定の包含を使って B への所属を示しましょう。"
+  constructor
+  exact hx
+  apply h
+  exact hx
+  constructor
+  intro h
+  Hint (hidden := true) "共通部分が `{A}` と等しいとき、`{A}` の要素は `{B}` にも入ります。和集合を左右のどちらかに属するという条件で読んでみましょう。"
+  apply Set.Subset.antisymm
+  intro x hx
+  rcases hx with ha | hb
+  rw [← h] at ha
+  rcases ha with ⟨hA, hB⟩
+  exact hB
+  exact hb
+  intro x hx
+  Hint (hidden := true) "逆の包含です。B の任意の元が和集合に属することを、和集合の右側の条件で示しましょう。"
+  right
+  exact hx
+  intro h
+  intro x hx
+  Hint (hidden := true) "`{x}` は `{A}` の要素です。和集合の要素でもあることを示し、和集合と `{B}` の等号を使いましょう。"
+  have hu : x ∈ A ∪ B
+  left
+  exact hx
+  rw [h] at hu
+  exact hu
 
 Conclusion "
 (1) → (2) → (3) → (1) の順につながりました。どの条件から始めても残りの二つへ進めるので、三条件のうち一つが成り立てば、すべて成り立ちます。今回も、共通部分は `rcases` と `constructor`、和集合は `left` と `right` で扱えます。

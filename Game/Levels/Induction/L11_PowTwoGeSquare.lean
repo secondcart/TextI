@@ -19,20 +19,20 @@ Introduction "
 Statement (n : ℕ) (hn : 4 ≤ n) : n ^ 2 ≤ 2 ^ n := by
   Hint (hidden := true) "下限 `hn` を使って4から帰納法を始められます。Theorems の `Nat.le_induction` の説明を読んでみましょう。"
   induction n, hn using Nat.le_induction
-  · Hint (hidden := true) "基底では左右とも具体的な自然数です。4の2乗と2の4乗を計算してみましょう。"
-    norm_num
-  · Hint (hidden := true) "帰納段階の自然数、下限、帰納法の仮定に名前をつけると使いやすくなります。右辺の指数が一つ増えた式を2倍の形に書くと、帰納法の仮定と結びつきます。"
-    rename_i k hk ih
-    rw [pow_succ (2 : ℕ) k]
-    Hint (hidden := true) "`hk : 4 ≤ k` の両辺に `k` を掛けると `k * 4 ≤ k * k` です。`have hmul` でこの不等式を独立に示しましょう。"
-    have hmul : k * 4 ≤ k * k := by
-      apply Nat.mul_le_mul_left
-      exact hk
-    Hint (hidden := true) "`hmul` と `hk` から `(k + 1) ^ 2 ≤ 2 * k ^ 2` が従います。`nlinarith` を使いましょう。"
-    have h : (k + 1) ^ 2 ≤ 2 * k ^ 2 := by
-      nlinarith [hmul, hk]
-    Hint (hidden := true) "帰納法の仮定 `ih` の両辺を2倍すると、今示した `h` とつなぐための不等式が得られます。"
-    omega
+  Hint (hidden := true) "基底では左右とも具体的な自然数です。4の2乗と2の4乗を計算してみましょう。"
+  norm_num
+  Hint (hidden := true) "帰納段階の自然数、下限、帰納法の仮定に名前をつけると使いやすくなります。右辺の指数が一つ増えた式を2倍の形に書くと、帰納法の仮定と結びつきます。"
+  rename_i k hk ih
+  rw [pow_succ (2 : ℕ) k]
+  Hint (hidden := true) "`hk : 4 ≤ k` の両辺に `k` を掛けると `k * 4 ≤ k * k` です。`have hmul` でこの不等式を独立に示しましょう。"
+  have hmul : k * 4 ≤ k * k
+  apply Nat.mul_le_mul_left
+  exact hk
+  Hint (hidden := true) "`hmul` と `hk` から `(k + 1) ^ 2 ≤ 2 * k ^ 2` が従います。`nlinarith` を使いましょう。"
+  have h : (k + 1) ^ 2 ≤ 2 * k ^ 2
+  nlinarith [hmul, hk]
+  Hint (hidden := true) "帰納法の仮定 `ih` の両辺を2倍すると、今示した `h` とつなぐための不等式が得られます。"
+  omega
 
 NewTheorem Nat.le_induction Nat.mul_le_mul_left
 

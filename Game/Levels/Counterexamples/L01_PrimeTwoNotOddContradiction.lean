@@ -17,10 +17,10 @@ Statement :
     ¬ (∀ p : ℕ, Nat.Prime p → Odd p) := by
   Hint "`intro h` で、すべての素数が奇数だと仮定しましょう。ゴールは `False` になります。"
   intro h
-  Hint "`have hodd : Odd (2 : ℕ) := by` として、2が奇数であるという結論を仮定から導きます。`apply h` で「2が素数であること」が新たなゴールになり、`exact Nat.prime_two` で示せます。"
-  have hodd : Odd (2 : ℕ) := by
-    apply h
-    exact Nat.prime_two
+  Hint "`have hodd : Odd (2 : ℕ)` として、2が奇数であるという結論を仮定から導きます。`apply h` で「2が素数であること」が新たなゴールになり、`exact Nat.prime_two` で示せます。"
+  have hodd : Odd (2 : ℕ)
+  apply h
+  exact Nat.prime_two
   Hint "`rcases hodd with ⟨k, hk⟩` で、奇数の定義から自然数 `k` と等式 `hk` を取り出します。"
   rcases hodd with ⟨k, hk⟩
   Hint "`hk` は `2 = 2 * k + 1` です。自然数ではこの等式は成り立たないので、`omega` で矛盾を示しましょう。"

@@ -14,15 +14,15 @@ Introduction "
 Statement : ¬ (∀ x : ℝ, x ^ 2 = 4 → x = 2) := by
   Hint "すべての実数で含意が成り立つと仮定し、`intro h` で受け取りましょう。"
   intro h
-  Hint "反例には `-2` を使えます。まず `have hsq : (-2 : ℝ) ^ 2 = 4 := by` と置き、`norm_num` で確かめましょう。"
-  have hsq : (-2 : ℝ) ^ 2 = 4 := by
-    norm_num
-  Hint "仮定 `h` を `-2` に適用すると、`-2 = 2` になってしまいます。`have hbad : (-2 : ℝ) = 2 := by` と書き、これを証明してみましょう。"
-  have hbad : (-2 : ℝ) = 2 := by
-    Hint "`apply h` で、もとの含意を使います。残るゴールは `(-2) ^ 2 = 4` です。"
-    apply h
-    Hint "今示した `hsq` を使いましょう。"
-    exact hsq
+  Hint "反例には `-2` を使えます。まず `have hsq : (-2 : ℝ) ^ 2 = 4` と置き、`norm_num` で確かめましょう。"
+  have hsq : (-2 : ℝ) ^ 2 = 4
+  norm_num
+  Hint "仮定 `h` を `-2` に適用すると、`-2 = 2` になってしまいます。`have hbad : (-2 : ℝ) = 2` と書き、これを証明してみましょう。"
+  have hbad : (-2 : ℝ) = 2
+  Hint "`apply h` で、もとの含意を使います。残るゴールは `(-2) ^ 2 = 4` です。"
+  apply h
+  Hint "今示した `hsq` を使いましょう。"
+  exact hsq
   Hint "`hbad` は `-2 = 2` という偽の等式です。`norm_num at hbad` で矛盾を確かめましょう。"
   norm_num at hbad
 

@@ -2,7 +2,7 @@
 
 この文書は開発者向けです。Lean Game Serverでプレイする学習者が以下の環境構築を行う必要はありません。
 
-以下は従来のローカル用パッチを使用する手順です。公式サーバーへの公開手順ではありません。公開互換性の確認では、パッチを適用していない環境を別途用意してください。
+以下は v4.36.0 の未改変の公式環境を用いる手順です。旧ローカル用パッチは履歴として patches/ に残していますが、Flat Proof の学習には不要です。公式 Issue の再現確認には適用しないでください。
 
 コマンド例ではゲームのフォルダー名を `TextI` としています。既存のフォルダー名が `even_game` などの場合は、ご自身の環境に合わせて読み替えてください。
 
@@ -12,7 +12,7 @@ WSL2（Ubuntu）のターミナルで作業します。WSL2 が未導入の場�
 
 Ubuntu では `sudo apt update` と `sudo apt install -y git curl` を実行し、`elan` と `nvm` を導入します。ターミナルを開き直して `nvm install 22.23.2` を実行すると、確認済みの Node.js と npm を使えます。 [elan の導入手順](https://github.com/leanprover/elan#installation) · [nvm の導入手順](https://github.com/nvm-sh/nvm#installing-and-updating)
 
-1. `TextI` フォルダーを開いて依存関係を取得します。GameServer に Raw code 用のパッチを適用してからビルドします。`lean-toolchain` で指定した Lean 4.35.0 は、初回実行時に elan が取得します。
+1. `TextI` フォルダーを開いて依存関係を取得します。公式 GameServer のままビルドします。`lean-toolchain` で指定した Lean 4.36.0 は、初回実行時に elan が取得します。
 
    ```bash
    cd TextI
@@ -23,26 +23,18 @@ Ubuntu では `sudo apt update` と `sudo apt install -y git curl` を実行し�
      Mathlib.NumberTheory.Real.Irrational Mathlib.Basic.ExistsUnique \
      Mathlib.Data.Set.Basic Mathlib.Tactic.FieldSimp Mathlib.Tactic.NormNum.BigOperators \
      Mathlib.Topology.Continuous Mathlib.Topology.MetricSpace.Pseudo.Defs
-   git -C .lake/packages/GameServer apply "$PWD/patches/gameserver-raw-bullet-goals.patch"
-   git -C .lake/packages/GameServer apply "$PWD/patches/gameserver-raw-nested-goals.patch"
    lake build
    lake build GameServer
    ```
 
    ゲーム用の Mathlib キャッシュは、この手順で依存モジュールに絞って取得します。Lean は起動時にキャッシュ内の参照索引も読み込むため、Mathlib 全体のビルドキャッシュを入れると、証明判定がメモリ不足でタイムアウトすることがあります。
 
-2. 同じ親フォルダーに Lean4Game の `v4.35.0` を用意し、起動します。初回はリポジトリを取得し、Raw code のゴール表示と記号入力、Theorems の定理名表示に対応するパッチを適用してから画面をビルドします。メモリ使用量を抑えるため、ビルド済みの画面を Vite のプレビューで配信します。
+2. 同じ親フォルダーに Lean4Game の `v4.36.0` を用意し、起動します。初回はリポジトリを取得し、独自パッチは適用せずに画面をビルドします。メモリ使用量を抑えるため、ビルド済みの画面を Vite のプレビューで配信します。
 
    ```bash
    cd ..
-   git clone --branch v4.35.0 --depth 1 https://github.com/leanprover-community/lean4game.git leangame
+   git clone --branch v4.36.0 --depth 1 https://github.com/leanprover-community/lean4game.git leangame
    cd leangame
-   git apply ../TextI/patches/lean4game-raw-goals.patch
-   git apply ../TextI/patches/lean4game-raw-unicode.patch
-   git apply ../TextI/patches/lean4game-raw-caret.patch
-   git apply ../TextI/patches/lean4game-raw-bullet-goals.patch
-   git apply ../TextI/patches/lean4game-raw-nested-goals.patch
-   git apply ../TextI/patches/lean4game-theorem-names.patch
    CYPRESS_INSTALL_BINARY=0 npm ci
    npm run build:client
    HOST=127.0.0.1 LEAN_NUM_THREADS=2 npm exec -- concurrently --kill-others \
@@ -52,17 +44,16 @@ Ubuntu では `sudo apt update` と `sudo apt install -y git curl` を実行し�
 
 3. Windows のブラウザで [ゲームを開く](http://localhost:3000/g/local/TextI)。または [第1回「偶数」を直接開く](http://localhost:3000/g/local/TextI/even/1)。フォルダー名を変えた場合は URL の `TextI` も変更してください。終了するときはサーバーを起動したターミナルで `Ctrl+C` を押します。
 
-既存のローカル環境を更新する場合は、未適用のパッチを上の手順で追加します。`leangame` 側にパッチを追加した場合は `npm run build:client` を実行します。GameServer 側にパッチを追加した場合は `TextI` で `lake build` と `lake build GameServer` を実行します。ビルド後にブラウザを再読み込みします。
+既存環境では依存関係を確認し、教材を更新したら TextI で `lake build` と `lake build GameServer` を実行します。起動中のサーバーを再起動し、ブラウザを再読み込みします。
 
 Chat の説明を読みながら、`Typewriter` の証明欄に `by` の後に続くタクティクを書き、`Enter` または `Execute` で実行します。初回は Lean の起動後に入力欄が有効になります。ゴールがすべて解消され、Lean のエラーと警告がなくなるとクリアです。入力したステップをやり直すには `Retry` を使います。ゲームの教材とクリアメッセージは日本語です。Lean4Game の共通ボタンや Lean の診断には英語が表示されます。
 
-`have … := by` や `calc` のように一手が複数行になるときは、Typewriter で Ctrl+Enter を押して改行し、内側の証明を字下げして書きます。書き終わったら Enter でまとめて実行します。
+Typewriter ではタクティクを1行ずつ実行します。`have h : P` で補助命題のゴールを作り、続く各操作でそれを証明します。複数ゴールは先頭から順に閉じます。
 
-`Theorems` の一覧には、`pow_two` のように証明で使う Lean の名前が表示されます。名前をクリックすると、日本語の説明と定理の型を確認できます。
+`Theorems` の一覧から使用可能な定理と説明を確認できます。表示名や操作は公式クライアントに従います。
 
-`Raw code` では複数行の証明をまとめて編集できます。カーソルを動かすと、その位置のゴールと仮定が `Active Goal` に表示されます。`have … := by` の内側では補題のゴールを確認できます。字下げした空行でも内側の状態が表示され、字下げを戻すと外側の証明に切り替わります。`·` で分けた場合も、各場合のゴールと仮定を確認できます。Lean の診断はゴールの下に表示されます。
+`Raw code` はデバッグ用の画面です。入れ子の `·`、`have ... := by`、`calc` などでは個々のタクティクのゴール情報が取得できない場合があります。通常の学習には Typewriter を使用してください。
 
-Raw code でも Typewriter と同じ記号入力を使えます。たとえば `\<>` と打つと `⟨⟩` が入り、カーソルが括弧の間に移動します。
 
 ## 問題を追加する
 
@@ -80,7 +71,7 @@ Raw code でも Typewriter と同じ記号入力を使えます。たとえば `
 ## バージョンと公式資料
 
 - テンプレートは GameSkeleton のコミット `82ac89ab727e5149d19ac1c3e899d7d3e9378fef` を使用しています。[GameSkeleton のソース](https://github.com/hhu-adam/GameSkeleton/tree/82ac89ab727e5149d19ac1c3e899d7d3e9378fef)
-- Lean、Mathlib、Lean4Game は `v4.35.0` に合わせています。`lake-manifest.json` が Mathlib と GameServer の取得コミットを固定します。[ローカル起動](https://github.com/leanprover-community/lean4game/blob/v4.35.0/doc/game/running_locally.md) · [ゲームの作成](https://github.com/leanprover-community/lean4game/blob/v4.35.0/doc/game/create_game.md)
+- Lean、Mathlib、Lean4Game は `v4.36.0` に合わせています。`lake-manifest.json` が Mathlib と GameServer の取得コミットを固定します。[ローカル起動](https://github.com/leanprover-community/lean4game/blob/v4.36.0/doc/game/running_locally.md) · [ゲームの作成](https://github.com/leanprover-community/lean4game/blob/v4.36.0/doc/game/create_game.md)
 
 
 ## 既存の学習進捗について

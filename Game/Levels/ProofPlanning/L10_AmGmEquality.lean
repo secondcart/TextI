@@ -20,28 +20,27 @@ Statement (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
   Hint (hidden := true) "第5問で使った平方根の2乗と積の関係を整理しましょう。平均が等しいという仮定を加えると、平方根の差の2乗はどんな値になりますか。"
   have hsa : (Real.sqrt a) ^ 2 = a := Real.sq_sqrt (le_of_lt ha)
   have hsb : (Real.sqrt b) ^ 2 = b := Real.sq_sqrt (le_of_lt hb)
-  have hmul : Real.sqrt (a * b) = Real.sqrt a * Real.sqrt b :=
-    sqrt_mul_of_nonneg_custom a b (le_of_lt ha) (le_of_lt hb)
+  have hmul : Real.sqrt (a * b) = Real.sqrt a * Real.sqrt b := sqrt_mul_of_nonneg_custom a b (le_of_lt ha) (le_of_lt hb)
   constructor
-  · intro hmean
-    Hint (hidden := true) "平均が等しいことから、(√a−√b)²=a+b−2√(ab)=a+b−2((a+b)/2)=0 です。`nlinarith only` に平方根の平方、積の等式、平均の等号を渡すとこの計算を示せます。平方を同じ数どうしの積と見て、積が0になる条件を使いましょう。"
-    have hzero : (Real.sqrt a - Real.sqrt b) ^ 2 = 0 := by
-      nlinarith only [hsa, hsb, hmul, hmean]
-    have hprod : (Real.sqrt a - Real.sqrt b) * (Real.sqrt a - Real.sqrt b) = 0 := by
-      rw [← pow_two]
-      exact hzero
-    have hdiff : Real.sqrt a - Real.sqrt b = 0 := by
-      rcases mul_eq_zero.mp hprod with hleft | hright
-      · exact hleft
-      · exact hright
-    have hsqrt : Real.sqrt a = Real.sqrt b := sub_eq_zero.mp hdiff
-    rw [hsqrt] at hsa
-    linarith only [hsa, hsb]
-  · intro hab
-    Hint (hidden := true) "`a = b` を使うと、相乗平均に現れる積を同じ数どうしの掛け算にできます。紙では √(bb)=√b√b=b、相加平均も (b+b)/2=b となります。準備した平方根の等式も、同じ文字を使った形に書き換えてみましょう。"
-    rw [hab] at hmul
-    rw [hab]
-    nlinarith only [hmul, hsb]
+  intro hmean
+  Hint (hidden := true) "平均が等しいことから、(√a−√b)²=a+b−2√(ab)=a+b−2((a+b)/2)=0 です。`nlinarith only` に平方根の平方、積の等式、平均の等号を渡すとこの計算を示せます。平方を同じ数どうしの積と見て、積が0になる条件を使いましょう。"
+  have hzero : (Real.sqrt a - Real.sqrt b) ^ 2 = 0
+  nlinarith only [hsa, hsb, hmul, hmean]
+  have hprod : (Real.sqrt a - Real.sqrt b) * (Real.sqrt a - Real.sqrt b) = 0
+  rw [← pow_two]
+  exact hzero
+  have hdiff : Real.sqrt a - Real.sqrt b = 0
+  rcases mul_eq_zero.mp hprod with hleft | hright
+  exact hleft
+  exact hright
+  have hsqrt : Real.sqrt a = Real.sqrt b := sub_eq_zero.mp hdiff
+  rw [hsqrt] at hsa
+  linarith only [hsa, hsb]
+  intro hab
+  Hint (hidden := true) "`a = b` を使うと、相乗平均に現れる積を同じ数どうしの掛け算にできます。紙では √(bb)=√b√b=b、相加平均も (b+b)/2=b となります。準備した平方根の等式も、同じ文字を使った形に書き換えてみましょう。"
+  rw [hab] at hmul
+  rw [hab]
+  nlinarith only [hmul, hsb]
 
 Conclusion "平均が等しいときは平方根の差が0になり、元の数も等しくなります。元の数が等しい場合には、両方の平均が同じ値になることも示しました。
 

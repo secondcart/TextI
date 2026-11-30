@@ -13,7 +13,8 @@ Introduction "
 /-- `(x + 2 * y) ^ 2` は `5 * (x ^ 2 + y ^ 2)` 以下だと示してください。 -/
 Statement (x y : ℝ) : (x + 2 * y) ^ 2 ≤ 5 * (x ^ 2 + y ^ 2) := by
   Hint (hidden := true) "右辺から左辺を引いて展開します。平方にまとめるときは、`x ^ 2` と `y ^ 2` の係数を手がかりにしましょう。`nlinarith` を使う場合も、まず役立つ平方を考えます。"
-  have hid : 5 * (x ^ 2 + y ^ 2) - (x + 2 * y) ^ 2 = (2 * x - y) ^ 2 := by ring
+  have hid : 5 * (x ^ 2 + y ^ 2) - (x + 2 * y) ^ 2 = (2 * x - y) ^ 2
+  ring
   Hint (hidden := true) "等式 `{hid}` と、右辺の平方が0以上だという性質を組み合わせましょう。"
   linarith only [hid, sq_nonneg (2 * x - y)]
 

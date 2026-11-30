@@ -18,16 +18,16 @@ Statement : ¬ (∃! x : ℝ, x ^ 2 = 1) := by
   intro h
   rcases h with ⟨x, hx, hu⟩
   Hint (hidden := true) "まず `1` と `-1` がそれぞれ方程式を満たすことを `have` と `norm_num` で示しましょう。"
-  have hplus : (1 : ℝ) ^ 2 = 1 := by
-    norm_num
-  have hp : (1 : ℝ) = x := by
-    apply hu
-    exact hplus
-  have hminus : (-1 : ℝ) ^ 2 = 1 := by
-    norm_num
-  have hm : (-1 : ℝ) = x := by
-    apply hu
-    exact hminus
+  have hplus : (1 : ℝ) ^ 2 = 1
+  norm_num
+  have hp : (1 : ℝ) = x
+  apply hu
+  exact hplus
+  have hminus : (-1 : ℝ) ^ 2 = 1
+  norm_num
+  have hm : (-1 : ℝ) = x
+  apply hu
+  exact hminus
   Hint (hidden := true) "一意性から `1 = x` と `-1 = x` が得られました。異なる数が等しいという矛盾を示しましょう。"
   linarith only [hp, hm]
 

@@ -31,14 +31,14 @@ Statement (P Q R : Prop) : (P → R) → (Q → R) → (P ∨ Q → R) := by
   intro hpr hqr hpq
   Hint "`rcases {hpq} with hp | hq` で、P が成り立つ場合と Q が成り立つ場合に分けましょう。"
   rcases hpq with hp | hq
-  · Hint "ゴールは `R` です。仮定 `{hpr}` を使えば、P を示すことで R を示せます。`apply {hpr}` と入力し、ゴールの変化を確認しましょう。"
-    apply hpr
-    Hint "ゴールが `P` に変わりました。仮定 `{hp}` が P の証明なので、`exact {hp}` でこの場合を閉じましょう。"
-    exact hp
-  · Hint "次は Q が成り立つ場合です。ゴールは再び `R` です。どちらの含意を使えば Q から R が得られるでしょうか。`apply {hqr}` でゴールを Q に変えましょう。"
-    apply hqr
-    Hint "ゴールは `Q` です。仮定 `{hq}` を使い、`exact {hq}` で証明を終えましょう。"
-    exact hq
+  Hint "ゴールは `R` です。仮定 `{hpr}` を使えば、P を示すことで R を示せます。`apply {hpr}` と入力し、ゴールの変化を確認しましょう。"
+  apply hpr
+  Hint "ゴールが `P` に変わりました。仮定 `{hp}` が P の証明なので、`exact {hp}` でこの場合を閉じましょう。"
+  exact hp
+  Hint "次は Q が成り立つ場合です。ゴールは再び `R` です。どちらの含意を使えば Q から R が得られるでしょうか。`apply {hqr}` でゴールを Q に変えましょう。"
+  apply hqr
+  Hint "ゴールは `Q` です。仮定 `{hq}` を使い、`exact {hq}` で証明を終えましょう。"
+  exact hq
 
 NewTactic apply
 

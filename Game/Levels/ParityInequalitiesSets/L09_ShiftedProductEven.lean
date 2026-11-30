@@ -16,15 +16,15 @@ Statement (n : ℤ) : IsEven (n * (n + 3)) := by
   rcases Int.even_or_odd' n with ⟨k, hk⟩
   rcases hk with heven | hodd
   Hint (hidden := true) "まず偶数の場合です。仮定 `{heven}` を使うと、積を作る二つの整数のうち、どちらをそのまま2倍の形で書けるでしょうか。"
-  · unfold IsEven
-    Hint (hidden := true) "仮定 `{heven}` の形を積の二つの因数に当てはめてみましょう。片方から2を取り出すと、2に何を掛ける形になりますか。"
-    use k * (2 * k + 3)
-    rw [heven]
-    ring
-  · unfold IsEven
-    Hint (hidden := true) "仮定 `{hodd}` を使うと、`n + 3` をどう表せるでしょうか。まず `n + 3` を2倍の形に整理し、その形から積が偶数になる理由を考えましょう。"
-    use (2 * k + 1) * (k + 2)
-    rw [hodd]
-    ring
+  unfold IsEven
+  Hint (hidden := true) "仮定 `{heven}` の形を積の二つの因数に当てはめてみましょう。片方から2を取り出すと、2に何を掛ける形になりますか。"
+  use k * (2 * k + 3)
+  rw [heven]
+  ring
+  unfold IsEven
+  Hint (hidden := true) "仮定 `{hodd}` を使うと、`n + 3` をどう表せるでしょうか。まず `n + 3` を2倍の形に整理し、その形から積が偶数になる理由を考えましょう。"
+  use (2 * k + 1) * (k + 2)
+  rw [hodd]
+  ring
 
 Conclusion "`n` の偶奇に応じて、積のどちらの因数から2を取り出せるかを確かめられました。"

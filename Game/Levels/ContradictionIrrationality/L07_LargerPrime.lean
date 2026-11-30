@@ -65,39 +65,40 @@ Statement : ∀ N : ℕ, ∃ p : ℕ, Nat.Prime p ∧ N < p := by
   rcases h with ⟨N, hN⟩
 
   Hint (hidden := true) "次は `N.factorial + 1` の最小素因数を考えます。`Nat.factorial_pos` から `N.factorial > 0` を示せます。すると `N.factorial + 1 ≠ 1` となり、`Nat.minFac_prime` が使えます。"
-  have hpos : 0 < N.factorial := by
-    apply Nat.factorial_pos
-  have hM : N.factorial + 1 ≠ 1 := by
-    omega
-  have hp : Nat.Prime (N.factorial + 1).minFac := by
-    apply Nat.minFac_prime
-    exact hM
+  have hpos : 0 < N.factorial
+  apply Nat.factorial_pos
+  have hM : N.factorial + 1 ≠ 1
+  omega
+  have hp : Nat.Prime (N.factorial + 1).minFac
+  apply Nat.minFac_prime
+  exact hM
 
   Hint (hidden := true) "`hp` は、選んだ最小素因数が素数だという事実です。すべての素数が `N` 以下という仮定 `hN` に `apply hN`、`exact hp` で当てはめましょう。"
-  have hle : (N.factorial + 1).minFac ≤ N := by
-    apply hN
-    exact hp
+  have hle : (N.factorial + 1).minFac ≤ N
+  apply hN
+  exact hp
 
   Hint (hidden := true) "素数 `p` が正で `p ≤ N` なら、`Nat.dvd_factorial` により `p ∣ N.factorial` です。また `Nat.minFac_dvd` により、選んだ素因数は `N.factorial + 1` を割ります。"
-  have h1 : (N.factorial + 1).minFac ∣ N.factorial := by
-    apply Nat.dvd_factorial
-    · apply Nat.Prime.pos
-      exact hp
-    · exact hle
-  have h2 : (N.factorial + 1).minFac ∣ N.factorial + 1 := by
-    apply Nat.minFac_dvd
+  have h1 : (N.factorial + 1).minFac ∣ N.factorial
+  apply Nat.dvd_factorial
+  apply Nat.Prime.pos
+  exact hp
+  exact hle
+  have h2 : (N.factorial + 1).minFac ∣ N.factorial + 1
+  apply Nat.minFac_dvd
 
   Hint (hidden := true) "同じ数が `N.factorial` と `N.factorial + 1` を割るなら、差の1も割ります。`Nat.dvd_add_right` の同値を使って `h3` を示し、その後 `Nat.dvd_one` と素数の性質を合わせて矛盾を導きましょう。"
-  have h3 : (N.factorial + 1).minFac ∣ 1 := by
-    apply (Nat.dvd_add_right h1).mp
-    exact h2
-  have hone : (N.factorial + 1).minFac = 1 := by
-    apply Nat.dvd_one.mp
-    exact h3
-  have hlt : 1 < (N.factorial + 1).minFac := by
-    apply Nat.Prime.one_lt
-    exact hp
+  have h3 : (N.factorial + 1).minFac ∣ 1
+  apply (Nat.dvd_add_right h1).mp
+  exact h2
+  have hone : (N.factorial + 1).minFac = 1
+  apply Nat.dvd_one.mp
+  exact h3
+  have hlt : 1 < (N.factorial + 1).minFac
+  apply Nat.Prime.one_lt
+  exact hp
   omega
+
 NewTactic refine
 NewTheorem Nat.factorial_pos Nat.dvd_factorial Nat.minFac_prime Nat.minFac_dvd Nat.Prime.pos Nat.Prime.one_lt Nat.dvd_add_right Nat.dvd_one
 NewDefinition Nat.Prime Nat.factorial Nat.minFac
@@ -115,33 +116,33 @@ Leanでは最初に `by_contra h`、`push Not at h`、`rcases h with ⟨N, hN⟩
 
 ```lean
 intro N
-have hpos : 0 < N.factorial := by
-  apply Nat.factorial_pos
-have hM : N.factorial + 1 ≠ 1 := by
-  omega
-have hp : Nat.Prime (N.factorial + 1).minFac := by
-  apply Nat.minFac_prime
-  exact hM
+have hpos : 0 < N.factorial
+apply Nat.factorial_pos
+have hM : N.factorial + 1 ≠ 1
+omega
+have hp : Nat.Prime (N.factorial + 1).minFac
+apply Nat.minFac_prime
+exact hM
 refine ⟨(N.factorial + 1).minFac, hp, ?_⟩
 by_contra h
-have hle : (N.factorial + 1).minFac ≤ N := by
-  omega
-have h1 : (N.factorial + 1).minFac ∣ N.factorial := by
-  apply Nat.dvd_factorial
-  · apply Nat.Prime.pos
-    exact hp
-  · exact hle
-have h2 : (N.factorial + 1).minFac ∣ N.factorial + 1 := by
-  apply Nat.minFac_dvd
-have h3 : (N.factorial + 1).minFac ∣ 1 := by
-  apply (Nat.dvd_add_right h1).mp
-  exact h2
-have hone : (N.factorial + 1).minFac = 1 := by
-  apply Nat.dvd_one.mp
-  exact h3
-have hlt : 1 < (N.factorial + 1).minFac := by
-  apply Nat.Prime.one_lt
-  exact hp
+have hle : (N.factorial + 1).minFac ≤ N
+omega
+have h1 : (N.factorial + 1).minFac ∣ N.factorial
+apply Nat.dvd_factorial
+apply Nat.Prime.pos
+exact hp
+exact hle
+have h2 : (N.factorial + 1).minFac ∣ N.factorial + 1
+apply Nat.minFac_dvd
+have h3 : (N.factorial + 1).minFac ∣ 1
+apply (Nat.dvd_add_right h1).mp
+exact h2
+have hone : (N.factorial + 1).minFac = 1
+apply Nat.dvd_one.mp
+exact h3
+have hlt : 1 < (N.factorial + 1).minFac
+apply Nat.Prime.one_lt
+exact hp
 omega
 ```
 

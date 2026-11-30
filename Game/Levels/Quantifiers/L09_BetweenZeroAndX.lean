@@ -21,10 +21,10 @@ Statement :
   use x / 2
   Hint (hidden := true) "選んだ数が0より大きく、しかも `{x}` より小さいことを示します。`constructor` で二つの条件に分けましょう。"
   constructor
-  · Hint (hidden := true) "`{h} : 0 < {x}` を使い、`linarith` で `0 < {x} / 2` を示しましょう。"
-    linarith
-  · Hint (hidden := true) "同じ仮定 `{h}` から、`{x} / 2 < {x}` が成り立ちます。`linarith` を使いましょう。"
-    linarith
+  Hint (hidden := true) "`{h} : 0 < {x}` を使い、`linarith` で `0 < {x} / 2` を示しましょう。"
+  linarith
+  Hint (hidden := true) "同じ仮定 `{h}` から、`{x} / 2 < {x}` が成り立ちます。`linarith` を使いましょう。"
+  linarith
 
 Conclusion "`x > 0` のとき `0 < x / 2 < x` なので、**中点 `x / 2`** を証人に選べます。今回は `x` の値によらず、同じ式で証人を作れました。
 

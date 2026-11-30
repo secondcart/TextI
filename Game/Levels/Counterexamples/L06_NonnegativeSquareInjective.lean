@@ -17,22 +17,22 @@ Introduction "
 /-- 2乗が等しい二つの非負の実数 `x` と `y` が等しいことを示してください。 -/
 Statement nonneg_eq_of_sq_eq_custom (x y : ℝ)
     (hx : 0 ≤ x) (hy : 0 ≤ y) (hsq : x ^ 2 = y ^ 2) : x = y := by
-  Hint "積を展開すると、仮定 `hsq` により差が0になります。Typewriter では、次の `have` を Ctrl+Enter で改行し、一つの入力として実行できます。
+  Hint "積を展開すると、仮定 `hsq` により差が0になります。各タクティクを1行ずつ入力し、ゴールの変化を確認しましょう。
 
 ```lean
-have hprod : (x - y) * (x + y) = 0 := by
-  nlinarith [hsq]
+have hprod : (x - y) * (x + y) = 0
+nlinarith [hsq]
 ```"
-  have hprod : (x - y) * (x + y) = 0 := by
-    nlinarith [hsq]
-  Hint "`mul_eq_zero.mp` は、積が0であるという等式から、どちらかの因数が0であることを取り出します。`have hsplit : x - y = 0 ∨ x + y = 0 := by` の中で `apply mul_eq_zero.mp`、`exact hprod` と書き、次に `rcases hsplit with hdiff | hsum` と場合分けしましょう。"
-  have hsplit : x - y = 0 ∨ x + y = 0 := by
-    apply mul_eq_zero.mp
-    exact hprod
+  have hprod : (x - y) * (x + y) = 0
+  nlinarith [hsq]
+  Hint "`mul_eq_zero.mp` は、積が0であるという等式から、どちらかの因数が0であることを取り出します。`have hsplit : x - y = 0 ∨ x + y = 0` の後で `apply mul_eq_zero.mp`、`exact hprod` と書き、次に `rcases hsplit with hdiff | hsum` と場合分けしましょう。"
+  have hsplit : x - y = 0 ∨ x + y = 0
+  apply mul_eq_zero.mp
+  exact hprod
   rcases hsplit with hdiff | hsum
-  · Hint "差が0なら両者は等しいです。仮定 `hdiff` を使って `linarith` で示しましょう。"
-    linarith
-  · Hint "`hx` と `hy` のもとで、`hsum` が成り立つなら両方とも0です。ここも `linarith` で示せます。"
-    linarith
+  Hint "差が0なら両者は等しいです。仮定 `hdiff` を使って `linarith` で示しましょう。"
+  linarith
+  Hint "`hx` と `hy` のもとで、`hsum` が成り立つなら両方とも0です。ここも `linarith` で示せます。"
+  linarith
 
 Conclusion "2乗の差を積に分け、差が0の場合と、非負の二つの数の和が0の場合を確かめました。この定理は第9問でも使用します。"

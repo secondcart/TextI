@@ -23,8 +23,9 @@ Introduction "
 /-- 実数 `x` と `y` について、和の2乗がそれぞれの2乗の和の2倍以下であることを示してください。 -/
 Statement square_sum_ineq (x y : ℝ) :
     (x + y) ^ 2 ≤ 2 * (x ^ 2 + y ^ 2) := by
-  Hint "右辺と左辺の差がどんな平方になるかを `have hid : 2 * ({x} ^ 2 + {y} ^ 2) - ({x} + {y}) ^ 2 = ({x} - {y}) ^ 2 := by ring` で確かめます。`ring` は等式の両辺が同じ式に展開されることを確認します。"
-  have hid : 2 * (x ^ 2 + y ^ 2) - (x + y) ^ 2 = (x - y) ^ 2 := by ring
+  Hint "右辺と左辺の差がどんな平方になるかを `have hid : 2 * ({x} ^ 2 + {y} ^ 2) - ({x} + {y}) ^ 2 = ({x} - {y}) ^ 2`、続いて `ring` で確かめます。`ring` は等式の両辺が同じ式に展開されることを確認します。"
+  have hid : 2 * (x ^ 2 + y ^ 2) - (x + y) ^ 2 = (x - y) ^ 2
+  ring
   Hint "`sq_nonneg ({x} - {y})` が平方の非負性を示します。等式 `{hid}` とこの性質から `linarith only [{hid}, sq_nonneg ({x} - {y})]` で結論を得ましょう。"
   linarith only [hid, sq_nonneg (x - y)]
 

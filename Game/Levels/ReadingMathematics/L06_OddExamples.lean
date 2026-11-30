@@ -15,14 +15,14 @@ Introduction "
 Statement : IsOdd (-11) ∧ ¬ IsOdd 8 := by
   Hint (hidden := true) "「かつ」の左右を別々のゴールに分けましょう。左では条件を満たす整数を一つ探し、右ではそのような整数が存在すると仮定して何が起きるか考えます。"
   constructor
-  · Hint (hidden := true) "整数を二倍してから1を足すと `-11` になるようにしたいので、逆に `-11` から1を引いてから2で割ると、探す整数が分かります。"
-    unfold IsOdd
-    use -6
-    norm_num
-  · Hint (hidden := true) "整数 `k` が `8 = 2 * k + 1` を満たすと仮定しましょう。整数の等式として書き出せば、成り立たないことを確かめられます。"
-    intro h
-    rcases h with ⟨k, hk⟩
-    omega
+  Hint (hidden := true) "整数を二倍してから1を足すと `-11` になるようにしたいので、逆に `-11` から1を引いてから2で割ると、探す整数が分かります。"
+  unfold IsOdd
+  use -6
+  norm_num
+  Hint (hidden := true) "整数 `k` が `8 = 2 * k + 1` を満たすと仮定しましょう。整数の等式として書き出せば、成り立たないことを確かめられます。"
+  intro h
+  rcases h with ⟨k, hk⟩
+  omega
 
 Conclusion "定義を満たす例と満たさない例で、それぞれに必要な証明を組み立てられました。
 

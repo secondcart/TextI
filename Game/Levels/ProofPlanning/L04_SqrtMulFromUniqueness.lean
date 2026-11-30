@@ -32,12 +32,12 @@ Statement sqrt_mul_of_nonneg_custom (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
     Real.sqrt (a * b) = Real.sqrt a * Real.sqrt b := by
   Hint "`apply nonneg_eq_of_sq_eq_custom` で、両方の非負性と平方の等号という三つのゴールに分けます。"
   apply nonneg_eq_of_sq_eq_custom
-  · Hint "左辺は平方根です。`exact Real.sqrt_nonneg ({a} * {b})` で0以上と示します。"
-    exact Real.sqrt_nonneg (a * b)
-  · Hint "右辺は二つの平方根の積です。`exact mul_nonneg (Real.sqrt_nonneg {a}) (Real.sqrt_nonneg {b})` で示しましょう。"
-    exact mul_nonneg (Real.sqrt_nonneg a) (Real.sqrt_nonneg b)
-  · Hint "左辺は `Real.sq_sqrt` で積に戻り、右辺は `mul_pow` で平方を二つに分けられます。`rw [Real.sq_sqrt (mul_nonneg {ha} {hb}), mul_pow, Real.sq_sqrt {ha}, Real.sq_sqrt {hb}]` と入力しましょう。"
-    rw [Real.sq_sqrt (mul_nonneg ha hb), mul_pow, Real.sq_sqrt ha, Real.sq_sqrt hb]
+  Hint "左辺は平方根です。`exact Real.sqrt_nonneg ({a} * {b})` で0以上と示します。"
+  exact Real.sqrt_nonneg (a * b)
+  Hint "右辺は二つの平方根の積です。`exact mul_nonneg (Real.sqrt_nonneg {a}) (Real.sqrt_nonneg {b})` で示しましょう。"
+  exact mul_nonneg (Real.sqrt_nonneg a) (Real.sqrt_nonneg b)
+  Hint "左辺は `Real.sq_sqrt` で積に戻り、右辺は `mul_pow` で平方を二つに分けられます。`rw [Real.sq_sqrt (mul_nonneg {ha} {hb}), mul_pow, Real.sq_sqrt {ha}, Real.sq_sqrt {hb}]` と入力しましょう。"
+  rw [Real.sq_sqrt (mul_nonneg ha hb), mul_pow, Real.sq_sqrt ha, Real.sq_sqrt hb]
 
 NewTheorem Real.sqrt_nonneg mul_nonneg mul_pow
 

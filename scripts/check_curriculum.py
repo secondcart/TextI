@@ -52,6 +52,14 @@ def main():
             assert sol.strip() and 'Hint ' not in sol, p
             assert not re.search(r'\b(?:sorry|admit)\b', sol), p
             assert 'Conclusion "' not in sol, p
+            # The game UI exposes top-level tactic steps, not nested tactic states.
+            # This is a conservative source-level check, not the Lean parser.
+            for line in sol.splitlines():
+                code = line.split('--', 1)[0].strip()
+                if not code or code.startswith(('/-', '-/')):
+                    continue
+                assert not re.search(r'^·|\bby\b|^(?:calc|case|next|first|all_goals|focus)\b|<;>|;', code), (p, 'non-flat model proof', line)
+                assert not line.startswith((' ', '\t')), (p, 'indented model tactic', line)
             new=[a.strip('«»') for line in re.findall(r'^New(?:Hidden)?Tactic (.+)$',s,re.M) for a in line.split()]
             all_new.extend(new)
             if re.search(r'^\s*exfalso\b',sol,re.M): assert 'exfalso' in all_new,(p,'exfalso not unlocked')
@@ -60,6 +68,7 @@ def main():
     assert len(records)==160
     assert set(ROOT.glob('Game/Levels/*/*.lean'))==registered
     print(f'OK {len(records)} registered levels; Statement/Introduction/Conclusion; no explicit sorry/admit in extracted model proofs')
+    print('OK flat model proofs: no nested by/cdot/calc/case/combinators or indented tactic lines')
     print('NOT checked: Lean elaboration, theorem whitelist, runtime difficulty restrictions, clear status, UI')
     if args.export:
         args.export.parent.mkdir(parents=True,exist_ok=True)

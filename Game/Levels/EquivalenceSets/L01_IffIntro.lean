@@ -18,10 +18,10 @@ Statement (P Q : Prop)
     P ↔ Q := by
   Hint "`constructor` で、同値を示すゴールを二つの向きに分けましょう。"
   constructor
-  · Hint "最初のゴールは `{P} → {Q}` です。`exact {hpq}` で、手元の証明を使いましょう。"
-    exact hpq
-  · Hint "次のゴールは `{Q} → {P}` です。`exact {hqp}` で示しましょう。"
-    exact hqp
+  Hint "最初のゴールは `{P} → {Q}` です。`exact {hpq}` で、手元の証明を使いましょう。"
+  exact hpq
+  Hint "次のゴールは `{Q} → {P}` です。`exact {hqp}` で示しましょう。"
+  exact hqp
 
 Conclusion "
 `P` から `Q` へ、`Q` から `P` へと進む二つの証明を合わせて、同値を示しました。

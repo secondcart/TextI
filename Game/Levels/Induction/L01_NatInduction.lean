@@ -24,12 +24,12 @@ Lean の `induction n` は、この二つを別々のゴールにします。帰
 Statement (n : ℕ) : 0 + n = n := by
   Hint "`induction n` で、`n = 0` の場合と `n = k + 1` の場合に分けましょう。"
   induction n
-  · Hint "基底は `n = 0` の場合です。`0 + 0 = 0` を `rfl` で確かめましょう。"
-    rfl
-  · Hint "帰納段階の自然数と仮定を `rename_i k ih` で命名しましょう。"
-    rename_i k ih
-    Hint "今のゴールは `0 + (k + 1) = k + 1`、帰納法の仮定 `ih` は `0 + k = k` です。`rw [Nat.add_succ, ih]` で左辺を順に書き換えましょう。"
-    rw [Nat.add_succ, ih]
+  Hint "基底は `n = 0` の場合です。`0 + 0 = 0` を `rfl` で確かめましょう。"
+  rfl
+  Hint "帰納段階の自然数と仮定を `rename_i k ih` で命名しましょう。"
+  rename_i k ih
+  Hint "今のゴールは `0 + (k + 1) = k + 1`、帰納法の仮定 `ih` は `0 + k = k` です。`rw [Nat.add_succ, ih]` で左辺を順に書き換えましょう。"
+  rw [Nat.add_succ, ih]
 
 NewTactic induction rename_i
 DisabledTactic omega linarith nlinarith ring norm_num

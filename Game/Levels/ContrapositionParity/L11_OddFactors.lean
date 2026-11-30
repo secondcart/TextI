@@ -26,31 +26,31 @@ Introduction "
 Statement odd_of_odd_mul_custom (a b : ℤ) :
     IsOdd (a * b) → (IsOdd a ∧ IsOdd b) := by
   intro hab
-  Hint (hidden := true) "第4問の `odd_not_even_custom` を使い、積が偶数ではないことを `have hnot : ¬ IsEven (a * b) := by` で先に証明しましょう。その中では `apply odd_not_even_custom` と `exact {hab}` を使います。"
-  have hnot : ¬ IsEven (a * b) := by
-    apply odd_not_even_custom
-    exact hab
+  Hint (hidden := true) "第4問の `odd_not_even_custom` を使い、積が偶数ではないことを `have hnot : ¬ IsEven (a * b)` で先に証明しましょう。その続けて `apply odd_not_even_custom` と `exact {hab}` を使います。"
+  have hnot : ¬ IsEven (a * b)
+  apply odd_not_even_custom
+  exact hab
   Hint (hidden := true) "ゴールは `IsOdd a ∧ IsOdd b` です。`constructor` で、`a` と `b` の奇数性を別々に示しましょう。"
   constructor
-  · Hint (hidden := true) "まず `IsOdd a` を示します。第3問の `not_even_is_odd` を `apply` すると、『`a` は偶数ではない』というゴールに変わります。"
-    apply not_even_is_odd
-    Hint (hidden := true) "`intro ha` で `a` が偶数だと仮定しましょう。積が偶数でないという `{hnot}` と矛盾させます。"
-    intro ha
-    Hint (hidden := true) "`apply {hnot}` で、ゴールを `IsEven (a * b)` に変えます。"
-    apply hnot
-    Hint (hidden := true) "`apply even_mul` で、『`a` は偶数』を示すゴールに変えましょう。"
-    apply even_mul
-    exact ha
-  · Hint (hidden := true) "次に `IsOdd b` を示します。第3問の定理を使って、`b` が偶数ではないことを示しましょう。"
-    apply not_even_is_odd
-    intro hb
-    Hint (hidden := true) "`b` が偶数だと仮定しました。`apply {hnot}` で `IsEven (a * b)` を示すゴールに変えましょう。"
-    apply hnot
-    Hint (hidden := true) "`even_mul` は左側の因子が偶数であるときに使えます。`rw [mul_comm]` でゴールの `a * b` を `b * a` に書き換えましょう。`mul_comm` は掛け算の順序を入れ替える定理です。"
-    rw [mul_comm]
-    Hint (hidden := true) "ゴールが `IsEven (b * a)` になりました。`apply even_mul` で `IsEven b` に帰着させ、仮定 `{hb}` を `exact` で使いましょう。"
-    apply even_mul
-    exact hb
+  Hint (hidden := true) "まず `IsOdd a` を示します。第3問の `not_even_is_odd` を `apply` すると、『`a` は偶数ではない』というゴールに変わります。"
+  apply not_even_is_odd
+  Hint (hidden := true) "`intro ha` で `a` が偶数だと仮定しましょう。積が偶数でないという `{hnot}` と矛盾させます。"
+  intro ha
+  Hint (hidden := true) "`apply {hnot}` で、ゴールを `IsEven (a * b)` に変えます。"
+  apply hnot
+  Hint (hidden := true) "`apply even_mul` で、『`a` は偶数』を示すゴールに変えましょう。"
+  apply even_mul
+  exact ha
+  Hint (hidden := true) "次に `IsOdd b` を示します。第3問の定理を使って、`b` が偶数ではないことを示しましょう。"
+  apply not_even_is_odd
+  intro hb
+  Hint (hidden := true) "`b` が偶数だと仮定しました。`apply {hnot}` で `IsEven (a * b)` を示すゴールに変えましょう。"
+  apply hnot
+  Hint (hidden := true) "`even_mul` は左側の因子が偶数であるときに使えます。`rw [mul_comm]` でゴールの `a * b` を `b * a` に書き換えましょう。`mul_comm` は掛け算の順序を入れ替える定理です。"
+  rw [mul_comm]
+  Hint (hidden := true) "ゴールが `IsEven (b * a)` になりました。`apply even_mul` で `IsEven b` に帰着させ、仮定 `{hb}` を `exact` で使いましょう。"
+  apply even_mul
+  exact hb
 
 NewTheorem mul_comm
 
@@ -64,7 +64,7 @@ Conclusion "
 よって、`a` と `b` はどちらも奇数です。
 
 ### Lean の各操作の意味
-- `have hnot : ¬ IsEven (a * b) := by`：積が偶数ではないことを先に証明して、両方のゴールから利用できるようにします。
+- `have hnot : ¬ IsEven (a * b)`：積が偶数ではないことを先に証明して、両方のゴールから利用できるようにします。
 - `constructor`：`IsOdd a` と `IsOdd b` の二つのゴールに分けます。
 - `apply not_even_is_odd`：奇数性の証明を、偶数ではないことの証明に切り替えます。
 - `intro ha`・`intro hb`：それぞれの因子が偶数だと仮定します。

@@ -25,24 +25,20 @@ Statement (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
   have hmul : Real.sqrt (a * b) = Real.sqrt a * Real.sqrt b := sqrt_mul_of_nonneg_custom a b ha hb
   Hint "実数の平方は0以上です。`have hsq : 0 ≤ (Real.sqrt {a} - Real.sqrt {b}) ^ 2 := sq_nonneg _` で、平方根の差を2乗した式が0以上であることを示しましょう。"
   have hsq : 0 ≤ (Real.sqrt a - Real.sqrt b) ^ 2 := sq_nonneg _
-  Hint (hidden := true) "平方根の差の平方を展開すると、二つの平方と積が現れます。既に得た三つの等式を使って、`a + b - 2 * Real.sqrt (a * b)` の形を目指しましょう。必要なら `have hid : (Real.sqrt {a} - Real.sqrt {b}) ^ 2 = {a} + {b} - 2 * Real.sqrt ({a} * {b}) := by` という形で途中の等式を宣言しましょう。"
-  have hid : (Real.sqrt a - Real.sqrt b) ^ 2 =
-      a + b - 2 * Real.sqrt (a * b) := by
-    Hint (hidden := true) "まず `ring` で平方を展開し、次に平方根の平方と積を書き換えます。困ったら次の `calc` を参考にしましょう。
+  Hint (hidden := true) "平方根の差の平方を展開すると、二つの平方と積が現れます。既に得た三つの等式を使って、`a + b - 2 * Real.sqrt (a * b)` の形を目指しましょう。必要なら `have hid : (Real.sqrt {a} - Real.sqrt {b}) ^ 2 = {a} + {b} - 2 * Real.sqrt ({a} * {b})` という形で途中の等式を宣言しましょう。"
+  have hid : (Real.sqrt a - Real.sqrt b) ^ 2 = a + b - 2 * Real.sqrt (a * b)
+  Hint (hidden := true) "まず `ring` で平方を展開し、次に平方根の平方と積を書き換えます。困ったら次の操作を参考にしましょう。
 
 ```lean
-calc
-  (Real.sqrt {a} - Real.sqrt {b}) ^ 2 =
-      (Real.sqrt {a}) ^ 2 + (Real.sqrt {b}) ^ 2 -
-        2 * (Real.sqrt {a} * Real.sqrt {b}) := by ring
-  _ = {a} + {b} - 2 * Real.sqrt ({a} * {b}) := by
-    rw [{hsa}, {hsb}, ← {hmul}]
+have hexpand : (Real.sqrt {a} - Real.sqrt {b}) ^ 2 = (Real.sqrt {a}) ^ 2 + (Real.sqrt {b}) ^ 2 - 2 * (Real.sqrt {a} * Real.sqrt {b})
+ring
+rw [hexpand]
+rw [{hsa}, {hsb}, ← {hmul}]
 ```"
-    calc
-      (Real.sqrt a - Real.sqrt b) ^ 2 =
-          (Real.sqrt a) ^ 2 + (Real.sqrt b) ^ 2 -
-            2 * (Real.sqrt a * Real.sqrt b) := by ring
-      _ = a + b - 2 * Real.sqrt (a * b) := by rw [hsa, hsb, ← hmul]
+  have hexpand : (Real.sqrt a - Real.sqrt b) ^ 2 = (Real.sqrt a) ^ 2 + (Real.sqrt b) ^ 2 - 2 * (Real.sqrt a * Real.sqrt b)
+  ring
+  rw [hexpand]
+  rw [hsa, hsb, ← hmul]
   Hint "差の符号を `linarith only [{hsq}, {hid}]` で求め、不等式を示しましょう。"
   linarith only [hsq, hid]
 

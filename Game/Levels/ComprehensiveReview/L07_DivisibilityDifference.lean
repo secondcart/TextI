@@ -14,10 +14,11 @@ Statement (a b c : ℤ) (hb : a ∣ b) (hsum : a ∣ b + c) : a ∣ c := by
   rcases hb with ⟨k, hk⟩
   rcases hsum with ⟨l, hl⟩
   refine ⟨l - k, ?_⟩
-  calc
-    c = (b + c) - b := by ring
-    _ = a * l - a * k := by rw [hl, hk]
-    _ = a * (l - k) := by ring
+  have hdifference : c = (b + c) - b
+  ring
+  rw [hdifference]
+  rw [hl, hk]
+  ring
 
 Conclusion "
 a の整数倍どうしの差は a の整数倍です。二つの仮定を定義に戻し、差を取ると必要な整数が見つかります。a が0の場合も含まれます。このとき仮定は b=0 と b+c=0 を意味し、c=0 となります。a≠0 を追加する必要はありません。

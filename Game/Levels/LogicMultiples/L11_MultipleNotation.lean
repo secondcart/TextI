@@ -20,12 +20,12 @@ Introduction "
 Statement multiple_of_iff_dvd (m n : ℤ) : MultipleOf m n ↔ m ∣ n := by
   Hint "`constructor` で、二つの書き方が互いにもう一方を導くことを示しましょう。"
   constructor
-  · intro h
-    Hint "`{h}` はゴールと同じ等式の存在を示しています。`exact {h}` で使えます。"
-    exact h
-  · intro h
-    Hint "逆の向きも定義を開けば同じ形です。`exact {h}` で証明できます。"
-    exact h
+  intro h
+  Hint "`{h}` はゴールと同じ等式の存在を示しています。`exact {h}` で使えます。"
+  exact h
+  intro h
+  Hint "逆の向きも定義を開けば同じ形です。`exact {h}` で証明できます。"
+  exact h
 
 Conclusion "
 `MultipleOf m n` と `m ∣ n` が同値であることを、両方向で確認しました。`m ∣ n` は数学書でもよく使う整除記号です。`m ∣ n` は「`m` は `n` を割り切る」であり、`n ∣ m` と取り違えないようにしましょう。

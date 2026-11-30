@@ -27,13 +27,13 @@ Statement {α : Type*} (A B C : Set α) :
   rcases hx with ⟨ha, hb, hc⟩
   Hint "今度は右側の括弧に沿って証明を組み立てます。`constructor` で、`{x} ∈ {A} ∩ {B}` と `{x} ∈ {C}` の二つに分けましょう。"
   constructor
-  · Hint "最初のゴールも共通部分です。もう一度 `constructor` で、`{A}` に入ることと `{B}` に入ることに分けましょう。"
-    constructor
-    · Hint "`{A}` に入ることは仮定 `{ha}` が示しています。`exact {ha}` で使いましょう。"
-      exact ha
-    · Hint "`{B}` に入ることを `exact {hb}` で示しましょう。"
-      exact hb
-  · Hint "最後に `{C}` に入ることを `exact {hc}` で示しましょう。"
-    exact hc
+  Hint "最初のゴールも共通部分です。もう一度 `constructor` で、`{A}` に入ることと `{B}` に入ることに分けましょう。"
+  constructor
+  Hint "`{A}` に入ることは仮定 `{ha}` が示しています。`exact {ha}` で使いましょう。"
+  exact ha
+  Hint "`{B}` に入ることを `exact {hb}` で示しましょう。"
+  exact hb
+  Hint "最後に `{C}` に入ることを `exact {hc}` で示しましょう。"
+  exact hc
 
 Conclusion "左側の共通部分に入っている要素から、三つの集合に入るという仮定を取り出し、右側の括弧に沿って組み合わせました。これで左から右への包含を示しました。集合の等号まで示すには、逆方向も必要です。"

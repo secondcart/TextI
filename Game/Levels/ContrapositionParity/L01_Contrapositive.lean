@@ -25,26 +25,26 @@ Statement (P Q : Prop) :
     (P → Q) ↔ (¬ Q → ¬ P) := by
   Hint "`constructor` で、もとの含意から対偶を示す向きと、対偶からもとの含意を示す向きに分けましょう。"
   constructor
-  · Hint "まず左から右です。`¬ {P}` は `{P} → False` なので、`intro hpq hnq hp` で `{P} → {Q}`、`¬ {Q}`、`{P}` の証明を順に受け取れます。"
-    intro hpq hnq hp
-    Hint "`{hnq} : ¬ {Q}` は `{Q} → False` です。まず `apply {hnq}` とすると、`{Q}` を示すゴールになります。"
-    apply hnq
-    Hint "`{hpq} : {P} → {Q}` を使えば、`{Q}` を示すために `{P}` を示せばよいと分かります。`apply {hpq}` を試しましょう。"
-    apply hpq
-    Hint "残った `{P}` の証明はすでに `{hp}` として持っています。"
-    exact hp
-  · Hint "次は右から左です。`intro hcontra hp` で、対偶と `{P}` の証明を受け取ります。"
-    intro hcontra hp
-    Hint "ゴールは `{Q}` です。`by_contra hnq` を使うと、`hnq : ¬ {Q}` を仮定して `False` を示すゴールに変わります。"
-    by_contra hnq
-    Hint "対偶から `¬ {P}` が得られることを、補助命題 `hnp` として証明しましょう。`have hnp : ¬ {P} := by` で始めます。"
-    have hnp : ¬ P := by
-      apply hcontra
-      exact hnq
-    Hint "`{hnp} : ¬ {P}` を使うと矛盾 `False` を示すには `{P}` を示せばよくなります。"
-    apply hnp
-    Hint "`{P}` は最初に仮定した `{hp}` で示せます。"
-    exact hp
+  Hint "まず左から右です。`¬ {P}` は `{P} → False` なので、`intro hpq hnq hp` で `{P} → {Q}`、`¬ {Q}`、`{P}` の証明を順に受け取れます。"
+  intro hpq hnq hp
+  Hint "`{hnq} : ¬ {Q}` は `{Q} → False` です。まず `apply {hnq}` とすると、`{Q}` を示すゴールになります。"
+  apply hnq
+  Hint "`{hpq} : {P} → {Q}` を使えば、`{Q}` を示すために `{P}` を示せばよいと分かります。`apply {hpq}` を試しましょう。"
+  apply hpq
+  Hint "残った `{P}` の証明はすでに `{hp}` として持っています。"
+  exact hp
+  Hint "次は右から左です。`intro hcontra hp` で、対偶と `{P}` の証明を受け取ります。"
+  intro hcontra hp
+  Hint "ゴールは `{Q}` です。`by_contra hnq` を使うと、`hnq : ¬ {Q}` を仮定して `False` を示すゴールに変わります。"
+  by_contra hnq
+  Hint "対偶から `¬ {P}` が得られることを、補助命題 `hnp` として証明しましょう。`have hnp : ¬ {P}` で始めます。"
+  have hnp : ¬ P
+  apply hcontra
+  exact hnq
+  Hint "`{hnp} : ¬ {P}` を使うと矛盾 `False` を示すには `{P}` を示せばよくなります。"
+  apply hnp
+  Hint "`{P}` は最初に仮定した `{hp}` で示せます。"
+  exact hp
 
 NewTactic by_contra
 

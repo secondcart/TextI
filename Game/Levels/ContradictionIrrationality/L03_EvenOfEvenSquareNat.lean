@@ -34,21 +34,21 @@ Introduction "
 /-- `2 ∣ n ^ 2` から `2 ∣ n` を示してください。 -/
 Statement even_of_even_square_nat (n : ℕ)
     (h : 2 ∣ n ^ 2) : 2 ∣ n := by
-  Hint "最初の段階は自然数から整数への移動です。`have hZ : (2 : ℤ) ∣ ({n} : ℤ) ^ 2 := by` の中で `exact_mod_cast {h}` と書きます。`(2 : ℤ)` と `({n} : ℤ)` は整数の型を明示しています。"
-  have hZ : (2 : ℤ) ∣ (n : ℤ) ^ 2 := by
-    exact_mod_cast h
-  Hint "第5問の同値をゴールで使います。`have hsq : IsEven (({n} : ℤ) ^ 2) := by` として、その中で `rw [isEven_iff_two_dvd]`、続いて `exact {hZ}` と書きます。"
-  have hsq : IsEven ((n : ℤ) ^ 2) := by
-    rw [isEven_iff_two_dvd]
-    exact hZ
-  Hint "第5回の定理 `even_of_even_square_custom` によって、整数の2乗が偶数なら整数そのものも偶数です。`have hn : IsEven ({n} : ℤ) := by` の中で `apply even_of_even_square_custom` と `exact {hsq}` を使います。"
-  have hn : IsEven (n : ℤ) := by
-    apply even_of_even_square_custom
-    exact hsq
-  Hint "今度は整数の偶数から整除に戻ります。`have hd : (2 : ℤ) ∣ ({n} : ℤ) := by` の中で `rw [← isEven_iff_two_dvd]`、`exact {hn}` と入力します。`←` は等価な書き換えを逆向きにする印です。"
-  have hd : (2 : ℤ) ∣ (n : ℤ) := by
-    rw [← isEven_iff_two_dvd]
-    exact hn
+  Hint "最初の段階は自然数から整数への移動です。`have hZ : (2 : ℤ) ∣ ({n} : ℤ) ^ 2` の後で `exact_mod_cast {h}` と書きます。`(2 : ℤ)` と `({n} : ℤ)` は整数の型を明示しています。"
+  have hZ : (2 : ℤ) ∣ (n : ℤ) ^ 2
+  exact_mod_cast h
+  Hint "第5問の同値をゴールで使います。`have hsq : IsEven (({n} : ℤ) ^ 2)` として、次の手で `rw [isEven_iff_two_dvd]`、続いて `exact {hZ}` と書きます。"
+  have hsq : IsEven ((n : ℤ) ^ 2)
+  rw [isEven_iff_two_dvd]
+  exact hZ
+  Hint "第5回の定理 `even_of_even_square_custom` によって、整数の2乗が偶数なら整数そのものも偶数です。`have hn : IsEven ({n} : ℤ)` の後で `apply even_of_even_square_custom` と `exact {hsq}` を使います。"
+  have hn : IsEven (n : ℤ)
+  apply even_of_even_square_custom
+  exact hsq
+  Hint "今度は整数の偶数から整除に戻ります。`have hd : (2 : ℤ) ∣ ({n} : ℤ)` の後で `rw [← isEven_iff_two_dvd]`、`exact {hn}` と入力します。`←` は等価な書き換えを逆向きにする印です。"
+  have hd : (2 : ℤ) ∣ (n : ℤ)
+  rw [← isEven_iff_two_dvd]
+  exact hn
   Hint "最後に、整数の整除を自然数の整除に戻します。`exact_mod_cast {hd}` と入力しましょう。"
   exact_mod_cast hd
 

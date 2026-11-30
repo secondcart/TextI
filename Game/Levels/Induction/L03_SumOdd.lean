@@ -21,14 +21,14 @@ Introduction "
 Statement (n : ℕ) : (∑ i ∈ Finset.range n, (2 * i + 1)) = n ^ 2 := by
   Hint "`induction n` を実行して、基底と帰納段階に分けましょう。"
   induction n
-  · Hint "基底では和の項がなく、両辺とも0です。`simp` で、空の和や0の平方を簡約しましょう。"
-    simp
-  · Hint "帰納段階の変数と仮定は Lean が自動で名づけています。`rename_i k ih` で、それぞれ `k` と `ih` という名前にしましょう。"
-    rename_i k ih
-    Hint "`rw [Finset.sum_range_succ, ih]` を書きましょう。最後に加わる奇数を分け、前までの和を仮定の `k ^ 2` に置き換えます。"
-    rw [Finset.sum_range_succ, ih]
-    Hint "残った等式は `k ^ 2 + (2 * k + 1) = (k + 1) ^ 2` です。`ring` で多項式を展開し、同じ形だと確かめましょう。"
-    ring
+  Hint "基底では和の項がなく、両辺とも0です。`simp` で、空の和や0の平方を簡約しましょう。"
+  simp
+  Hint "帰納段階の変数と仮定は Lean が自動で名づけています。`rename_i k ih` で、それぞれ `k` と `ih` という名前にしましょう。"
+  rename_i k ih
+  Hint "`rw [Finset.sum_range_succ, ih]` を書きましょう。最後に加わる奇数を分け、前までの和を仮定の `k ^ 2` に置き換えます。"
+  rw [Finset.sum_range_succ, ih]
+  Hint "残った等式は `k ^ 2 + (2 * k + 1) = (k + 1) ^ 2` です。`ring` で多項式を展開し、同じ形だと確かめましょう。"
+  ring
 
 NewTactic simp
 NewTheorem Finset.sum_range_succ

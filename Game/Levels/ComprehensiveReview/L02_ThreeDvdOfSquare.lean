@@ -19,25 +19,29 @@ Statement three_dvd_of_three_dvd_square
     (n : ℤ) (h : (3 : ℤ) ∣ n ^ 2) : (3 : ℤ) ∣ n := by
   Hint (hidden := true) "まず整除の仮定を定義に戻し、平方を3と整数の積として表しましょう。存在する整数は `rcases` で取り出せます。"
   rcases h with ⟨m, hm⟩
-  Hint (hidden := true) "3で割った余りは0、1、2のいずれかです。値が分からなくても、商と式の形を一緒に取り出せます。Typewriter では Ctrl+Enter で改行します。
+  Hint (hidden := true) "3で割った余りは0、1、2のいずれかです。値が分からなくても、商と式の形を一緒に取り出せます。各タクティクを1行ずつ入力し、ゴールの変化を確認しましょう。
 
 ```lean
-have hc : ∃ k : ℤ, {n} = 3 * k ∨ {n} = 3 * k + 1 ∨ {n} = 3 * k + 2 := by
-  use {n} / 3
-  omega
+have hc : ∃ k : ℤ, {n} = 3 * k ∨ {n} = 3 * k + 1 ∨ {n} = 3 * k + 2
+use {n} / 3
+omega
 ```"
-  have hc : ∃ k : ℤ, n = 3 * k ∨ n = 3 * k + 1 ∨ n = 3 * k + 2 := by
-    use n / 3
-    omega
+  have hc : ∃ k : ℤ, n = 3 * k ∨ n = 3 * k + 1 ∨ n = 3 * k + 2
+  use n / 3
+  omega
   Hint (hidden := true) "`rcases {hc} with ⟨k, h0 | h1 | h2⟩` で余りごとに分けます。"
   rcases hc with ⟨k, h0 | h1 | h2⟩
-  · exact ⟨k, h0⟩
-  · Hint (hidden := true) "平方を展開し、3で割った余りが1である形に直すと、平方が3の倍数という仮定に反します。"
-    have hr : n ^ 2 = 3 * (3 * k ^ 2 + 2 * k) + 1 := by rw [h1]; ring
-    omega
-  · Hint (hidden := true) "元の数の余りが2でも、平方で余る数を展開から求められます。"
-    have hr : n ^ 2 = 3 * (3 * k ^ 2 + 4 * k + 1) + 1 := by rw [h2]; ring
-    omega
+  exact ⟨k, h0⟩
+  Hint (hidden := true) "平方を展開し、3で割った余りが1である形に直すと、平方が3の倍数という仮定に反します。"
+  have hr : n ^ 2 = 3 * (3 * k ^ 2 + 2 * k) + 1
+  rw [h1]
+  ring
+  omega
+  Hint (hidden := true) "元の数の余りが2でも、平方で余る数を展開から求められます。"
+  have hr : n ^ 2 = 3 * (3 * k ^ 2 + 4 * k + 1) + 1
+  rw [h2]
+  ring
+  omega
 
 Conclusion "
 3で割った余りが0なら結論が得られます。余りが1または2なら平方の余りは1です。平方を3mと3l+1の両方で表せることになり、3(m−l)=1という整数では不可能な等式が生じます。`ring` は平方の展開を、`omega` は得られた整数の線形な矛盾を処理しました。対偶として、3の倍数でない整数の平方も3の倍数でないことを説明してみましょう。

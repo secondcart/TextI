@@ -19,28 +19,28 @@ Statement union_eq_iff_subset {α : Type*} (A B : Set α) :
     A ∪ B = B ↔ A ⊆ B := by
   Hint (hidden := true) "同値命題は二方向を別々に考えます。"
   constructor
-  · intro h
-    intro x hx
-    Hint (hidden := true) "Aの任意の要素は和集合にも属します。所属を表す論理和の左側を `left` で示しましょう。"
-    have hu : x ∈ A ∪ B := by
-      left
-      exact hx
-    Hint (hidden := true) "和集合を仮定の等号でBに置き換えると、欲しい所属が得られます。"
-    rw [h] at hu
-    exact hu
-  · intro h
-    Hint (hidden := true) "集合の等号を、任意の要素の所属の同値に帰着させます。`ext x` を使いましょう。"
-    ext x
-    constructor
-    · intro hx
-      Hint (hidden := true) "和集合への所属は論理和です。`rcases` で場合分けし、包含の仮定が必要な場合を見極めましょう。"
-      rcases hx with ha | hb
-      · exact h ha
-      · exact hb
-    · intro hx
-      Hint (hidden := true) "Bへの所属が分かっています。和集合への所属を示すには `right` を使えます。"
-      right
-      exact hx
+  intro h
+  intro x hx
+  Hint (hidden := true) "Aの任意の要素は和集合にも属します。所属を表す論理和の左側を `left` で示しましょう。"
+  have hu : x ∈ A ∪ B
+  left
+  exact hx
+  Hint (hidden := true) "和集合を仮定の等号でBに置き換えると、欲しい所属が得られます。"
+  rw [h] at hu
+  exact hu
+  intro h
+  Hint (hidden := true) "集合の等号を、任意の要素の所属の同値に帰着させます。`ext x` を使いましょう。"
+  ext x
+  constructor
+  intro hx
+  Hint (hidden := true) "和集合への所属は論理和です。`rcases` で場合分けし、包含の仮定が必要な場合を見極めましょう。"
+  rcases hx with ha | hb
+  exact h ha
+  exact hb
+  intro hx
+  Hint (hidden := true) "Bへの所属が分かっています。和集合への所属を示すには `right` を使えます。"
+  right
+  exact hx
 
 Conclusion "
 同値の二方向を示しました。集合の等号を証明する向きでは `ext` により、任意の要素について所属が同値であることを示しました。包含の仮定は、Aの要素をBの要素とみなす場合に使っています。

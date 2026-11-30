@@ -32,18 +32,18 @@ Statement sum_first_n (n : ℕ) :
   symm
   Hint "`Nat.div_eq_of_eq_mul_right` を `apply` すると、まず `0 < 2` と『分子 = 2 × 和』の二つを示すことになります。"
   apply Nat.div_eq_of_eq_mul_right
-  · Hint "分母の2は正です。`norm_num` で確認しましょう。"
-    norm_num
-  · Hint "残った掛け算の等式を `induction n` で基底と帰納段階に分けましょう。"
-    induction n
-    · Hint "0の場合はどちらの辺も0です。`simp` で、0だけの和や0を掛ける式を簡約しましょう。"
-      simp
-    · Hint "`rename_i k ih` で、`k` と帰納法の仮定 `ih` に名前を付けましょう。"
-      rename_i k ih
-      Hint "`Finset.sum_range_succ` で最後の項を分け、`mul_add 2` で2を分配します。最後に `← ih` で、前までの和の2倍を帰納法の仮定から書き換えましょう。"
-      rw [Finset.sum_range_succ, mul_add 2, ← ih]
-      Hint "残った等式は多項式の計算です。`ring` で確かめましょう。"
-      ring
+  Hint "分母の2は正です。`norm_num` で確認しましょう。"
+  norm_num
+  Hint "残った掛け算の等式を `induction n` で基底と帰納段階に分けましょう。"
+  induction n
+  Hint "0の場合はどちらの辺も0です。`simp` で、0だけの和や0を掛ける式を簡約しましょう。"
+  simp
+  Hint "`rename_i k ih` で、`k` と帰納法の仮定 `ih` に名前を付けましょう。"
+  rename_i k ih
+  Hint "`Finset.sum_range_succ` で最後の項を分け、`mul_add 2` で2を分配します。最後に `← ih` で、前までの和の2倍を帰納法の仮定から書き換えましょう。"
+  rw [Finset.sum_range_succ, mul_add 2, ← ih]
+  Hint "残った等式は多項式の計算です。`ring` で確かめましょう。"
+  ring
 
 NewTactic symm
 NewTheorem Nat.div_eq_of_eq_mul_right mul_add

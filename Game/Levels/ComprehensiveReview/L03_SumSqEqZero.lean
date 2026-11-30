@@ -18,21 +18,23 @@ Introduction "
 Statement sum_sq_eq_zero (x y : ℝ) (h : x ^ 2 + y ^ 2 = 0) :
     x = 0 ∧ y = 0 := by
   Hint (hidden := true) "二つの非負な数を足して0になるとき、それぞれの数はどうなりますか。平方の非負性を使いましょう。"
-  have hx2 : x ^ 2 = 0 := by nlinarith only [h, sq_nonneg x, sq_nonneg y]
+  have hx2 : x ^ 2 = 0
+  nlinarith only [h, sq_nonneg x, sq_nonneg y]
   Hint (hidden := true) "もう一方の平方も同じ理由で0になります。`nlinarith only` に和の等式と二つの平方の非負性を渡せます。"
-  have hy2 : y ^ 2 = 0 := by nlinarith only [h, sq_nonneg x, sq_nonneg y]
+  have hy2 : y ^ 2 = 0
+  nlinarith only [h, sq_nonneg x, sq_nonneg y]
   Hint (hidden := true) "結論は連言です。二つの等式を別々に示しましょう。"
   constructor
-  · Hint (hidden := true) "`rw [pow_two] at {hx2}` で積が0という等式に直します。`mul_eq_zero.mp` から二つの場合を取り出しましょう。"
-    rw [pow_two] at hx2
-    rcases mul_eq_zero.mp hx2 with hx | hx
-    · exact hx
-    · exact hx
-  · Hint (hidden := true) "もう一方も同じ方針です。紙の証明で『同様に』と省略される部分を自分で書いてみましょう。"
-    rw [pow_two] at hy2
-    rcases mul_eq_zero.mp hy2 with hy | hy
-    · exact hy
-    · exact hy
+  Hint (hidden := true) "`rw [pow_two] at {hx2}` で積が0という等式に直します。`mul_eq_zero.mp` から二つの場合を取り出しましょう。"
+  rw [pow_two] at hx2
+  rcases mul_eq_zero.mp hx2 with hx | hx
+  exact hx
+  exact hx
+  Hint (hidden := true) "もう一方も同じ方針です。紙の証明で『同様に』と省略される部分を自分で書いてみましょう。"
+  rw [pow_two] at hy2
+  rcases mul_eq_zero.mp hy2 with hy | hy
+  exact hy
+  exact hy
 
 Conclusion "
 平方が非負であることから各平方が0となり、積が0なら少なくとも片方の因子が0という性質から元の数も0になります。紙の証明で「同様に」と省略できる箇所をLeanで再現しました。`nlinarith` は平方の等式を導く計算に使いましたが、証明の方針は平方の非負性です。

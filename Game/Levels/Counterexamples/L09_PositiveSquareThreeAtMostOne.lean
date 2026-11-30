@@ -27,12 +27,12 @@ Statement positive_square_three_at_most_one (x y : ℝ)
   rcases hy with ⟨hypos, hysq⟩
   Hint "第6問で示した `nonneg_eq_of_sq_eq_custom` を `apply` すると、非負性の二つのゴールと、平方の等式のゴールが現れます。"
   apply nonneg_eq_of_sq_eq_custom
-  · Hint "`0 < x` という仮定 `hxpos` から `0 ≤ x` を示します。`linarith only [hxpos]` を使いましょう。"
-    linarith only [hxpos]
-  · Hint "同様に、`hypos` から `0 ≤ y` を示しましょう。"
-    linarith only [hypos]
-  · Hint "`hxsq` と `hysq` により、どちらの平方も3です。`rw [hxsq, hysq]` で書き換えましょう。"
-    rw [hxsq, hysq]
+  Hint "`0 < x` という仮定 `hxpos` から `0 ≤ x` を示します。`linarith only [hxpos]` を使いましょう。"
+  linarith only [hxpos]
+  Hint "同様に、`hypos` から `0 ≤ y` を示しましょう。"
+  linarith only [hypos]
+  Hint "`hxsq` と `hysq` により、どちらの平方も3です。`rw [hxsq, hysq]` で書き換えましょう。"
+  rw [hxsq, hysq]
 
 NewTheorem nonneg_eq_of_sq_eq_custom
 

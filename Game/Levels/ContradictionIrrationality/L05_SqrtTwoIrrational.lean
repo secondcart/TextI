@@ -63,24 +63,24 @@ Statement irrational_sqrt_two_custom : Irrational (Real.sqrt 2) := by
   Hint "`by_contra h` で、`√2` が無理数でないと仮定しましょう。"
   by_contra h
   Hint "`Real.sqrt_nonneg` を使い、`√2 ≥ 0` を補助命題 `hnonneg` として示します。"
-  have hnonneg : 0 ≤ Real.sqrt 2 := by
-    apply Real.sqrt_nonneg
-  Hint "Introductionで紹介した `nonnegative_rational_as_coprime_fraction` を使います。この定理に必要なのは、`√2` が0以上であること（`hnonneg`）と、無理数ではないこと（`{h}`）です。まず `have hfrac : ∃ p q : ℕ, q ≠ 0 ∧ Nat.Coprime p q ∧ Real.sqrt 2 = (p : ℝ) / (q : ℝ) := by` と置き、`apply nonnegative_rational_as_coprime_fraction` の後で2つの前提を示しましょう。"
-  have hfrac : ∃ p q : ℕ, q ≠ 0 ∧ Nat.Coprime p q ∧ Real.sqrt 2 = (p : ℝ) / (q : ℝ) := by
-    apply nonnegative_rational_as_coprime_fraction
-    · exact hnonneg
-    · exact h
+  have hnonneg : 0 ≤ Real.sqrt 2
+  apply Real.sqrt_nonneg
+  Hint "Introductionで紹介した `nonnegative_rational_as_coprime_fraction` を使います。この定理に必要なのは、`√2` が0以上であること（`hnonneg`）と、無理数ではないこと（`{h}`）です。まず `have hfrac : ∃ p q : ℕ, q ≠ 0 ∧ Nat.Coprime p q ∧ Real.sqrt 2 = (p : ℝ) / (q : ℝ)` と置き、`apply nonnegative_rational_as_coprime_fraction` の後で2つの前提を示しましょう。"
+  have hfrac : ∃ p q : ℕ, q ≠ 0 ∧ Nat.Coprime p q ∧ Real.sqrt 2 = (p : ℝ) / (q : ℝ)
+  apply nonnegative_rational_as_coprime_fraction
+  exact hnonneg
+  exact h
   Hint "`rcases {hfrac} with ⟨p, q, hq, hcop, heq⟩` で、分子・分母と3つの条件を取り出します。"
   rcases hfrac with ⟨p, q, hq, hcop, heq⟩
-  Hint "第8問の定理で平方根を含む等式を自然数の等式に変えます。`have hsq : {p} ^ 2 = 2 * {q} ^ 2 := by` の中で `apply nat_square_of_sqrt_eq_div`、`exact {hq}`、`exact {heq}` を使いましょう。"
-  have hsq : p ^ 2 = 2 * q ^ 2 := by
-    apply nat_square_of_sqrt_eq_div
-    · exact hq
-    · exact heq
-  Hint "第7問は、互いに素な `{p}`、`{q}` がこの等式を満たすことはないと示しました。`have hbad : {p} ^ 2 ≠ 2 * {q} ^ 2 := by` の中で `apply coprime_square_ne` と `exact {hcop}` を使い、最後に `apply hbad`、`exact {hsq}` で矛盾を示しましょう。"
-  have hbad : p ^ 2 ≠ 2 * q ^ 2 := by
-    apply coprime_square_ne
-    exact hcop
+  Hint "第8問の定理で平方根を含む等式を自然数の等式に変えます。`have hsq : {p} ^ 2 = 2 * {q} ^ 2` の後で `apply nat_square_of_sqrt_eq_div`、`exact {hq}`、`exact {heq}` を使いましょう。"
+  have hsq : p ^ 2 = 2 * q ^ 2
+  apply nat_square_of_sqrt_eq_div
+  exact hq
+  exact heq
+  Hint "第7問は、互いに素な `{p}`、`{q}` がこの等式を満たすことはないと示しました。`have hbad : {p} ^ 2 ≠ 2 * {q} ^ 2` の後で `apply coprime_square_ne` と `exact {hcop}` を使い、最後に `apply hbad`、`exact {hsq}` で矛盾を示しましょう。"
+  have hbad : p ^ 2 ≠ 2 * q ^ 2
+  apply coprime_square_ne
+  exact hcop
   apply hbad
   exact hsq
 

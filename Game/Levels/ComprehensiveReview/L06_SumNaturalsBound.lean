@@ -20,15 +20,15 @@ Statement (n : ℕ) :
     (∑ i ∈ Finset.range (n + 1), i) < (n + 1) ^ 2 := by
   Hint (hidden := true) "`n` が一つ増えると、和には最後の項だけが足されます。`n` で成り立つ不等式を次の段階に使えるか考えましょう。"
   induction n
-  · norm_num
-  · rename_i k ih
-    Hint (hidden := true) "新しい和を、それまでの和と最後の項に分けてみましょう。それまでの和は帰納法の仮定で評価できます。"
-    rw [Finset.sum_range_succ]
-    Hint (hidden := true) "右辺の平方を展開し、一つ前の平方からどれだけ増えるかを考えましょう。その増加分は、最後に足した項より大きくなります。"
-    have hid : (k + 1 + 1) ^ 2 = (k + 1) ^ 2 + (k + 1) + (k + 2) := by
-      ring
-    rw [hid]
-    omega
+  norm_num
+  rename_i k ih
+  Hint (hidden := true) "新しい和を、それまでの和と最後の項に分けてみましょう。それまでの和は帰納法の仮定で評価できます。"
+  rw [Finset.sum_range_succ]
+  Hint (hidden := true) "右辺の平方を展開し、一つ前の平方からどれだけ増えるかを考えましょう。その増加分は、最後に足した項より大きくなります。"
+  have hid : (k + 1 + 1) ^ 2 = (k + 1) ^ 2 + (k + 1) + (k + 2)
+  ring
+  rw [hid]
+  omega
 
 Conclusion "
 和に足される項は k+1 です。右辺は (k+1)²+(k+1)+(k+2) に増えるので、それよりさらに k+2 だけ大きくなります。`ring` でこの等式を示してから `omega` で帰納法の仮定と自然数の性質を組み合わせました。
