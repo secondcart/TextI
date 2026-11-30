@@ -75,8 +75,8 @@ def main():
     assert set(ROOT.glob('Game/Levels/*/*.lean'))==registered
     print(f'OK {len(records)} registered levels; Statement/Introduction/Conclusion; no explicit sorry/admit in extracted model proofs')
     print('OK flat model proofs: no nested by/cdot/calc/case/combinators or indented tactic lines')
-    assert '⟨`linter.oldObtain, false⟩' in (ROOT/'lakefile.lean').read_text(), 'missing package oldObtain option'
-    print('OK oldObtain: explicit level-scope option for flat auxiliary goals; package default set')
+    assert not re.search(r'⟨\s*`linter\.oldObtain\s*,', (ROOT/'lakefile.lean').read_text()), 'do not pass a Mathlib-only option globally to non-Mathlib modules'
+    print('OK oldObtain: explicit level-scope option for flat auxiliary goals; no unconditional package option')
     print('NOT checked: Lean elaboration, theorem whitelist, runtime difficulty restrictions, clear status, UI')
     if args.export:
         args.export.parent.mkdir(parents=True,exist_ok=True)

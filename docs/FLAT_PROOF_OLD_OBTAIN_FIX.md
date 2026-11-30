@@ -1,6 +1,6 @@
 # Flat Proof: oldObtain 警告の修正
 
-基準: TextI_v4.36.0_FlatProof_L10_fix.zip。全160問を静的抽出し、証明項を直ちに与えない obtain を模範解答で使用する 60 問（136 箇所）を確認。各対象ファイルの import 後に `set_option linter.oldObtain false` を追加した。lakefile.lean の leanOptions にも同じオプションを明示した。既存の linter.all、他のオプション、命題・模範解答・ヒント、依存バージョンは変更しない。
+基準: TextI_v4.36.0_FlatProof_L10_fix.zip。全160問を静的抽出し、証明項を直ちに与えない obtain を模範解答で使用する 60 問（136 箇所）を確認。各対象ファイルの import 後に `set_option linter.oldObtain false` を追加した。初版では lakefile.lean の leanOptions にも同じオプションを明示したが、2026-12-01 のユーザー報告で Game.Doc.Tactics のビルドが unknown configuration option となったため、第2版でパッケージ全体への指定を撤回した。対象60問のレベル単位の設定は保持する。模範解答に旧形式の obtain を使わないレベルで学習者が別解として使う場合の警告抑制は、この修正では保証しない。既存の linter.all、他のオプション、命題・模範解答・ヒント、依存バージョンは変更しない。
 
 添付版 lean4game の GameApi/Commands/Statement.lean は Statement の scope を保存し、GameServer/Runner.lean はその scope を使用してプレイヤーの証明を実行する。レベルごとの明示設定はそのために追加した。静的検査にも設定チェックを追加した。
 
