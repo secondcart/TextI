@@ -1,5 +1,8 @@
 import Game.Doc.EquivalenceSets
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "EquivalenceSets"
 Level 2
 Title "十分条件が必要条件にもなるか調べる"

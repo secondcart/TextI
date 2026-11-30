@@ -1,6 +1,9 @@
 import Game.Doc.ContradictionIrrationality
 import Mathlib.Data.Nat.Factorial.Basic
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- `Nat.Prime n` は、自然数 `n` が素数であることを表します。素数は2以上で、正の約数が1と自身だけです。 -/
 DefinitionDoc Nat.Prime as "素数の定義"
 

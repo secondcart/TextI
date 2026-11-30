@@ -1,5 +1,8 @@
 import Game.Doc.Counterexamples
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- 2乗が等しい二つの非負の実数は等しいです。 -/
 TheoremDoc nonneg_eq_of_sq_eq_custom as "2乗が等しい非負の実数は等しい"
 

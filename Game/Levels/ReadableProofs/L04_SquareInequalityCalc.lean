@@ -1,5 +1,8 @@
 import Game.Doc.ReadableProofs
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "ReadableProofs"
 Level 4
 Title "等号と不等号をつないで示す"

@@ -1,6 +1,9 @@
 import Game.Doc.ProofPlanning
 import Game.Levels.ProofPlanning.L04_SqrtMulFromUniqueness
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- 二つの正の実数の相乗平均は、相加平均以下です。 -/
 TheoremDoc am_gm_two as "二つの正の実数の相加平均と相乗平均"
 

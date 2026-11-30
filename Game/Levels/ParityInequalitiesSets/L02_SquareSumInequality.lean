@@ -1,5 +1,8 @@
 import Game.Doc.ParityInequalitiesSets
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- 二つの実数の和の2乗は、それぞれの2乗の和の2倍以下です。 -/
 TheoremDoc square_sum_ineq as "和の2乗と2乗の和の不等式"
 

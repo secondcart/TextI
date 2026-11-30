@@ -1,5 +1,8 @@
 import Game.Doc.ContrapositionParity
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "ContrapositionParity"
 Level 1
 Title "含意とその対偶"

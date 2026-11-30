@@ -2,6 +2,9 @@ import Game.Doc.ContradictionIrrationality
 import Game.Mathlib.Irrational
 import Mathlib.Tactic.FieldSimp
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- `Real.sqrt x` は `x ≥ 0` のとき、2乗すると `x` になる非負の実数です。通常の実数の平方根は非負の入力で扱います。Lean では負の入力にも値を定め、`Real.sqrt x = 0` とします。 -/
 DefinitionDoc Real.sqrt as "実数の平方根"
 

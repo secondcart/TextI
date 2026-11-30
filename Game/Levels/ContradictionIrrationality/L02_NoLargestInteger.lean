@@ -1,5 +1,8 @@
 import Game.Doc.ContradictionIrrationality
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- すべての整数以上になる整数は存在しません。 -/
 TheoremDoc no_largest_integer as "最大の整数は存在しない"
 

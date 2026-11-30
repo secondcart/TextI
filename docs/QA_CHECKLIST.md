@@ -62,3 +62,9 @@ Typewriter で複数ゴール、`obtain h : P` の補助ゴール、`rw` と `ri
 ## 5. 進捗
 
 第1・4・7回の番号変更は `REVIEW_CHANGES.md` を参照。古い保存コードはバックアップし、旧ゲームと新ゲームの両方を確認してから公開します。
+
+### Flat Proof の obtain 警告とクリア判定
+
+第2回10問で `intro h`、`obtain h5 : MultipleOf 5 5`、`unfold MultipleOf`、`use 1`、`norm_num`、`obtain h10 : MultipleOf 10 5`、`apply h`、`exact h5`、`rcases h10 with ⟨k, hk⟩`、`omega` を順に入力する。`Please remove stream-of-consciousness obtain syntax` が出ず、`Level completed!` または同等の正式クリア表示が出ることを確認する。`no goals left` だけでは合格としない。別の仮定名（例 `intro n` / `apply n`）でもヒントとクリアを確認する。他の警告・エラー・使用制限を無効化していないことも確認する。
+
+同じ形式の obtain を含む全対象レベルについても模範解答を入力し、正式クリアを確認する。実機確認は未実施。

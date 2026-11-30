@@ -1,5 +1,8 @@
 import Game.Doc.EquivalenceSets
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "EquivalenceSets"
 Level 10
 Title "集合に関する三つの条件を一周してつなぐ"

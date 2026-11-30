@@ -1,5 +1,8 @@
 import Game.Doc.ProofPlanning
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "ReadingMathematics"
 Level 7
 Title "正の条件を付けずに和の平方を比べる"

@@ -1,5 +1,8 @@
 import Game.Levels.ContrapositionParity.L07_FourMultipleEven
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "ContrapositionParity"
 Level 8
 Title "偶数でも4の倍数とは限らない"

@@ -1,5 +1,8 @@
 import Game.Doc.EquivalenceSets
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "ExistenceUniqueness"
 Level 8
 Title "異なる二つの解がある方程式"

@@ -1,5 +1,8 @@
 import Game.Doc.Quantifiers
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "Quantifiers"
 Level 6
 Title "最大の実数は存在しない"

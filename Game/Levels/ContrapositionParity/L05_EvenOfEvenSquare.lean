@@ -3,6 +3,9 @@ import Game.Levels.ContrapositionParity.L02_OddSquare
 import Game.Levels.ContrapositionParity.L03_NotEvenIsOdd
 import Game.Levels.ContrapositionParity.L04_OddNotEven
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- 整数の2乗が偶数なら、元の整数も偶数です。 -/
 TheoremDoc even_of_even_square_custom as "2乗が偶数なら元の整数も偶数"
 

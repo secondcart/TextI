@@ -1,6 +1,9 @@
 import Game.Doc.Counterexamples
 import Game.Mathlib.RealContinuity
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "Counterexamples"
 Level 13
 Title "最大値をとらない連続関数"

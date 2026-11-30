@@ -1,5 +1,8 @@
 import Game.Doc.EquivalenceSets
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- `a ≠ 0` のとき、実数の方程式 `a * x + b = 0` の解はただ一つです。 -/
 TheoremDoc linear_exists_unique as "一次方程式の解の存在と一意性"
 

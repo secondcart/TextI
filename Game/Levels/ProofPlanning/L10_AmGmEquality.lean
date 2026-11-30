@@ -1,6 +1,9 @@
 import Game.Doc.ProofPlanning
 import Game.Levels.ProofPlanning.L04_SqrtMulFromUniqueness
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "ProofPlanning"
 Level 11
 Title "二つの平均が等しくなる条件を示す"

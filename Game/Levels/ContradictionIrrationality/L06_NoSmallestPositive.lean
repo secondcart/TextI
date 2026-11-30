@@ -1,5 +1,8 @@
 import Game.Doc.ContradictionIrrationality
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "ContradictionIrrationality"
 Level 10
 Title "最小の正の実数は存在しない"

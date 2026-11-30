@@ -1,6 +1,9 @@
 import Game.Doc
 import Game.Topics.Multiples
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "LogicMultiples"
 Level 10
 Title "5の倍数でも10の倍数とは限らない"

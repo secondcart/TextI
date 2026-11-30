@@ -1,5 +1,8 @@
 import Game.Doc.Counterexamples
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "Counterexamples"
 Level 12
 Title "積を割り切る数についての反例"

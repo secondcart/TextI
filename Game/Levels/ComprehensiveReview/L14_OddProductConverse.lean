@@ -1,6 +1,9 @@
 import Game.Doc.ProofPlanning
 import Game.Levels.ContrapositionParity
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "ComprehensiveReview"
 Level 14
 Title "奇数の積について逆向きの命題を調べる"

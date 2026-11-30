@@ -1,5 +1,8 @@
 import Game.Levels.ComprehensiveReview.L01_SquareAddSelfEven
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- どの整数 `n` についても、`n ^ 3 - n` は6の倍数です。 -/
 TheoremDoc six_dvd_cube_sub_self as "整数の立方から元の数を引くと6の倍数"
 

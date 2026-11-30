@@ -1,5 +1,8 @@
 import Game.Doc.ProofPlanning
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "ProofPlanning"
 Level 7
 Title "共通の因子を消すための条件を確かめる"

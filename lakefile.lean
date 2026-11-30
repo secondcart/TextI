@@ -88,6 +88,8 @@ package Game where
   leanOptions := #[
     /- linter warnings might block the player. (IMPORTANT) -/
     ⟨`linter.all, false⟩,
+    /- Flat Proof uses obtain without an inline proof; keep this specific linter off. -/
+    ⟨`linter.oldObtain, false⟩,
     /- to display the values of let declarations, like `:= 42` (IMPORTANT)  -/
     ⟨`pp.showLetValues, true⟩,
     /- make all assumptions always accessible. -/

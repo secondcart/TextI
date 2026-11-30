@@ -14,4 +14,5 @@ OK ReadingMathematics: 7 levels
 OK ComprehensiveReview: 16 levels
 OK 160 registered levels; Statement/Introduction/Conclusion; no explicit sorry/admit in extracted model proofs
 OK flat model proofs: no nested by/cdot/calc/case/combinators or indented tactic lines
+OK oldObtain: explicit level-scope option for flat auxiliary goals; package default set
 NOT checked: Lean elaboration, theorem whitelist, runtime difficulty restrictions, clear status, UI

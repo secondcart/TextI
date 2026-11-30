@@ -1,5 +1,8 @@
 import Game.Doc.EquivalenceSets
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "ExistenceUniqueness"
 Level 9
 Title "解がちょうど一つある方程式"

@@ -1,5 +1,8 @@
 import Game.Levels.ComprehensiveReview.L10_FiveDvdSquare
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- 互いに素な自然数 `p` と `q` は `p ^ 2 = 5 * q ^ 2` を満たせません。 -/
 TheoremDoc coprime_square_five_ne as "互いに素な二数について平方の比は5にならない"
 

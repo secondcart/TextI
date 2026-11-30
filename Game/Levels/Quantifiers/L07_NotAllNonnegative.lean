@@ -1,5 +1,8 @@
 import Game.Doc.Quantifiers
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "Quantifiers"
 Level 7
 Title "すべての実数が0以上というわけではない"

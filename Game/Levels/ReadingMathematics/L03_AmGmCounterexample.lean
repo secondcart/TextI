@@ -1,6 +1,9 @@
 import Game.Doc.ProofPlanning
 import Game.Mathlib.RealSqrt
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- `Real.sqrt_one` は、実数の1の平方根が1であることを示します。 -/
 TheoremDoc Real.sqrt_one as "1の平方根"
 

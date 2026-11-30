@@ -1,5 +1,8 @@
 import Game.Doc.ParityInequalitiesSets
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "ParityInequalitiesSets"
 Level 12
 Title "重みを変えた和の2乗を比べる"

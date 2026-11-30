@@ -1,5 +1,8 @@
 import Game.Doc.Counterexamples
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "Counterexamples"
 Level 11
 Title "2乗が同じでも元の数は異なる"

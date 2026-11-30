@@ -1,5 +1,8 @@
 import Game.Doc.ProofPlanning
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "ComprehensiveReview"
 Level 16
 Title "連立一次方程式の一般の一意解を示す"

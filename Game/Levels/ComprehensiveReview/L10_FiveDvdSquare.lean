@@ -1,6 +1,9 @@
 import Game.Doc.ProofPlanning
 import Game.Mathlib.ContradictionIrrationality
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- 自然数の平方が5で割り切れるなら、もとの数も5で割り切れます。 -/
 TheoremDoc five_dvd_of_square_nat as "平方が5の倍数なら元の自然数も5の倍数"
 

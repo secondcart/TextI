@@ -1,6 +1,9 @@
 import Game.Doc.ContradictionIrrationality
 import Game.Levels.ContradictionIrrationality.L03_EvenOfEvenSquareNat
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- `Nat.gcd p q` は自然数 `p` と `q` の最大公約数です。Lean では `Nat.gcd 0 0` は `0` です。 -/
 DefinitionDoc Nat.gcd as "最大公約数"
 

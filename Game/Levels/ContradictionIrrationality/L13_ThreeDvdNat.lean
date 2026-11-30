@@ -1,5 +1,8 @@
 import Game.Doc.ContradictionIrrationality
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- `Nat.mod_eq_zero_of_dvd h` は `h : a ∣ b` から `b % a = 0` を示します。 -/
 TheoremDoc Nat.mod_eq_zero_of_dvd as "割り切れるなら余りが0"
 

@@ -1,5 +1,8 @@
 import Game.Doc.ContrapositionParity
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- 実数の2乗が4未満なら、その実数は `-2` と `2` の間にあります。 -/
 TheoremDoc square_lt_four as "2乗が4未満なら−2と2の間"
 

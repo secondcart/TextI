@@ -2,6 +2,9 @@ import Game.Doc.ContradictionIrrationality
 import Game.Levels.ContradictionIrrationality.L11_IsEvenIffDvd
 import Game.Levels.ContrapositionParity
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- 自然数の2乗が2で割り切れるなら、もとの自然数も2で割り切れます。 -/
 TheoremDoc even_of_even_square_nat as "2乗が偶数ならもとの自然数も偶数"
 

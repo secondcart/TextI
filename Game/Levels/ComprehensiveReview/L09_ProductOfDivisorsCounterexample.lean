@@ -1,5 +1,8 @@
 import Game.Doc.ProofPlanning
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "ComprehensiveReview"
 Level 9
 Title "二つの約数の積が割り切れるか調べる"

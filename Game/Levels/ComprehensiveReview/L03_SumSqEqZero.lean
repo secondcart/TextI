@@ -1,5 +1,8 @@
 import Game.Doc.ProofPlanning
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- 二つの実数の平方の和が0なら、元の実数もそれぞれ0です。 -/
 TheoremDoc sum_sq_eq_zero as "平方の和が0なら両方の数が0"
 

@@ -1,6 +1,9 @@
 import Game.Doc.Counterexamples
 import Game.Mathlib.ContradictionIrrationality
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "Counterexamples"
 Level 3
 Title "いくつかの値で確かめた範囲を読む"

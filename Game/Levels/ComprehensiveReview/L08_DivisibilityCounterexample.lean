@@ -1,5 +1,8 @@
 import Game.Doc.ProofPlanning
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "ComprehensiveReview"
 Level 8
 Title "和が割り切れるときの主張に反例を作る"

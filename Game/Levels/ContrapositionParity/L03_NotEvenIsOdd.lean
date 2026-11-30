@@ -1,5 +1,8 @@
 import Game.Doc.ContrapositionParity
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- 偶数でない整数は奇数です。 -/
 TheoremDoc not_even_is_odd as "偶数でない整数は奇数"
 

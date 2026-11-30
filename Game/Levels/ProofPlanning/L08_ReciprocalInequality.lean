@@ -1,5 +1,8 @@
 import Game.Doc.ProofPlanning
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- `div_nonneg ha hb` は、Lean の実数では分子と分母が非負なら商も非負であることを示します。通常の数学では0による除算を定義しませんが、Lean の実数では `x / 0 = 0` と定めています。通常の分数として扱うには分母が0でないことを別に確認します。 -/
 TheoremDoc div_nonneg as "非負な数の商は非負"
 

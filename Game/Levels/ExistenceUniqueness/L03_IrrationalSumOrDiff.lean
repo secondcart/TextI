@@ -1,6 +1,9 @@
 import Game.Doc.EquivalenceSets
 import Game.Levels.ContradictionIrrationality
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "ExistenceUniqueness"
 Level 3
 Title "発展：平方根を足した数と引いた数の少なくとも一方は無理数"

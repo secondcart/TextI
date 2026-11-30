@@ -1,5 +1,8 @@
 import Game.Doc.Quantifiers
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "Quantifiers"
 Level 14
 Title "存在する数に二つの条件を課した場合"

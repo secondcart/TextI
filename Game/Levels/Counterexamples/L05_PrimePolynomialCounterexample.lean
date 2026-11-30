@@ -1,6 +1,9 @@
 import Game.Doc.Counterexamples
 import Game.Mathlib.ContradictionIrrationality
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- `Nat.not_prime_mul ha hb` は、二つの自然数がどちらも1と異なるとき、その積が素数でないことを示します。 -/
 TheoremDoc Nat.not_prime_mul as "1でない二因子の積は素数でない"
 

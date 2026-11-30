@@ -1,6 +1,9 @@
 import Game.Levels.ContradictionIrrationality.L04_CoprimeSquareNe
 import Game.Levels.ContradictionIrrationality.L12_SqrtFractionSquare
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- `Irrational x` は、実数 `x` が有理数として表せないという命題です。 -/
 DefinitionDoc Irrational as "無理数であること"
 

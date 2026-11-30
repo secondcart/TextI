@@ -1,6 +1,9 @@
 import Game.Doc.ProofPlanning
 import Game.Levels.ProofPlanning
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "ReadingMathematics"
 Level 4
 Title "正の仮定を非負まで弱める"

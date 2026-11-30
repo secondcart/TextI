@@ -2,6 +2,9 @@ import Game.Doc.Counterexamples
 import Game.Mathlib.Irrational
 import Game.Levels.Counterexamples.L09_PositiveSquareThreeAtMostOne
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "Counterexamples"
 Level 10
 Title "2乗が3になる正の実数はただ一つ"

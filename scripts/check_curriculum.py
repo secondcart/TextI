@@ -61,6 +61,11 @@ def main():
                 assert not re.search(r'^·|\bby\b|^(?:calc|case|next|first|all_goals|focus)\b|<;>|;', code), (p, 'non-flat model proof', line)
                 assert not (re.match(r'^have\s+\S+\s*:', code) and ':=' not in code), (p, 'use obtain for auxiliary goals', line)
                 assert not line.startswith((' ', '\t')), (p, 'indented model tactic', line)
+            # The oldObtain linter can prevent a mathematically complete game proof
+            # from being marked completed. The Runner reuses the Statement scope.
+            if any(re.match(r'^obtain\b', line) and ':=' not in line for line in sol.splitlines()):
+                prefix = s.split('\nStatement', 1)[0]
+                assert re.search(r'^set_option linter\.oldObtain false[ \t]*$', prefix, re.M), (p, 'missing oldObtain option before Statement')
             new=[a.strip('«»') for line in re.findall(r'^New(?:Hidden)?Tactic (.+)$',s,re.M) for a in line.split()]
             all_new.extend(new)
             if re.search(r'^\s*exfalso\b',sol,re.M): assert 'exfalso' in all_new,(p,'exfalso not unlocked')
@@ -70,6 +75,8 @@ def main():
     assert set(ROOT.glob('Game/Levels/*/*.lean'))==registered
     print(f'OK {len(records)} registered levels; Statement/Introduction/Conclusion; no explicit sorry/admit in extracted model proofs')
     print('OK flat model proofs: no nested by/cdot/calc/case/combinators or indented tactic lines')
+    assert '⟨`linter.oldObtain, false⟩' in (ROOT/'lakefile.lean').read_text(), 'missing package oldObtain option'
+    print('OK oldObtain: explicit level-scope option for flat auxiliary goals; package default set')
     print('NOT checked: Lean elaboration, theorem whitelist, runtime difficulty restrictions, clear status, UI')
     if args.export:
         args.export.parent.mkdir(parents=True,exist_ok=True)

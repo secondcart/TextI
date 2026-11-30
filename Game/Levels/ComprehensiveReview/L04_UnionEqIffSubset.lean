@@ -1,5 +1,8 @@
 import Game.Doc.ProofPlanning
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- 和集合 `A ∪ B` が `B` に等しいことと、`A` が `B` に含まれることは同値です。 -/
 TheoremDoc union_eq_iff_subset as "和集合の等号と包含の同値"
 

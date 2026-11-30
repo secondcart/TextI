@@ -1,5 +1,8 @@
 import Game.Doc.ParityInequalitiesSets
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "ParityInequalitiesSets"
 Level 9
 Title "実数の2乗に1を足すと、その実数の2倍以上になる"

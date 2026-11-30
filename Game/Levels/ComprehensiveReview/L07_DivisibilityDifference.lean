@@ -1,5 +1,8 @@
 import Game.Doc.ProofPlanning
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "ComprehensiveReview"
 Level 7
 Title "一方の項と和から残る項の整除性を示す"

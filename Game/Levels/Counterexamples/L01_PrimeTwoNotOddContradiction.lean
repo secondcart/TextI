@@ -1,5 +1,8 @@
 import Game.Doc.Counterexamples
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 World "Counterexamples"
 Level 1
 Title "すべての素数が奇数だと仮定すると矛盾する"

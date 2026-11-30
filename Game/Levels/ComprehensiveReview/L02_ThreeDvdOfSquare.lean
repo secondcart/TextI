@@ -1,5 +1,8 @@
 import Game.Doc.ProofPlanning
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- 整数 `n` の平方が3の倍数なら、`n` も3の倍数です。 -/
 TheoremDoc three_dvd_of_three_dvd_square as "平方が3の倍数なら元の整数も3の倍数"
 

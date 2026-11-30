@@ -1,6 +1,9 @@
 import Game.Levels.ContradictionIrrationality.L04_CoprimeSquareNe
 import Game.Levels.ContradictionIrrationality.L13_ThreeDvdNat
 
+-- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
+set_option linter.oldObtain false
+
 /-- 互いに素な自然数 `p` と `q` は `p ^ 2 = 3 * q ^ 2` を満たしません。 -/
 TheoremDoc coprime_square_three_ne as "互いに素な分子と分母の平方は3倍の関係にならない"
 
