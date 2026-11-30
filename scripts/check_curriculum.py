@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WORLDS = [('Even','even',6),('LogicMultiples','LogicMultiples',11),('Quantifiers','Quantifiers',15),('ParityInequalitiesSets','ParityInequalitiesSets',13),('ContrapositionParity','ContrapositionParity',12),('ContradictionIrrationality','ContradictionIrrationality',14),('EquivalenceSets','EquivalenceSets',11),('ExistenceUniqueness','ExistenceUniqueness',9),('Induction','Induction',12),('Counterexamples','Counterexamples',14),('ReadableProofs','ReadableProofs',9),('ProofPlanning','ProofPlanning',11),('ReadingMathematics','ReadingMathematics',7),('ComprehensiveReview','ComprehensiveReview',16)]
 # String pattern understands escaped quotes and multiline Lean strings.
 STRING = r'"(?:[^"\\]|\\[\s\S])*"'
-HINT = re.compile(r'^([ \t]*(?:·[ \t]*)?)Hint(?:[ \t]*\(hidden := true\))?[ \t]+' + STRING + r'[ \t]*$', re.M)
+HINT = re.compile(r'^([ \t]*(?:·[ \t]*)?)Hint(?:[ \t]*\((?:hidden|strict)[ \t]*:=[ \t]*(?:true|false)\))*[ \t]+' + STRING + r'[ \t]*$', re.M)
 
 def one(pattern, text, label):
     matches = re.findall(pattern, text, re.M)
