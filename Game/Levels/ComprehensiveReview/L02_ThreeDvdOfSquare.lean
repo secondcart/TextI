@@ -22,23 +22,23 @@ Statement three_dvd_of_three_dvd_square
   Hint (hidden := true) "3で割った余りは0、1、2のいずれかです。値が分からなくても、商と式の形を一緒に取り出せます。各タクティクを1行ずつ入力し、ゴールの変化を確認しましょう。
 
 ```lean
-have hc : ∃ k : ℤ, {n} = 3 * k ∨ {n} = 3 * k + 1 ∨ {n} = 3 * k + 2
+obtain hc : ∃ k : ℤ, {n} = 3 * k ∨ {n} = 3 * k + 1 ∨ {n} = 3 * k + 2
 use {n} / 3
 omega
 ```"
-  have hc : ∃ k : ℤ, n = 3 * k ∨ n = 3 * k + 1 ∨ n = 3 * k + 2
+  obtain hc : ∃ k : ℤ, n = 3 * k ∨ n = 3 * k + 1 ∨ n = 3 * k + 2
   use n / 3
   omega
   Hint (hidden := true) "`rcases {hc} with ⟨k, h0 | h1 | h2⟩` で余りごとに分けます。"
   rcases hc with ⟨k, h0 | h1 | h2⟩
   exact ⟨k, h0⟩
   Hint (hidden := true) "平方を展開し、3で割った余りが1である形に直すと、平方が3の倍数という仮定に反します。"
-  have hr : n ^ 2 = 3 * (3 * k ^ 2 + 2 * k) + 1
+  obtain hr : n ^ 2 = 3 * (3 * k ^ 2 + 2 * k) + 1
   rw [h1]
   ring
   omega
   Hint (hidden := true) "元の数の余りが2でも、平方で余る数を展開から求められます。"
-  have hr : n ^ 2 = 3 * (3 * k ^ 2 + 4 * k + 1) + 1
+  obtain hr : n ^ 2 = 3 * (3 * k ^ 2 + 4 * k + 1) + 1
   rw [h2]
   ring
   omega

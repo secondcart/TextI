@@ -14,7 +14,7 @@ Introduction "
 
 第3問と第4問で使った平方根の定理を思い出し、必要な途中の等式を `have` で準備しましょう。方針が立たなければヒントを開きます。最後に自動化を使う場合も、何と何を組み合わせるのかを説明できるようにしましょう。
 
-Typewriter では `have h : P` で補助ゴールを作り、その後の証明を同じ字下げで進めます。各タクティクを1行ずつ入力し、ゴールの変化を確認しましょう。
+Typewriter では `obtain h : P` で補助ゴールを作り、その後の証明を同じ字下げで進めます。各タクティクを1行ずつ入力し、ゴールの変化を確認しましょう。
 "
 
 /-- 正の実数 `a` と `b` について、相乗平均が相加平均以下であることを示してください。 -/
@@ -33,14 +33,14 @@ Statement am_gm_two
   Hint (hidden := true) "平方根の差の2乗を `ring` で展開し、`{hsa}`、`{hsb}` で平方根の平方を元の数に戻し、`← {hmul}` で平方根の積を積の平方根へ置き換えます。`hmul` の等式は積の平方根から平方根の積への向きなので、今回は逆向きに使います。次の操作を1行ずつ実行しましょう。
 
 ```lean
-have hidentity : (Real.sqrt {a} - Real.sqrt {b}) ^ 2 = {a} + {b} - 2 * Real.sqrt ({a} * {b})
-have hexpand : (Real.sqrt {a} - Real.sqrt {b}) ^ 2 = (Real.sqrt {a}) ^ 2 + (Real.sqrt {b}) ^ 2 - 2 * (Real.sqrt {a} * Real.sqrt {b})
+obtain hidentity : (Real.sqrt {a} - Real.sqrt {b}) ^ 2 = {a} + {b} - 2 * Real.sqrt ({a} * {b})
+obtain hexpand : (Real.sqrt {a} - Real.sqrt {b}) ^ 2 = (Real.sqrt {a}) ^ 2 + (Real.sqrt {b}) ^ 2 - 2 * (Real.sqrt {a} * Real.sqrt {b})
 ring
 rw [hexpand]
 rw [{hsa}, {hsb}, ← {hmul}]
 ```"
-  have hidentity : (Real.sqrt a - Real.sqrt b) ^ 2 = a + b - 2 * Real.sqrt (a * b)
-  have hexpand : (Real.sqrt a - Real.sqrt b) ^ 2 = (Real.sqrt a) ^ 2 + (Real.sqrt b) ^ 2 - 2 * (Real.sqrt a * Real.sqrt b)
+  obtain hidentity : (Real.sqrt a - Real.sqrt b) ^ 2 = a + b - 2 * Real.sqrt (a * b)
+  obtain hexpand : (Real.sqrt a - Real.sqrt b) ^ 2 = (Real.sqrt a) ^ 2 + (Real.sqrt b) ^ 2 - 2 * (Real.sqrt a * Real.sqrt b)
   ring
   rw [hexpand]
   rw [hsa, hsb, ← hmul]

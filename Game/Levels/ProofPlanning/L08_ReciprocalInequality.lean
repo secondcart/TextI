@@ -21,10 +21,10 @@ Introduction "
 Statement (x : ℝ) (hx : 0 < x) :
     2 ≤ x + 1 / x ∧ (x + 1 / x = 2 ↔ x = 1) := by
   Hint (hidden := true) "分母をそろえて2を引くと、分子が平方の形になります。分母を払うには、正の数が0でないことを使いましょう。"
-  have hx0 : x ≠ 0
+  obtain hx0 : x ≠ 0
   linarith only [hx]
   Hint (hidden := true) "紙では x+1/x−2=(x²−2x+1)/x=(x−1)²/x と変形できます。したがって元の和は 2+(x−1)²/x です。この等式に名前を付けて、`field_simp` に分母が0でない証明 `{hx0}` を渡し、`ring` で整理しましょう。"
-  have hid : x + 1 / x = 2 + (x - 1) ^ 2 / x
+  obtain hid : x + 1 / x = 2 + (x - 1) ^ 2 / x
   field_simp [hx0]
   ring
   Hint (hidden := true) "`rw [{hid}]` で、論理積の不等式側と等号成立条件側の両方に現れる元の和を同じ式に置き換えます。"
@@ -37,10 +37,10 @@ Statement (x : ℝ) (hx : 0 < x) :
   constructor
   intro heq
   Hint (hidden := true) "和が2なら、余分に足した項は0です。分母を払うと、平方が0になります。"
-  have hd : (x - 1) ^ 2 / x = 0
+  obtain hd : (x - 1) ^ 2 / x = 0
   linarith only [heq]
   Hint (hidden := true) "分母が0でないので、商が0なら分子が0です。`field_simp` で商が0という仮定 `{hd}` の分母を払い、必要なら `simpa using` で得られた式を使います。"
-  have hs : (x - 1) ^ 2 = 0
+  obtain hs : (x - 1) ^ 2 = 0
   field_simp [hx0] at hd
   simpa using hd
   rw [pow_two] at hs

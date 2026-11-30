@@ -4,6 +4,9 @@ open scoped BigOperators
 
 set_option tactic.hygienic true
 
+/-- `lt_of_lt_of_le` は `a < b` と `b ≤ c` から `a < c` を示します。`refine lt_of_lt_of_le (b := t) ?_ ?_` で中間の値 `t` を指定できます。 -/
+TheoremDoc lt_of_lt_of_le as "厳密な不等式と等号を含む不等式をつなぐ"
+
 World "ComprehensiveReview"
 Level 6
 Title "0からnまでの和を平方と比べる"
@@ -24,12 +27,15 @@ Statement (n : ℕ) :
   rename_i k ih
   Hint (hidden := true) "新しい和を、それまでの和と最後の項に分けてみましょう。それまでの和は帰納法の仮定で評価できます。"
   rw [Finset.sum_range_succ]
-  Hint (hidden := true) "右辺の平方を展開し、一つ前の平方からどれだけ増えるかを考えましょう。その増加分は、最後に足した項より大きくなります。"
-  have hid : (k + 1 + 1) ^ 2 = (k + 1) ^ 2 + (k + 1) + (k + 2)
-  ring
-  rw [hid]
+  Hint (hidden := true) "中間の値 `(k + 1) ^ 2 + (k + 1)` を選び、`refine lt_of_lt_of_le (b := (k + 1) ^ 2 + (k + 1)) ?_ ?_` で二つの不等式に分けましょう。"
+  refine lt_of_lt_of_le (b := (k + 1) ^ 2 + (k + 1)) ?_ ?_
+  Hint (hidden := true) "第一のゴールは帰納法の仮定の両辺に `k + 1` を加えた不等式です。`omega` で示しましょう。"
   omega
+  Hint (hidden := true) "第二のゴールでは `(k + 1) ^ 2 + (k + 1)` と `(k + 1 + 1) ^ 2` を比較します。`nlinarith` で示しましょう。"
+  nlinarith
+
+NewTheorem lt_of_lt_of_le
 
 Conclusion "
-和に足される項は k+1 です。右辺は (k+1)²+(k+1)+(k+2) に増えるので、それよりさらに k+2 だけ大きくなります。`ring` でこの等式を示してから `omega` で帰納法の仮定と自然数の性質を組み合わせました。
+和に足される項は k+1 です。右辺は (k+1)²+(k+1)+(k+2) に増えるので、それよりさらに k+2 だけ大きくなります。`lt_of_lt_of_le` で中間の値 `(k+1)²+(k+1)` を選びました。帰納法の仮定から得られる厳密な不等式は `omega` で、平方の比較は `nlinarith` で示しました。
 "

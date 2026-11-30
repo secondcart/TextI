@@ -17,20 +17,20 @@ Statement : ¬ (∃! x : ℝ, x ^ 2 = 1) := by
   Hint (hidden := true) "符号が異なる数を平方にしてみましょう。一意性の仮定をそれぞれの解に適用すると、二つの値は同じ値と等しくなります。"
   intro h
   rcases h with ⟨x, hx, hu⟩
-  Hint (hidden := true) "まず `1` と `-1` がそれぞれ方程式を満たすことを `have` と `norm_num` で示しましょう。"
-  have hplus : (1 : ℝ) ^ 2 = 1
+  Hint (hidden := true) "まず `1` と `-1` がそれぞれ方程式を満たすことを `obtain` と `norm_num` で示しましょう。"
+  obtain hplus : (1 : ℝ) ^ 2 = 1
   norm_num
-  have hp : (1 : ℝ) = x
+  obtain hp : (1 : ℝ) = x
   apply hu
   exact hplus
-  have hminus : (-1 : ℝ) ^ 2 = 1
+  obtain hminus : (-1 : ℝ) ^ 2 = 1
   norm_num
-  have hm : (-1 : ℝ) = x
+  obtain hm : (-1 : ℝ) = x
   apply hu
   exact hminus
   Hint (hidden := true) "一意性から `1 = x` と `-1 = x` が得られました。異なる数が等しいという矛盾を示しましょう。"
   linarith only [hp, hm]
 
-Conclusion "1と−1はどちらも解です。それぞれが解であることを先に `have` で示し、そのあとで一意性の仮定 `hu` に `apply` しました。
+Conclusion "1と−1はどちらも解です。それぞれが解であることを先に `obtain` で示し、そのあとで一意性の仮定 `hu` に `apply` しました。
 
 **ここで否定したのは「解の存在」ではなく「一意性」です。** 二つの異なる解があるため、ただ一つの解しかないという主張は成り立ちません。"

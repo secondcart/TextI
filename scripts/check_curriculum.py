@@ -59,6 +59,7 @@ def main():
                 if not code or code.startswith(('/-', '-/')):
                     continue
                 assert not re.search(r'^·|\bby\b|^(?:calc|case|next|first|all_goals|focus)\b|<;>|;', code), (p, 'non-flat model proof', line)
+                assert not (re.match(r'^have\s+\S+\s*:', code) and ':=' not in code), (p, 'use obtain for auxiliary goals', line)
                 assert not line.startswith((' ', '\t')), (p, 'indented model tactic', line)
             new=[a.strip('«»') for line in re.findall(r'^New(?:Hidden)?Tactic (.+)$',s,re.M) for a in line.split()]
             all_new.extend(new)

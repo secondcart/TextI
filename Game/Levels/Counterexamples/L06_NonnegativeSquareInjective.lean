@@ -20,13 +20,13 @@ Statement nonneg_eq_of_sq_eq_custom (x y : ℝ)
   Hint "積を展開すると、仮定 `hsq` により差が0になります。各タクティクを1行ずつ入力し、ゴールの変化を確認しましょう。
 
 ```lean
-have hprod : (x - y) * (x + y) = 0
+obtain hprod : (x - y) * (x + y) = 0
 nlinarith [hsq]
 ```"
-  have hprod : (x - y) * (x + y) = 0
+  obtain hprod : (x - y) * (x + y) = 0
   nlinarith [hsq]
-  Hint "`mul_eq_zero.mp` は、積が0であるという等式から、どちらかの因数が0であることを取り出します。`have hsplit : x - y = 0 ∨ x + y = 0` の後で `apply mul_eq_zero.mp`、`exact hprod` と書き、次に `rcases hsplit with hdiff | hsum` と場合分けしましょう。"
-  have hsplit : x - y = 0 ∨ x + y = 0
+  Hint "`mul_eq_zero.mp` は、積が0であるという等式から、どちらかの因数が0であることを取り出します。`obtain hsplit : x - y = 0 ∨ x + y = 0` の後で `apply mul_eq_zero.mp`、`exact hprod` と書き、次に `rcases hsplit with hdiff | hsum` と場合分けしましょう。"
+  obtain hsplit : x - y = 0 ∨ x + y = 0
   apply mul_eq_zero.mp
   exact hprod
   rcases hsplit with hdiff | hsum

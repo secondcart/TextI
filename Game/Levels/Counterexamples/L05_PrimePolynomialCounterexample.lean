@@ -19,16 +19,16 @@ Introduction "
 Statement : ¬ (∀ n : ℕ, Nat.Prime (n ^ 2 + n + 41)) := by
   Hint "`intro h` で、どの自然数を代入しても値が素数だと仮定します。"
   intro h
-  Hint "`have hp : Nat.Prime ((40 : ℕ) ^ 2 + 40 + 41)` で、40を代入した場合の素数性を取り出します。続けて `apply h` と書き、全称命題の仮定を使いましょう。"
-  have hp : Nat.Prime ((40 : ℕ) ^ 2 + 40 + 41)
+  Hint "`obtain hp : Nat.Prime ((40 : ℕ) ^ 2 + 40 + 41)` で、40を代入した場合の素数性を取り出します。続けて `apply h` と書き、全称命題の仮定を使いましょう。"
+  obtain hp : Nat.Prime ((40 : ℕ) ^ 2 + 40 + 41)
   apply h
-  Hint "`have hf : (40 : ℕ) ^ 2 + 40 + 41 = 41 * 41`、続いて `norm_num` と書き、因数の形を記録します。"
-  have hf : (40 : ℕ) ^ 2 + 40 + 41 = 41 * 41
+  Hint "`obtain hf : (40 : ℕ) ^ 2 + 40 + 41 = 41 * 41`、続いて `norm_num` と書き、因数の形を記録します。"
+  obtain hf : (40 : ℕ) ^ 2 + 40 + 41 = 41 * 41
   norm_num
   Hint "`rw [hf] at hp` で、素数だと主張している数を積の形に変えます。"
   rw [hf] at hp
-  Hint "`Nat.not_prime_mul` は、両因子が1でない積が素数ではないと示す定理です。まず `have hn : ¬ Nat.Prime (41 * 41)` でこの事実を証明し、`apply hn` と `exact hp` で矛盾を導きましょう。"
-  have hn : ¬ Nat.Prime (41 * 41)
+  Hint "`Nat.not_prime_mul` は、両因子が1でない積が素数ではないと示す定理です。まず `obtain hn : ¬ Nat.Prime (41 * 41)` でこの事実を証明し、`apply hn` と `exact hp` で矛盾を導きましょう。"
+  obtain hn : ¬ Nat.Prime (41 * 41)
   apply Nat.not_prime_mul
   norm_num
   norm_num

@@ -40,11 +40,11 @@ Introduction "
 /-- `√d = p/q` と `q ≠ 0` を使って、自然数の等式 `p ^ 2 = d * q ^ 2` を示してください。 -/
 Statement nat_square_of_sqrt_eq_div (d p q : ℕ) (hq : q ≠ 0)
     (h : Real.sqrt (d : ℝ) = (p : ℝ) / (q : ℝ)) : p ^ 2 = d * q ^ 2 := by
-  Hint "分母 `{q}` が0でないことを、実数の型で用意します。`have hqR : ({q} : ℝ) ≠ 0`、続いて `exact_mod_cast {hq}` と入力しましょう。"
-  have hqR : (q : ℝ) ≠ 0
+  Hint "分母 `{q}` が0でないことを、実数の型で用意します。`obtain hqR : ({q} : ℝ) ≠ 0`、続いて `exact_mod_cast {hq}` と入力しましょう。"
+  obtain hqR : (q : ℝ) ≠ 0
   exact_mod_cast hq
-  Hint "自然数 `{d}` は0以上なので、`Real.sq_sqrt` が使えます。`have hsq : (Real.sqrt ({d} : ℝ)) ^ 2 = ({d} : ℝ)` として、次の手で `apply Real.sq_sqrt`、続いて `positivity` を使いましょう。"
-  have hsq : (Real.sqrt (d : ℝ)) ^ 2 = (d : ℝ)
+  Hint "自然数 `{d}` は0以上なので、`Real.sq_sqrt` が使えます。`obtain hsq : (Real.sqrt ({d} : ℝ)) ^ 2 = ({d} : ℝ)` として、次の手で `apply Real.sq_sqrt`、続いて `positivity` を使いましょう。"
+  obtain hsq : (Real.sqrt (d : ℝ)) ^ 2 = (d : ℝ)
   apply Real.sq_sqrt
   positivity
   Hint "`rw [{h}, div_pow] at {hsq}` で、平方根を分数に置き換え、分子と分母それぞれを2乗しましょう。"

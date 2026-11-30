@@ -22,7 +22,7 @@ Statement :
   rcases h with ⟨m, hm⟩
   rcases hm with ⟨mpos, mx⟩
   Hint (hidden := true) "数直線で、0と `{m}` の間に入る数を考えましょう。その数が正であるとわかれば、仮定 `{mx}` を使えます。"
-  have hm2 : 0 < m / 2
+  obtain hm2 : 0 < m / 2
   linarith only [mpos]
   Hint "`apply {mx} at {hm2}` と入力しましょう。普通の `apply` はゴールに作用しますが、`apply … at …` は指定した仮定に作用します。今ある `{hm2} : 0 < {m}/2` から、`{hm2} : {m} ≤ {m}/2` が得られます。"
   apply mx at hm2
@@ -54,7 +54,7 @@ linarith
 intro h
 rcases h with ⟨m, hm⟩
 rcases hm with ⟨mpos, mx⟩
-have hm2 : 0 < m / 2
+obtain hm2 : 0 < m / 2
 linarith only [mpos]
 apply mx at hm2
 linarith only [mpos, hm2]

@@ -35,8 +35,8 @@ Statement odd_of_odd_square_custom (n : ℤ) :
   apply not_even_is_odd
   Hint (hidden := true) "ゴールは `¬ IsEven n` です。`intro heven` と書いて、`n` が偶数だと仮定しましょう。矛盾を示すゴールになります。"
   intro heven
-  Hint (hidden := true) "最初の仮定 `{hodd_sq}` は、`n ^ 2` が奇数であるというものです。第4問の `odd_not_even_custom` を使い、`have hnot : ¬ IsEven (n ^ 2)` で『2乗は偶数ではない』という事実を作りましょう。"
-  have hnot : ¬ IsEven (n ^ 2)
+  Hint (hidden := true) "最初の仮定 `{hodd_sq}` は、`n ^ 2` が奇数であるというものです。第4問の `odd_not_even_custom` を使い、`obtain hnot : ¬ IsEven (n ^ 2)` で『2乗は偶数ではない』という事実を作りましょう。"
+  obtain hnot : ¬ IsEven (n ^ 2)
   apply odd_not_even_custom
   exact hodd_sq
   Hint (hidden := true) "`hnot : ¬ IsEven (n ^ 2)` があります。現在のゴール `False` を示すため、`apply hnot` で『`n ^ 2` は偶数』というゴールに変えましょう。"
@@ -56,7 +56,7 @@ Conclusion "
 
 ### Lean の各操作の意味
 - `apply not_even_is_odd`：奇数であることを示すために、偶数ではないことを示すゴールへ切り替えます。対象の `n` はゴールから推測されるので、明示的に書く必要はありません。
-- `have hnot : ¬ IsEven (n ^ 2)`：2乗が奇数であるという仮定から、2乗は偶数ではないという補助命題を作ります。続けて `apply odd_not_even_custom` と `exact hodd_sq` を使います。
+- `obtain hnot : ¬ IsEven (n ^ 2)`：2乗が奇数であるという仮定から、2乗は偶数ではないという補助命題を作ります。続けて `apply odd_not_even_custom` と `exact hodd_sq` を使います。
 - `apply hnot`：矛盾を示すため、『2乗は偶数である』ことを示すゴールに変えます。
 - **`rw [pow_two]`**：`n ^ 2` を `n * n` に書き換えます。これは等しい式どうしの置き換えであり、2乗についての新しい仮定を追加する操作ではありません。
 - `apply even_mul`、`exact heven`：`n` が偶数だという仮定から `n * n` も偶数だと証明します。

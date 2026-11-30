@@ -23,9 +23,9 @@ Statement (a b : ℝ) : ∃! p : ℝ × ℝ, p.1 + p.2 = a ∧ 2 * p.1 - p.2 = b
   Hint (hidden := true) "任意の解を成分に分け、二つの式から各成分が候補の値に等しいと示しましょう。"
   rcases p with ⟨x, y⟩
   rcases hp with ⟨h₁, h₂⟩
-  have hx : x = (a + b) / 3
+  obtain hx : x = (a + b) / 3
   linarith only [h₁, h₂]
-  have hy : y = (2 * a - b) / 3
+  obtain hy : y = (2 * a - b) / 3
   linarith only [h₁, h₂]
   rw [hx, hy]
 

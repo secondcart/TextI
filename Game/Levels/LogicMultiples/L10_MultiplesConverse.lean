@@ -14,10 +14,10 @@ Introduction "
 
 全称命題（「すべての整数について」）を否定するには、条件を破る整数を**一つ**見つければ十分です。Leanの `∀ n : ℤ` は「すべての整数 `n` について」を意味します。
 
-### 補助的な事実を作る `have`
-`have hs : P` と入力すると、先に `P` を示す新しいゴールができます。元のゴールの証明はまだ終わっていません。次の入力欄で `P` を一手ずつ証明し、そのゴールが閉じると元のゴールに戻り、`hs : P` を使えるようになります。数学で「まず補助的な事実を示す」と書くことに対応します。
+### 補助的な事実を作る `obtain`
+`obtain hs : P` と入力すると、先に `P` を示す新しいゴールができます。元のゴールの証明はまだ終わっていません。次の入力欄で `P` を一手ずつ証明し、そのゴールが閉じると元のゴールに戻り、`hs : P` を使えるようになります。数学で「まず補助的な事実を示す」と書くことに対応します。
 
-例えば、`have h5 : MultipleOf 5 5`、`unfold MultipleOf`、`use 1`、`norm_num` を順に実行します。`have` の後に `:= by` を付けたり字下げしたりする必要はありません。
+例えば、`obtain h5 : MultipleOf 5 5`、`unfold MultipleOf`、`use 1`、`norm_num` を順に実行します。`obtain` では `:= by` を付けたり字下げしたりする必要はありません。証明済みの項に名前を付けるときは `have h : P := hp` も使えます。
 
 今回使う `MultipleOf m n` は「`n` は `m` の倍数」という意味です。まず反例を選び、それが5の倍数であることを確認し、仮定から10の倍数でもあると導いて矛盾を示します。
 
@@ -34,8 +34,8 @@ Introduction "
 Statement : ¬ (∀ n : ℤ, MultipleOf 5 n → MultipleOf 10 n) := by
   Hint (hidden := true) "5の倍数をいくつか並べ、10で割ると余りが出る数を選びましょう。"
   intro h
-  Hint (hidden := true) "反例として `n = 5` を選びます。`have` を使い、まず `MultipleOf 5 5` を示しましょう。`unfold MultipleOf` のあと、`use 1` で存在する整数を指定できます。"
-  have h5 : MultipleOf 5 5
+  Hint (hidden := true) "反例として `n = 5` を選びます。`obtain` を使い、まず `MultipleOf 5 5` を示しましょう。`unfold MultipleOf` のあと、`use 1` で存在する整数を指定できます。"
+  obtain h5 : MultipleOf 5 5
   Hint "新しいゴールは `MultipleOf 5 5` です。`unfold MultipleOf` で定義に戻しましょう。"
   unfold MultipleOf
   Hint "5 = 5 × 1 なので `use 1` で証人を指定します。"
@@ -43,7 +43,7 @@ Statement : ¬ (∀ n : ℤ, MultipleOf 5 n → MultipleOf 10 n) := by
   Hint "残った数値の等式を `norm_num` で確かめましょう。"
   norm_num
   Hint (hidden := true) "次に `MultipleOf 10 5` を補助命題として示します。仮定 `{h}` を使うには `apply h`、残ったゴールには `exact h5` が使えます。"
-  have h10 : MultipleOf 10 5
+  obtain h10 : MultipleOf 10 5
   Hint "今は10の倍数であることを示すゴールです。仮定 `{h}` を `apply {h}` で使います。"
   apply h
   Hint "5の倍数であることは先ほど証明しました。`exact {h5}` で補助命題のゴールを閉じます。"
@@ -53,7 +53,7 @@ Statement : ¬ (∀ n : ℤ, MultipleOf 5 n → MultipleOf 10 n) := by
   Hint (hidden := true) "`{hk}` から `5 = 10 * k` が成り立つはずですが、整数 `k` でこれは不可能です。`omega` で矛盾を確認しましょう。"
   omega
 
-NewTactic «have» omega
+NewTactic «have» obtain omega
 
 Conclusion "
 ### 紙に書く証明
@@ -61,6 +61,6 @@ Conclusion "
 
 5は `5 * 1` と表せるので5の倍数です。したがって仮定から、5は10の倍数であるはずです。すると、ある整数 `k` が存在して `5 = 10 * k` となります。しかし、このような整数 `k` は存在しません。矛盾です。
 
-**反例は整数5です。** 反例一つで全称命題が偽だと分かります。`have` は途中の事実を証明して名前を付ける操作、`omega` は最後の整数の計算から矛盾を示す操作でした。
+**反例は整数5です。** 反例一つで全称命題が偽だと分かります。`obtain` は途中の事実を証明して名前を付ける操作、`omega` は最後の整数の計算から矛盾を示す操作でした。
 "
 

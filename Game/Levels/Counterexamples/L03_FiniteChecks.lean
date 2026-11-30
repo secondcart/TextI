@@ -19,10 +19,10 @@ Statement : ∀ n : ℕ, 1 ≤ n → n ≤ 4 → Nat.Prime (n ^ 2 + n + 41) := b
   Hint "この範囲にある自然数は四つです。各タクティクを1行ずつ入力し、ゴールの変化を確認しましょう。
 
 ```lean
-have hc : n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4
+obtain hc : n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4
 omega
 ```"
-  have hc : n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4
+  obtain hc : n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4
   omega
   Hint "`rcases hc with h | h | h | h` で、`n = 1`、`n = 2`、`n = 3`、`n = 4` の四つに場合分けします。各場合で `rw [h]` として具体的な自然数に書き換え、`decide` で素数性を計算します。"
   rcases hc with h | h | h | h

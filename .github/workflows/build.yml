@@ -28,6 +28,9 @@ jobs:
       - name: check dependency manifest
         run: test -f lake-manifest.json
 
+      - name: check flat proof curriculum
+        run: python3 scripts/check_curriculum.py
+
       - name: get Mathlib cache
         run: lake exe cache get
 

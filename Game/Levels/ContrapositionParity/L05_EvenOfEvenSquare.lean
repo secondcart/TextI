@@ -24,12 +24,12 @@ Statement even_of_even_square_custom (n : ℤ) :
   contrapose
   Hint "`intro hn` で、`n` が偶数でないという仮定 `hn` を受け取りましょう。"
   intro hn
-  Hint "第3問の `not_even_is_odd` を使い、`n` が奇数であるという補助命題を証明しましょう。`have hodd : IsOdd n` に続けて `apply not_even_is_odd` と書きます。"
-  have hodd : IsOdd n
+  Hint "第3問の `not_even_is_odd` を使い、`n` が奇数であるという補助命題を証明しましょう。`obtain hodd : IsOdd n` に続けて `apply not_even_is_odd` と書きます。"
+  obtain hodd : IsOdd n
   apply not_even_is_odd
   exact hn
-  Hint "第2問の `odd_square_custom` で、`n ^ 2` が奇数だと示しましょう。ここも `have ...` の後で `apply` と `exact` を使います。"
-  have hodd_sq : IsOdd (n ^ 2)
+  Hint "第2問の `odd_square_custom` で、`n ^ 2` が奇数だと示しましょう。ここも `obtain ...` の後で `apply` と `exact` を使います。"
+  obtain hodd_sq : IsOdd (n ^ 2)
   apply odd_square_custom
   exact hodd
   Hint "最後は第4問の `odd_not_even_custom` を適用します。`n ^ 2` が奇数であるという仮定は、すでに `{hodd_sq}` で証明されています。"
@@ -45,5 +45,5 @@ Conclusion "
 2. `IsOdd n` から、`odd_square_custom` により `IsOdd (n ^ 2)`。
 3. `IsOdd (n ^ 2)` から、`odd_not_even_custom` により `¬ IsEven (n ^ 2)`。
 
-`have ...` で補助命題を作り、`apply` と `exact` で既習の定理をつないでいます。
+`obtain ...` で補助命題を作り、`apply` と `exact` で既習の定理をつないでいます。
 "

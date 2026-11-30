@@ -14,7 +14,7 @@ Introduction "
 Statement : ¬ (∀ a b c : ℕ, a ∣ b + c → a ∣ b ∨ a ∣ c) := by
   Hint (hidden := true) "同じ数を二つ足して、割る数のちょうど1倍になる例を考えましょう。"
   intro h
-  have hsum : (2 : ℕ) ∣ 1 + 1
+  obtain hsum : (2 : ℕ) ∣ 1 + 1
   norm_num
   have hbad := h 2 1 1 hsum
   norm_num at hbad

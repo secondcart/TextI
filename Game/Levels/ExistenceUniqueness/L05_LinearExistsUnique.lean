@@ -24,8 +24,8 @@ Introduction "
 Statement linear_exists_unique
     (a b : ℝ) (ha : a ≠ 0) :
     ∃! x : ℝ, a * x + b = 0 := by
-  Hint (hidden := true) "解の候補は `-b / a` です。候補が実際に方程式を満たすことを `have hx : ...` で確かめましょう。`field_simp [ha]` は分母 `a` を払い、その後 `ring` で整理できます。"
-  have hx : a * (-b / a) + b = 0
+  Hint (hidden := true) "解の候補は `-b / a` です。候補が実際に方程式を満たすことを `obtain hx : ...` で確かめましょう。`field_simp [ha]` は分母 `a` を払い、その後 `ring` で整理できます。"
+  obtain hx : a * (-b / a) + b = 0
   field_simp [ha]
   ring
   Hint (hidden := true) "前問と同様、`refine ⟨-b / a, hx, ?_⟩` で存在を示し、一意性を残しましょう。"
@@ -33,7 +33,7 @@ Statement linear_exists_unique
   Hint (hidden := true) "`intro y hy` で任意の解 `y` と方程式を満たすという仮定を受け取ります。"
   intro y hy
   Hint (hidden := true) "`hy` と `hx` の両辺には同じ `b` が足されています。これらから `a * y = a * (-b / a)` を `linarith` で示しましょう。"
-  have hmul : a * y = a * (-b / a)
+  obtain hmul : a * y = a * (-b / a)
   linarith only [hy, hx]
   Hint (hidden := true) "`a ≠ 0` なので共通の因子を消せます。`apply mul_left_cancel₀ ha` を行うと、残るゴールは `hmul` と同じ等式になります。"
   apply mul_left_cancel₀ ha

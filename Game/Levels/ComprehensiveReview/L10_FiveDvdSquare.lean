@@ -19,25 +19,25 @@ Statement five_dvd_of_square_nat (n : ℕ) (h : 5 ∣ n ^ 2) : 5 ∣ n := by
   Hint (hidden := true) "第2問を思い出しましょう。まず平方が5倍になることを表す整数（ここでは自然数）を取り出します。"
   rcases h with ⟨m, hm⟩
   Hint (hidden := true) "商 n / 5 を証人に選び、余り0から4の五つの形を `omega` で示せます。"
-  have hc : ∃ k : ℕ, n = 5 * k ∨ n = 5 * k + 1 ∨ n = 5 * k + 2 ∨ n = 5 * k + 3 ∨ n = 5 * k + 4
+  obtain hc : ∃ k : ℕ, n = 5 * k ∨ n = 5 * k + 1 ∨ n = 5 * k + 2 ∨ n = 5 * k + 3 ∨ n = 5 * k + 4
   use n / 5
   omega
   rcases hc with ⟨k, h0 | h1 | h2 | h3 | h4⟩
   exact ⟨k, h0⟩
   Hint (hidden := true) "余り1の場合は平方を5倍の式に1を足した形にします。`rw` と `ring` で等式を作り、`omega` で矛盾を示しましょう。"
-  have hr : n ^ 2 = 5 * (5 * k ^ 2 + 2 * k) + 1
+  obtain hr : n ^ 2 = 5 * (5 * k ^ 2 + 2 * k) + 1
   rw [h1]
   ring
   omega
-  have hr : n ^ 2 = 5 * (5 * k ^ 2 + 4 * k) + 4
+  obtain hr : n ^ 2 = 5 * (5 * k ^ 2 + 4 * k) + 4
   rw [h2]
   ring
   omega
-  have hr : n ^ 2 = 5 * (5 * k ^ 2 + 6 * k + 1) + 4
+  obtain hr : n ^ 2 = 5 * (5 * k ^ 2 + 6 * k + 1) + 4
   rw [h3]
   ring
   omega
-  have hr : n ^ 2 = 5 * (5 * k ^ 2 + 8 * k + 3) + 1
+  obtain hr : n ^ 2 = 5 * (5 * k ^ 2 + 8 * k + 3) + 1
   rw [h4]
   ring
   omega

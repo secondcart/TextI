@@ -22,7 +22,7 @@ Statement (a : ℝ) :
     ∃! x : ℝ, x + a = 0 := by
   Hint (hidden := true) "数直線で `a` から0へ戻るには、どちら向きにどれだけ移動するでしょうか。その移動を、`a` に足す数で表してみましょう。"
   Hint (hidden := true) "まず `-a + a = 0` を `ring` で確かめ、証明に `h` という名前を付けましょう。"
-  have h : -a + a = 0
+  obtain h : -a + a = 0
   ring
   Hint "`refine ⟨-a, h, ?_⟩` で存在の部分を示し、残った一意性のゴールを考えましょう。"
   refine ⟨-a, h, ?_⟩

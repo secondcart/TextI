@@ -4,9 +4,6 @@ import Game.Mathlib.ContradictionIrrationality
 /-- `classical` は、証明の中で命題の真偽を古典論理で場合分けできるようにします。`by_contra h` はタクティク自身が背理法を適用するので、単独で使えます。 -/
 TacticDoc classical
 
-/-- `obtain ⟨k, hk⟩ := h` は、存在を表す証明 `h` から、条件を満たす値 `k` とその性質 `hk` を取り出します。 -/
-TacticDoc obtain
-
 /-- `rfl` は、等式の左右が定義上同じになるときに、その等式を証明します。例えば `n = n` のようなゴールを閉じられます。同値の左右が定義上同じ命題である場合にも `rfl` を使えることがあります。 -/
 TacticDoc rfl
 

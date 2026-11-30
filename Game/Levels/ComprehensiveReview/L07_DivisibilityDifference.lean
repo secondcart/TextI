@@ -14,7 +14,7 @@ Statement (a b c : ℤ) (hb : a ∣ b) (hsum : a ∣ b + c) : a ∣ c := by
   rcases hb with ⟨k, hk⟩
   rcases hsum with ⟨l, hl⟩
   refine ⟨l - k, ?_⟩
-  have hdifference : c = (b + c) - b
+  obtain hdifference : c = (b + c) - b
   ring
   rw [hdifference]
   rw [hl, hk]

@@ -43,21 +43,21 @@ Statement (x : ℝ) :
   Hint "右側が無理数でないと仮定して矛盾を示します。`by_contra hdiff` とすると `hdiff : ¬ Irrational ({x} - Real.sqrt 2)` が得られます。"
   by_contra hdiff
   Hint (hidden := true) "`exists_rat_of_not_irrational` に `hsum` を使い、`{x} + √2` を有理数 `p` で表します。証人は既習の `rcases` で取り出せます。"
-  have hp_exists : ∃ p : ℚ, x + Real.sqrt 2 = (p : ℝ)
+  obtain hp_exists : ∃ p : ℚ, x + Real.sqrt 2 = (p : ℝ)
   apply exists_rat_of_not_irrational
   exact hsum
   rcases hp_exists with ⟨p, hp⟩
   Hint (hidden := true) "同じ定理を `hdiff` にも使い、`{x} - √2` を別の有理数 `q` で表しましょう。"
-  have hq_exists : ∃ q : ℚ, x - Real.sqrt 2 = (q : ℝ)
+  obtain hq_exists : ∃ q : ℚ, x - Real.sqrt 2 = (q : ℝ)
   apply exists_rat_of_not_irrational
   exact hdiff
   rcases hq_exists with ⟨q, hq⟩
   Hint (hidden := true) "二つの等式を引くと `2 * √2 = p - q` です。`push_cast` で有理数の計算を実数側に移し、`linarith only [hp, hq]` で `√2 = (p - q) / 2` を示します。"
-  have hsqrt : Real.sqrt 2 = (((p - q) / 2 : ℚ) : ℝ)
+  obtain hsqrt : Real.sqrt 2 = (((p - q) / 2 : ℚ) : ℝ)
   push_cast
   linarith only [hp, hq]
   Hint (hidden := true) "`irrational_sqrt_two_custom` と `Irrational.ne_rat` から、`√2` はどの有理数とも等しくないと分かります。これを `hne` に取り出して、`hsqrt` と矛盾させましょう。"
-  have hne : Real.sqrt 2 ≠ (((p - q) / 2 : ℚ) : ℝ)
+  obtain hne : Real.sqrt 2 ≠ (((p - q) / 2 : ℚ) : ℝ)
   apply Irrational.ne_rat
   exact irrational_sqrt_two_custom
   apply hne
@@ -72,5 +72,5 @@ Conclusion "
 
 どちらの場合かを決めず、各場合に少なくとも一方が無理数になることを示しました。
 
-**証明の道具を振り返ると**、`exists_rat_of_not_irrational` で「無理数ではない」を有理数の表示へ変え、`Irrational.ne_rat` で √2 の無理数性と衝突させました。`have` と `rcases` に分けて書けば、長い証明でも一段ずつ追えます。
+**証明の道具を振り返ると**、`exists_rat_of_not_irrational` で「無理数ではない」を有理数の表示へ変え、`Irrational.ne_rat` で √2 の無理数性と衝突させました。`obtain` と `rcases` に分けて書けば、長い証明でも一段ずつ追えます。
 "

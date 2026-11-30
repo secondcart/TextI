@@ -15,7 +15,7 @@ Statement : ∃! x : ℝ, x ^ 2 = 0 := by
   norm_num
   intro y hy
   rw [pow_two] at hy
-  have hor : y = 0 ∨ y = 0
+  obtain hor : y = 0 ∨ y = 0
   apply mul_eq_zero.mp
   exact hy
   rcases hor with hz | hz

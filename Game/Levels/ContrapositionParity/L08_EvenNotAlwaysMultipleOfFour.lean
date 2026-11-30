@@ -26,20 +26,20 @@ Statement :
         IsEven n → MultipleOfFour n) := by
   Hint "`intro h` で、すべての偶数が4の倍数だと仮定しましょう。ゴールは `False` です。"
   intro h
-  Hint "`2` を仮定 `{h}` に当てはめるには、まず `2` が偶数であることを示す必要があります。次の `have` では、その証明に `h2` と名前を付けます。各タクティクを1行ずつ入力し、ゴールの変化を確認しましょう。
+  Hint "`2` を仮定 `{h}` に当てはめるには、まず `2` が偶数であることを示す必要があります。次の `obtain` では、その証明に `h2` と名前を付けます。各タクティクを1行ずつ入力し、ゴールの変化を確認しましょう。
 
 ```lean
-have h2 : IsEven 2
+obtain h2 : IsEven 2
 unfold IsEven
 use 1
 norm_num
 ```"
-  have h2 : IsEven 2
+  obtain h2 : IsEven 2
   unfold IsEven
   use 1
   norm_num
-  Hint "仮定 `{h}` は任意の整数についての含意です。`have h4 : MultipleOfFour 2` で補助命題を作り、`apply {h}` と `exact {h2}` を順に使いましょう。"
-  have h4 : MultipleOfFour 2
+  Hint "仮定 `{h}` は任意の整数についての含意です。`obtain h4 : MultipleOfFour 2` で補助命題を作り、`apply {h}` と `exact {h2}` を順に使いましょう。"
+  obtain h4 : MultipleOfFour 2
   apply h
   exact h2
   Hint "`rcases {h4} with ⟨k, hk⟩` で、整数 `k` と、`2 = 4 * k` という等式 `hk` を取り出しましょう。"

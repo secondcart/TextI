@@ -12,13 +12,13 @@ Introduction "
 Statement : ¬ (∀ a b c : ℕ, 1 < a → 1 < b → a ∣ c → b ∣ c → (a * b) ∣ c) := by
   Hint (hidden := true) "両方で割り切れる小さな値を選び、二つの約数の積と比べましょう。"
   intro h
-  have ha : 4 ∣ (12 : ℕ)
+  obtain ha : 4 ∣ (12 : ℕ)
   norm_num
-  have hb : 6 ∣ (12 : ℕ)
+  obtain hb : 6 ∣ (12 : ℕ)
   norm_num
-  have h4 : 1 < (4 : ℕ)
+  obtain h4 : 1 < (4 : ℕ)
   norm_num
-  have h6 : 1 < (6 : ℕ)
+  obtain h6 : 1 < (6 : ℕ)
   norm_num
   have hbad := h 4 6 12 h4 h6 ha hb
   norm_num at hbad

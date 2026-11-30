@@ -50,7 +50,7 @@ Statement {α : Type*} (A B : Set α) :
   intro h
   intro x hx
   Hint (hidden := true) "`{x}` は `{A}` の要素です。和集合の要素でもあることを示し、和集合と `{B}` の等号を使いましょう。"
-  have hu : x ∈ A ∪ B
+  obtain hu : x ∈ A ∪ B
   left
   exact hx
   rw [h] at hu

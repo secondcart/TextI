@@ -22,7 +22,7 @@ Statement union_eq_iff_subset {α : Type*} (A B : Set α) :
   intro h
   intro x hx
   Hint (hidden := true) "Aの任意の要素は和集合にも属します。所属を表す論理和の左側を `left` で示しましょう。"
-  have hu : x ∈ A ∪ B
+  obtain hu : x ∈ A ∪ B
   left
   exact hx
   Hint (hidden := true) "和集合を仮定の等号でBに置き換えると、欲しい所属が得られます。"

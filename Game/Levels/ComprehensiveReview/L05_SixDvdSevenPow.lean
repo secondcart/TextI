@@ -5,6 +5,9 @@ set_option tactic.hygienic true
 /-- 任意の自然数 `n` について、整数 `7 ^ n - 1` は6の倍数です。 -/
 TheoremDoc six_dvd_seven_pow_sub_one as "7の累乗から1を引くと6の倍数"
 
+/-- `Eq.trans` は `a = b` と `b = c` をつないで `a = c` を示します。`refine Eq.trans (b := t) ?_ ?_` で途中式を指定できます。 -/
+TheoremDoc Eq.trans as "二つの等式をつなぐ"
+
 World "ComprehensiveReview"
 Level 5
 Title "7の累乗から1を引いた数は6の倍数"
@@ -28,23 +31,23 @@ Statement six_dvd_seven_pow_sub_one (n : ℕ) : (6 : ℤ) ∣ (7 : ℤ) ^ n - 1 
   rcases ih with ⟨k, hk⟩
   Hint (hidden := true) "次の段階では、`7 ^ ({n} + 1) - 1` を前の段階の式の7倍に6を足した形で表せます。`{hk}` を代入して6をくくり、残る整数を `refine` で選びましょう。"
   refine ⟨7 * k + 1, ?_⟩
-  Hint (hidden := true) "残った等式は `have` で途中の等式を示し、`rw` と `ring` で順に変形します。各タクティクを1行ずつ入力し、ゴールの変化を確認しましょう。
+  Hint (hidden := true) "残った等式は `Eq.trans` で途中式を指定し、二つの等式に分けます。第一のゴールでは累乗を展開し、第二のゴールでは帰納法の仮定から得た等式を代入します。各タクティクを1行ずつ入力しましょう。
 
 ```lean
-have hstep : (7 : ℤ) ^ ({n} + 1) - 1 = 7 * ((7 : ℤ) ^ {n} - 1) + 6
+refine Eq.trans (b := 7 * ((7 : ℤ) ^ {n} - 1) + 6) ?_ ?_
 rw [pow_succ]
 ring
-rw [hstep]
 rw [{hk}]
 ring
 ```"
-  have hstep : (7 : ℤ) ^ (n + 1) - 1 = 7 * ((7 : ℤ) ^ n - 1) + 6
+  refine Eq.trans (b := 7 * ((7 : ℤ) ^ n - 1) + 6) ?_ ?_
   rw [pow_succ]
   ring
-  rw [hstep]
   rw [hk]
   ring
 
+NewTheorem Eq.trans
+
 Conclusion "
-帰納法の仮定を倍数の定義に戻し、7^(n+1)−1=7(7^n−1)+6を利用して次の指数の証人を得ました。指数は0以上の自然数ですが、整除の証人と引き算は整数で扱っています。各タクティクで、累乗の性質、帰納法の仮定、式変形のどれを使ったか説明してみましょう。
+帰納法の仮定を倍数の定義に戻し、7^(n+1)−1=7(7^n−1)+6を利用して次の指数の証人を得ました。`Eq.trans` により二つの等式を別々に証明しました。指数は0以上の自然数ですが、整除の証人と引き算は整数で扱っています。各タクティクで、累乗の性質、帰納法の仮定、式変形のどれを使ったか説明してみましょう。
 "

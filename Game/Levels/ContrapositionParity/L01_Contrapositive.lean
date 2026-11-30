@@ -37,8 +37,8 @@ Statement (P Q : Prop) :
   intro hcontra hp
   Hint "ゴールは `{Q}` です。`by_contra hnq` を使うと、`hnq : ¬ {Q}` を仮定して `False` を示すゴールに変わります。"
   by_contra hnq
-  Hint "対偶から `¬ {P}` が得られることを、補助命題 `hnp` として証明しましょう。`have hnp : ¬ {P}` で始めます。"
-  have hnp : ¬ P
+  Hint "対偶から `¬ {P}` が得られることを、補助命題 `hnp` として証明しましょう。`obtain hnp : ¬ {P}` で始めます。"
+  obtain hnp : ¬ P
   apply hcontra
   exact hnq
   Hint "`{hnp} : ¬ {P}` を使うと矛盾 `False` を示すには `{P}` を示せばよくなります。"

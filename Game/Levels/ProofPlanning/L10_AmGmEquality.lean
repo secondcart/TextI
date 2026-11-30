@@ -24,12 +24,12 @@ Statement (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
   constructor
   intro hmean
   Hint (hidden := true) "平均が等しいことから、(√a−√b)²=a+b−2√(ab)=a+b−2((a+b)/2)=0 です。`nlinarith only` に平方根の平方、積の等式、平均の等号を渡すとこの計算を示せます。平方を同じ数どうしの積と見て、積が0になる条件を使いましょう。"
-  have hzero : (Real.sqrt a - Real.sqrt b) ^ 2 = 0
+  obtain hzero : (Real.sqrt a - Real.sqrt b) ^ 2 = 0
   nlinarith only [hsa, hsb, hmul, hmean]
-  have hprod : (Real.sqrt a - Real.sqrt b) * (Real.sqrt a - Real.sqrt b) = 0
+  obtain hprod : (Real.sqrt a - Real.sqrt b) * (Real.sqrt a - Real.sqrt b) = 0
   rw [← pow_two]
   exact hzero
-  have hdiff : Real.sqrt a - Real.sqrt b = 0
+  obtain hdiff : Real.sqrt a - Real.sqrt b = 0
   rcases mul_eq_zero.mp hprod with hleft | hright
   exact hleft
   exact hright
