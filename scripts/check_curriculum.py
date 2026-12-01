@@ -76,7 +76,8 @@ def main():
     print(f'OK {len(records)} registered levels; Statement/Introduction/Conclusion; no explicit sorry/admit in extracted model proofs')
     print('OK flat model proofs: no nested by/cdot/calc/case/combinators or indented tactic lines')
     assert not re.search(r'⟨\s*`linter\.oldObtain\s*,', (ROOT/'lakefile.lean').read_text()), 'do not pass a Mathlib-only option globally to non-Mathlib modules'
-    print('OK oldObtain: explicit level-scope option for flat auxiliary goals; no unconditional package option')
+    assert re.search(r'⟨\s*`weak\.linter\.oldObtain\s*,\s*false\s*⟩', (ROOT/'lakefile.lean').read_text()), 'missing conditional package option'
+    print('OK oldObtain: explicit level-scope option and conditional weak package option')
     print('NOT checked: Lean elaboration, theorem whitelist, runtime difficulty restrictions, clear status, UI')
     if args.export:
         args.export.parent.mkdir(parents=True,exist_ok=True)

@@ -36,3 +36,7 @@
 公式 Lean4Game の Typewriter で一手ずつゴールを観察できるようにする。`constructor`、`rcases`、`by_cases`、`induction` で複数のゴールが生じたら、先頭から順に証明する。`·` や `case ... =>` で枝を囲まない。補助命題は `obtain h : P` と宣言し、そのゴールを同じ深さのタクティクで証明する。証明済みの項を直接与える `have h : P := hp` は使用してよい。`calc` の途中式は `obtain`・`rw`・`ring` などの独立した操作で示す。`<;>` や `all_goals` でまとめて解く模範解答も避ける。
 
 導入文・ヒント・Conclusion・TacticDoc を実際の模範解答と揃え、通常の Lean で入れ子の記法を使えることとゲームの表示上の制約を区別して説明する。正しい別解を禁止するための新しい制限は加えない。`python3 scripts/check_curriculum.py` で静的検査し、公式 v4.36.0 でビルドと実機確認を行う。
+
+### 補助ゴールのリンター設定
+
+教育上の理由で `obtain h : P` を採用するレベルでは、import の後、Statement の前に `set_option linter.oldObtain false` を明示する。学習者の証明にも設定が引き継がれるようにする。Mathlib を読み込まないモジュールもあるため、パッケージの leanOptions に `linter.oldObtain` を無条件に指定しない。パッケージ設定には条件付きの `weak.linter.oldObtain` を使用する。他の既存設定は変更しない。ゴールがなくなるだけでなく、ゲームの正式なクリア判定を実機で確認する。
