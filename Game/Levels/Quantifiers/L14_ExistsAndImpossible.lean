@@ -1,7 +1,5 @@
 import Game.Doc.Quantifiers
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 World "Quantifiers"
 Level 14
@@ -12,7 +10,7 @@ Introduction "
 
 今回は**そのような実数が存在しない**ことを示します。第13問は `→` だったので前提が偽でも成り立ちましたが、今回は `∧` なので両方の条件が必要です。
 
-実数の2乗は常に0以上です。`sq_nonneg y` を使えば `0 ≤ y ^ 2` の証明が得られます。`obtain hsq : 0 ≤ y ^ 2` でその事実を補助命題にすれば、`linarith` で `y ^ 2 = -1` と矛盾することを示せます。
+実数の2乗は常に0以上です。`sq_nonneg y` を使えば `0 ≤ y ^ 2` の証明が得られます。`have hsq : 0 ≤ y ^ 2 := by exact sq_nonneg y` でその事実を補助命題にすれば、`linarith` で `y ^ 2 = -1` と矛盾することを示せます。
 "
 
 /-- 正で2乗が−1になる実数が存在しないことを示してください。 -/
@@ -20,9 +18,8 @@ Statement : ¬ (∃ y : ℝ, y > 0 ∧ y ^ 2 = -1) := by
   Hint (hidden := true) "存在を仮定し、その実数と二つの条件を取り出しましょう。平方は0以上です。"
   intro h
   rcases h with ⟨y, hy, hs⟩
-  Hint (hidden := true) "第1問で使った定理 `sq_nonneg {y}` から `0 ≤ {y} ^ 2` を得られます。補助命題 `hsq` として証明しましょう。"
-  obtain hsq : 0 ≤ y ^ 2
-  exact sq_nonneg y
+  Hint (hidden := true) "第1問で使った定理 `sq_nonneg {y}` から `0 ≤ {y} ^ 2` を得られます。補助命題 `hsq` として証明しましょう。補助命題は証明と一緒に入力します。`have hsq : 0 ≤ {y} ^ 2 := by exact sq_nonneg {y}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hsq : 0 ≤ y ^ 2 := by exact sq_nonneg y
   Hint (hidden := true) "`{hsq} : 0 ≤ {y} ^ 2` と `{hs} : {y} ^ 2 = -1` は両立しません。`linarith` で矛盾を示しましょう。"
   linarith
 

@@ -1,8 +1,6 @@
 import Game.Doc.ProofPlanning
 import Game.Levels.ProofPlanning.L04_SqrtMulFromUniqueness
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 World "ProofPlanning"
 Level 11
@@ -26,16 +24,10 @@ Statement (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
   have hmul : Real.sqrt (a * b) = Real.sqrt a * Real.sqrt b := sqrt_mul_of_nonneg_custom a b (le_of_lt ha) (le_of_lt hb)
   constructor
   intro hmean
-  Hint (hidden := true) "平均が等しいことから、(√a−√b)²=a+b−2√(ab)=a+b−2((a+b)/2)=0 です。`nlinarith only` に平方根の平方、積の等式、平均の等号を渡すとこの計算を示せます。平方を同じ数どうしの積と見て、積が0になる条件を使いましょう。"
-  obtain hzero : (Real.sqrt a - Real.sqrt b) ^ 2 = 0
-  nlinarith only [hsa, hsb, hmul, hmean]
-  obtain hprod : (Real.sqrt a - Real.sqrt b) * (Real.sqrt a - Real.sqrt b) = 0
-  rw [← pow_two]
-  exact hzero
-  obtain hdiff : Real.sqrt a - Real.sqrt b = 0
-  rcases mul_eq_zero.mp hprod with hleft | hright
-  exact hleft
-  exact hright
+  Hint (hidden := true) "平均が等しいことから、(√a−√b)²=a+b−2√(ab)=a+b−2((a+b)/2)=0 です。`nlinarith only` に平方根の平方、積の等式、平均の等号を渡すとこの計算を示せます。平方を同じ数どうしの積と見て、積が0になる条件を使いましょう。補助命題は証明と一緒に入力します。`have hzero : (Real.sqrt a - Real.sqrt b) ^ 2 = 0 := by nlinarith only [hsa, hsb, hmul, hmean]` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hzero : (Real.sqrt a - Real.sqrt b) ^ 2 = 0 := by nlinarith only [hsa, hsb, hmul, hmean]
+  have hprod : (Real.sqrt a - Real.sqrt b) * (Real.sqrt a - Real.sqrt b) = 0 := by rw [← pow_two]; exact hzero
+  have hdiff : Real.sqrt a - Real.sqrt b = 0 := by rcases mul_eq_zero.mp hprod with hleft | hright; exact hleft; exact hright
   have hsqrt : Real.sqrt a = Real.sqrt b := sub_eq_zero.mp hdiff
   rw [hsqrt] at hsa
   linarith only [hsa, hsb]

@@ -1,7 +1,5 @@
 import Game.Doc.Quantifiers
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 World "Quantifiers"
 Level 6
@@ -15,7 +13,7 @@ Introduction "
 
 証明方針は、そのような `y` が存在すると仮定し、**その `y` 自身より大きい `y + 1`** を反例として選ぶことです。仮定の『すべての実数』には `y + 1` も含まれるため、`y + 1 ≤ y` が導かれ、矛盾します。
 
-`obtain hbad : y + 1 ≤ y` は、証明の途中で補助的な命題を立てる書き方です。今回は `apply hy` を使い、`hy : ∀ x : ℝ, x ≤ y` を `x = y + 1` に適用します。これなら、証明をタクティクだけで進められます。
+`have hbad : y + 1 ≤ y := by apply hy` は、証明の途中で補助的な命題を証明する書き方です。今回は `apply hy` を使い、`hy : ∀ x : ℝ, x ≤ y` を `x = y + 1` に適用します。これなら、証明をタクティクだけで進められます。
 "
 
 /-- すべての実数がその数以下になるような最大の実数は存在しないと示してください。 -/
@@ -24,9 +22,8 @@ Statement : ¬ (∃ y : ℝ, ∀ x : ℝ, x ≤ y) := by
   intro h
   Hint "存在を表す仮定 `{h}` から、`rcases {h} with ⟨y, hy⟩` で実数 `y` と、その性質 `hy` を取り出しましょう。"
   rcases h with ⟨y, hy⟩
-  Hint "`{hy}` はすべての実数に対する主張です。`obtain hbad : {y} + 1 ≤ {y}` で補助命題を立て、次の手で `apply {hy}` を使いましょう。これにより、`x = {y} + 1` の場合が選ばれます。"
-  obtain hbad : y + 1 ≤ y
-  apply hy
+  Hint "`{hy}` はすべての実数に対する主張です。補助命題は証明と一緒に入力します。`have hbad : {y} + 1 ≤ {y} := by apply {hy}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hbad : y + 1 ≤ y := by apply hy
   Hint "仮定 `{hbad}` では、`{y}` に1を足した数が、もとの数以下であることになっています。`linarith` で矛盾を示しましょう。"
   linarith
 
@@ -34,5 +31,5 @@ Conclusion "
 ### 紙に書く証明
 > ある実数 `y` が最大であると仮定する。`y + 1` も実数なので、仮定によれば `y + 1 ≤ y` である。しかし1を足すと値は大きくなる。これは矛盾である。
 
-目的は、すべての実数以上となる最大の実数が存在しないと示すことです。方針はその存在を仮定し、得られた全称命題を `y + 1` に適用することです。`obtain ...` は補助命題を先にゴールにする書き方であり、`apply hy` はその補助命題を得るために全称命題を使う操作です。最後に `linarith` で矛盾を確かめました。
+目的は、すべての実数以上となる最大の実数が存在しないと示すことです。方針はその存在を仮定し、得られた全称命題を `y + 1` に適用することです。`have hbad : y + 1 ≤ y := by apply hy` は、全称命題を使って補助命題を証明し、その証明に名前を付ける操作です。最後に `linarith` で矛盾を確かめました。
 "

@@ -1,7 +1,5 @@
 import Game.Doc.ParityInequalitiesSets
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 /-- 二つの実数の和の2乗は、それぞれの2乗の和の2倍以下です。 -/
 TheoremDoc square_sum_ineq as "和の2乗と2乗の和の不等式"
@@ -15,7 +13,7 @@ Introduction "
 `(x + y) ^ 2 ≤ 2 * (x ^ 2 + y ^ 2)` を示すには、右辺から左辺を引いた値が0以上だと分かれば十分です。差を展開すると `x ^ 2 - 2 * x * y + y ^ 2` になり、これは `(x - y) ^ 2` の展開と一致します。
 
 ### 書く段階
-見つけた等式を `obtain` で明記し、平方の非負性と結び付けます。考える段階では、ゴールからさかのぼって使えそうな式を探せますが、完成した証明では「平方が0以上」という既知の事実から、示したい不等式が従うことを確認します。
+見つけた等式を `have` で明記し、平方の非負性と結び付けます。考える段階では、ゴールからさかのぼって使えそうな式を探せますが、完成した証明では「平方が0以上」という既知の事実から、示したい不等式が従うことを確認します。
 
 なお、式を2乗して得た等式・不等式から、元の式について同じ結論が従うとは限りません。証明で使う推論の向きにも注意しましょう。
 
@@ -26,9 +24,8 @@ Introduction "
 /-- 実数 `x` と `y` について、和の2乗がそれぞれの2乗の和の2倍以下であることを示してください。 -/
 Statement square_sum_ineq (x y : ℝ) :
     (x + y) ^ 2 ≤ 2 * (x ^ 2 + y ^ 2) := by
-  Hint "右辺と左辺の差がどんな平方になるかを `obtain hid : 2 * ({x} ^ 2 + {y} ^ 2) - ({x} + {y}) ^ 2 = ({x} - {y}) ^ 2`、続いて `ring` で確かめます。`ring` は等式の両辺が同じ式に展開されることを確認します。"
-  obtain hid : 2 * (x ^ 2 + y ^ 2) - (x + y) ^ 2 = (x - y) ^ 2
-  ring
+  Hint "補助命題は証明と一緒に入力します。`have hid : 2 * ({x} ^ 2 + {y} ^ 2) - ({x} + {y}) ^ 2 = ({x} - {y}) ^ 2 := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hid : 2 * (x ^ 2 + y ^ 2) - (x + y) ^ 2 = (x - y) ^ 2 := by ring
   Hint "`sq_nonneg ({x} - {y})` が平方の非負性を示します。等式 `{hid}` とこの性質から `linarith only [{hid}, sq_nonneg ({x} - {y})]` で結論を得ましょう。"
   linarith only [hid, sq_nonneg (x - y)]
 

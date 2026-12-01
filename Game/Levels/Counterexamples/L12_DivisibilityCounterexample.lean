@@ -1,7 +1,5 @@
 import Game.Doc.Counterexamples
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 World "Counterexamples"
 Level 12
@@ -18,12 +16,9 @@ Introduction "
 Statement :
     ¬ (∀ a b c : ℕ, a ∣ b * c → a ∣ b ∨ a ∣ c) := by
   intro h
-  Hint (hidden := true) "小さい合成数を二つの因子の積に分けてみましょう。各因子が積より小さいとき、その積で各因子を割り切れるでしょうか。"
-  obtain hbc : 6 ∣ (2 : ℕ) * 3
-  norm_num
-  obtain hbad : (6 : ℕ) ∣ 2 ∨ (6 : ℕ) ∣ 3
-  apply h
-  exact hbc
+  Hint (hidden := true) "小さい合成数を二つの因子の積に分けてみましょう。各因子が積より小さいとき、その積で各因子を割り切れるでしょうか。補助命題は証明と一緒に入力します。`have hbc : 6 ∣ (2 : ℕ) * 3 := by norm_num` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hbc : 6 ∣ (2 : ℕ) * 3 := by norm_num
+  have hbad : (6 : ℕ) ∣ 2 ∨ (6 : ℕ) ∣ 3 := by apply h; exact hbc
   Hint (hidden := true) "仮定 `hbad` にある二つの割り切りは、具体的な値を使った命題です。それぞれを計算で確かめましょう。"
   norm_num at hbad
 

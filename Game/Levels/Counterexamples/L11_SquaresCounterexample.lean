@@ -1,7 +1,5 @@
 import Game.Doc.Counterexamples
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 World "Counterexamples"
 Level 11
@@ -18,12 +16,9 @@ Introduction "
 Statement :
     ¬ (∀ x y : ℝ, x ^ 2 = y ^ 2 → x = y) := by
   intro h
-  Hint (hidden := true) "正の数と負の数で、0から同じ距離にあるものを考えてみましょう。まず両者の2乗が等しいことを `obtain hsq` で示し、続いて仮定 `h` に適用します。"
-  obtain hsq : (1 : ℝ) ^ 2 = (-1 : ℝ) ^ 2
-  norm_num
-  obtain heq : (1 : ℝ) = -1
-  apply h
-  exact hsq
+  Hint (hidden := true) "正の数と負の数で、0から同じ距離にあるものを考えてみましょう。補助命題は証明と一緒に入力します。`have hsq : (1 : ℝ) ^ 2 = (-1 : ℝ) ^ 2 := by norm_num` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hsq : (1 : ℝ) ^ 2 = (-1 : ℝ) ^ 2 := by norm_num
+  have heq : (1 : ℝ) = -1 := by apply h; exact hsq
   Hint (hidden := true) "`heq` の両辺は具体的な値です。その等式が成り立つかを計算で確かめられます。"
   norm_num at heq
 

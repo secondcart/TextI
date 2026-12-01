@@ -3,8 +3,6 @@ import Game.Levels.ContrapositionParity.L03_NotEvenIsOdd
 import Game.Levels.ContrapositionParity.L04_OddNotEven
 import Game.Levels.Even
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 /-- 二つの整数の積が奇数なら、両方の因子も奇数です。 -/
 TheoremDoc odd_of_odd_mul_custom as "奇数の積の因子はどちらも奇数"
@@ -17,7 +15,7 @@ Introduction "
 ### 二つの整数を一つずつ調べる
 積 `a * b` が奇数だと仮定します。示すことは、`a` が奇数であることと `b` が奇数であることの両方です。結論の `∧` は、この二つを同時に求めています。
 
-まず、第4問で示した `odd_not_even_custom` を使うと、積 `a * b` が**偶数ではない**ことが分かります。この事実は `a` と `b` の両方を調べるときに使えるので、`obtain` で先に証明しておきましょう。
+まず、第4問で示した `odd_not_even_custom` を使うと、積 `a * b` が**偶数ではない**ことが分かります。この事実は `a` と `b` の両方を調べるときに使えるので、`have ... := by ...` で先に証明しておきましょう。
 
 次に `constructor` で二つのゴールに分けます。第3問の `not_even_is_odd` を使えば、それぞれが奇数であることを示すために、**偶数だと仮定すると矛盾する**ことを示せば十分です。
 
@@ -29,10 +27,8 @@ Introduction "
 Statement odd_of_odd_mul_custom (a b : ℤ) :
     IsOdd (a * b) → (IsOdd a ∧ IsOdd b) := by
   intro hab
-  Hint (hidden := true) "第4問の `odd_not_even_custom` を使い、積が偶数ではないことを `obtain hnot : ¬ IsEven (a * b)` で先に証明しましょう。その続けて `apply odd_not_even_custom` と `exact {hab}` を使います。"
-  obtain hnot : ¬ IsEven (a * b)
-  apply odd_not_even_custom
-  exact hab
+  Hint (hidden := true) "補助命題は証明と一緒に入力します。`have hnot : ¬ IsEven (a * b) := by apply odd_not_even_custom; exact {hab}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hnot : ¬ IsEven (a * b) := by apply odd_not_even_custom; exact hab
   Hint (hidden := true) "ゴールは `IsOdd a ∧ IsOdd b` です。`constructor` で、`a` と `b` の奇数性を別々に示しましょう。"
   constructor
   Hint (hidden := true) "まず `IsOdd a` を示します。第3問の `not_even_is_odd` を `apply` すると、『`a` は偶数ではない』というゴールに変わります。"
@@ -67,7 +63,7 @@ Conclusion "
 よって、`a` と `b` はどちらも奇数です。
 
 ### Lean の各操作の意味
-- `obtain hnot : ¬ IsEven (a * b)`：積が偶数ではないことを先に証明して、両方のゴールから利用できるようにします。
+- `have hnot : ¬ IsEven (a * b) := by apply odd_not_even_custom; exact hab`：積が偶数ではないことを先に証明して、両方のゴールから利用できるようにします。
 - `constructor`：`IsOdd a` と `IsOdd b` の二つのゴールに分けます。
 - `apply not_even_is_odd`：奇数性の証明を、偶数ではないことの証明に切り替えます。
 - `intro ha`・`intro hb`：それぞれの因子が偶数だと仮定します。

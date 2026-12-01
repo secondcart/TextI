@@ -1,8 +1,6 @@
 import Game.Doc.ProofPlanning
 import Game.Mathlib.ContradictionIrrationality
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 /-- 自然数の平方が5で割り切れるなら、もとの数も5で割り切れます。 -/
 TheoremDoc five_dvd_of_square_nat as "平方が5の倍数なら元の自然数も5の倍数"
@@ -21,28 +19,18 @@ Introduction "
 Statement five_dvd_of_square_nat (n : ℕ) (h : 5 ∣ n ^ 2) : 5 ∣ n := by
   Hint (hidden := true) "第2問を思い出しましょう。まず平方が5倍になることを表す整数（ここでは自然数）を取り出します。"
   rcases h with ⟨m, hm⟩
-  Hint (hidden := true) "商 n / 5 を証人に選び、余り0から4の五つの形を `omega` で示せます。"
-  obtain hc : ∃ k : ℕ, n = 5 * k ∨ n = 5 * k + 1 ∨ n = 5 * k + 2 ∨ n = 5 * k + 3 ∨ n = 5 * k + 4
-  use n / 5
-  omega
+  Hint (hidden := true) "商 n / 5 を証人に選び、余り0から4の五つの形を `omega` で示せます。補助命題は証明と一緒に入力します。`have hc : ∃ k : ℕ, n = 5 * k ∨ n = 5 * k + 1 ∨ n = 5 * k + 2 ∨ n = 5 * k + 3 ∨ n = 5 * k + 4 := by use n / 5; omega` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hc : ∃ k : ℕ, n = 5 * k ∨ n = 5 * k + 1 ∨ n = 5 * k + 2 ∨ n = 5 * k + 3 ∨ n = 5 * k + 4 := by use n / 5; omega
   rcases hc with ⟨k, h0 | h1 | h2 | h3 | h4⟩
   exact ⟨k, h0⟩
-  Hint (hidden := true) "余り1の場合は平方を5倍の式に1を足した形にします。`rw` と `ring` で等式を作り、`omega` で矛盾を示しましょう。"
-  obtain hr : n ^ 2 = 5 * (5 * k ^ 2 + 2 * k) + 1
-  rw [h1]
-  ring
+  Hint (hidden := true) "余り1の場合は平方を5倍の式に1を足した形にします。`rw` と `ring` で等式を作り、`omega` で矛盾を示しましょう。補助命題は証明と一緒に入力します。`have hr : n ^ 2 = 5 * (5 * k ^ 2 + 2 * k) + 1 := by rw [h1]; ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hr : n ^ 2 = 5 * (5 * k ^ 2 + 2 * k) + 1 := by rw [h1]; ring
   omega
-  obtain hr : n ^ 2 = 5 * (5 * k ^ 2 + 4 * k) + 4
-  rw [h2]
-  ring
+  have hr : n ^ 2 = 5 * (5 * k ^ 2 + 4 * k) + 4 := by rw [h2]; ring
   omega
-  obtain hr : n ^ 2 = 5 * (5 * k ^ 2 + 6 * k + 1) + 4
-  rw [h3]
-  ring
+  have hr : n ^ 2 = 5 * (5 * k ^ 2 + 6 * k + 1) + 4 := by rw [h3]; ring
   omega
-  obtain hr : n ^ 2 = 5 * (5 * k ^ 2 + 8 * k + 3) + 1
-  rw [h4]
-  ring
+  have hr : n ^ 2 = 5 * (5 * k ^ 2 + 8 * k + 3) + 1 := by rw [h4]; ring
   omega
 
 Conclusion "

@@ -2,8 +2,6 @@ import Game.Doc.ContradictionIrrationality
 import Game.Mathlib.Irrational
 import Mathlib.Tactic.FieldSimp
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 /-- `Real.sqrt x` は `x ≥ 0` のとき、2乗すると `x` になる非負の実数です。通常の実数の平方根は非負の入力で扱います。Lean では負の入力にも値を定め、`Real.sqrt x = 0` とします。 -/
 DefinitionDoc Real.sqrt as "実数の平方根"
@@ -43,13 +41,10 @@ Introduction "
 /-- `√d = p/q` と `q ≠ 0` を使って、自然数の等式 `p ^ 2 = d * q ^ 2` を示してください。 -/
 Statement nat_square_of_sqrt_eq_div (d p q : ℕ) (hq : q ≠ 0)
     (h : Real.sqrt (d : ℝ) = (p : ℝ) / (q : ℝ)) : p ^ 2 = d * q ^ 2 := by
-  Hint "分母 `{q}` が0でないことを、実数の型で用意します。`obtain hqR : ({q} : ℝ) ≠ 0`、続いて `exact_mod_cast {hq}` と入力しましょう。"
-  obtain hqR : (q : ℝ) ≠ 0
-  exact_mod_cast hq
-  Hint "自然数 `{d}` は0以上なので、`Real.sq_sqrt` が使えます。`obtain hsq : (Real.sqrt ({d} : ℝ)) ^ 2 = ({d} : ℝ)` として、次の手で `apply Real.sq_sqrt`、続いて `positivity` を使いましょう。"
-  obtain hsq : (Real.sqrt (d : ℝ)) ^ 2 = (d : ℝ)
-  apply Real.sq_sqrt
-  positivity
+  Hint "分母 `{q}` が0でないことを、実数の型で用意します。補助命題は証明と一緒に入力します。`have hqR : ({q} : ℝ) ≠ 0 := by exact_mod_cast {hq}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hqR : (q : ℝ) ≠ 0 := by exact_mod_cast hq
+  Hint "自然数 `{d}` は0以上なので、`Real.sq_sqrt` が使えます。補助命題は証明と一緒に入力します。`have hsq : (Real.sqrt ({d} : ℝ)) ^ 2 = ({d} : ℝ) := by apply Real.sq_sqrt; positivity` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hsq : (Real.sqrt (d : ℝ)) ^ 2 = (d : ℝ) := by apply Real.sq_sqrt; positivity
   Hint "`rw [{h}, div_pow] at {hsq}` で、平方根を分数に置き換え、分子と分母それぞれを2乗しましょう。"
   rw [h, div_pow] at hsq
   Hint "`field_simp [{hqR}] at {hsq}` で、分母が0でないことを使って分母を払いましょう。"

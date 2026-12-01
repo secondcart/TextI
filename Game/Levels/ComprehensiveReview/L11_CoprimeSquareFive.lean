@@ -1,7 +1,5 @@
 import Game.Levels.ComprehensiveReview.L10_FiveDvdSquare
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 /-- 互いに素な自然数 `p` と `q` は `p ^ 2 = 5 * q ^ 2` を満たせません。 -/
 TheoremDoc coprime_square_five_ne as "互いに素な二数について平方の比は5にならない"
@@ -22,17 +20,14 @@ Statement coprime_square_five_ne (p q : ℕ) (hcop : Nat.Coprime p q) :
   have hp2 : 5 ∣ p ^ 2 := ⟨q ^ 2, h⟩
   have hp : 5 ∣ p := five_dvd_of_square_nat p hp2
   obtain ⟨k, rfl⟩ := hp
-  Hint (hidden := true) "`obtain ⟨k, rfl⟩ := hp` によって p が 5*k に置き換わり、仮定 h と hcop も更新されています。平方を展開し、q の平方が5の倍数になる等式を作りましょう。"
-  obtain hid : (5 * k) ^ 2 = 5 * (5 * k ^ 2)
-  ring
-  obtain hqeq : q ^ 2 = 5 * k ^ 2
-  linarith only [h, hid]
+  Hint (hidden := true) "補助命題は証明と一緒に入力します。`have hid : (5 * k) ^ 2 = 5 * (5 * k ^ 2) := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hid : (5 * k) ^ 2 = 5 * (5 * k ^ 2) := by ring
+  have hqeq : q ^ 2 = 5 * k ^ 2 := by linarith only [h, hid]
   have hq2 : 5 ∣ q ^ 2 := ⟨k ^ 2, hqeq⟩
   have hq : 5 ∣ q := five_dvd_of_square_nat q hq2
   Hint (hidden := true) "5は両方の数を割り切ります。二つの数の最大公約数について何が言えるでしょうか。"
   have hgcd : 5 ∣ Nat.gcd (5 * k) q := Nat.dvd_gcd ⟨k, rfl⟩ hq
-  obtain hgcd_one : Nat.gcd (5 * k) q = 1
-  exact hcop
+  have hgcd_one : Nat.gcd (5 * k) q = 1 := by exact hcop
   rw [hgcd_one] at hgcd
   norm_num at hgcd
 

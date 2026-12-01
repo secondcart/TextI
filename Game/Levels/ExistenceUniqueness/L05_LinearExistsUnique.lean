@@ -1,7 +1,5 @@
 import Game.Doc.EquivalenceSets
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 /-- `a ≠ 0` のとき、実数の方程式 `a * x + b = 0` の解はただ一つです。 -/
 TheoremDoc linear_exists_unique as "一次方程式の解の存在と一意性"
@@ -27,17 +25,14 @@ Introduction "
 Statement linear_exists_unique
     (a b : ℝ) (ha : a ≠ 0) :
     ∃! x : ℝ, a * x + b = 0 := by
-  Hint (hidden := true) "解の候補は `-b / a` です。候補が実際に方程式を満たすことを `obtain hx : ...` で確かめましょう。`field_simp [ha]` は分母 `a` を払い、その後 `ring` で整理できます。"
-  obtain hx : a * (-b / a) + b = 0
-  field_simp [ha]
-  ring
+  Hint (hidden := true) "解の候補は `-b / a` です。補助命題は証明と一緒に入力します。`have hx : a * (-b / a) + b = 0 := by field_simp [ha]; ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hx : a * (-b / a) + b = 0 := by field_simp [ha]; ring
   Hint (hidden := true) "前問と同様、`refine ⟨-b / a, hx, ?_⟩` で存在を示し、一意性を残しましょう。"
   refine ⟨-b / a, hx, ?_⟩
   Hint (hidden := true) "`intro y hy` で任意の解 `y` と方程式を満たすという仮定を受け取ります。"
   intro y hy
-  Hint (hidden := true) "`hy` と `hx` の両辺には同じ `b` が足されています。これらから `a * y = a * (-b / a)` を `linarith` で示しましょう。"
-  obtain hmul : a * y = a * (-b / a)
-  linarith only [hy, hx]
+  Hint (hidden := true) "`hy` と `hx` の両辺には同じ `b` が足されています。これらから `a * y = a * (-b / a)` を `linarith` で示しましょう。補助命題は証明と一緒に入力します。`have hmul : a * y = a * (-b / a) := by linarith only [hy, hx]` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hmul : a * y = a * (-b / a) := by linarith only [hy, hx]
   Hint (hidden := true) "`a ≠ 0` なので共通の因子を消せます。`apply mul_left_cancel₀ ha` を行うと、残るゴールは `hmul` と同じ等式になります。"
   apply mul_left_cancel₀ ha
   exact hmul

@@ -1,8 +1,6 @@
 import Game.Doc.ProofPlanning
 import Game.Levels.ProofPlanning.L04_SqrtMulFromUniqueness
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 /-- 二つの正の実数の相乗平均は、相加平均以下です。 -/
 TheoremDoc am_gm_two as "二つの正の実数の相加平均と相乗平均"
@@ -17,7 +15,7 @@ Introduction "
 
 第3問と第4問で使った平方根の定理を思い出し、必要な途中の等式を `have` で準備しましょう。方針が立たなければヒントを開きます。最後に自動化を使う場合も、何と何を組み合わせるのかを説明できるようにしましょう。
 
-Typewriter では `obtain h : P` で補助ゴールを作り、その後の証明を同じ字下げで進めます。各タクティクを1行ずつ入力し、ゴールの変化を確認しましょう。
+Typewriter では短い補助命題を `have h : P := by タクティク` と1行で証明します。補助命題が増えることを確認し、途中式は必要に応じて別々の事実として用意しましょう。
 "
 
 /-- 正の実数 `a` と `b` について、相乗平均が相加平均以下であることを示してください。 -/
@@ -33,20 +31,10 @@ Statement am_gm_two
   have hmul : Real.sqrt (a * b) = Real.sqrt a * Real.sqrt b := sqrt_mul_of_nonneg_custom a b (le_of_lt ha) (le_of_lt hb)
   Hint (hidden := true) "平方根の差を2乗すると0以上です。`have hsq : 0 ≤ (Real.sqrt {a} - Real.sqrt {b}) ^ 2 := sq_nonneg _` と書きましょう。`_` は、直前に指定した命題の形から Lean が補います。"
   have hsq : 0 ≤ (Real.sqrt a - Real.sqrt b) ^ 2 := sq_nonneg _
-  Hint (hidden := true) "平方根の差の2乗を `ring` で展開し、`{hsa}`、`{hsb}` で平方根の平方を元の数に戻し、`← {hmul}` で平方根の積を積の平方根へ置き換えます。`hmul` の等式は積の平方根から平方根の積への向きなので、今回は逆向きに使います。次の操作を1行ずつ実行しましょう。
-
-```lean
-obtain hidentity : (Real.sqrt {a} - Real.sqrt {b}) ^ 2 = {a} + {b} - 2 * Real.sqrt ({a} * {b})
-obtain hexpand : (Real.sqrt {a} - Real.sqrt {b}) ^ 2 = (Real.sqrt {a}) ^ 2 + (Real.sqrt {b}) ^ 2 - 2 * (Real.sqrt {a} * Real.sqrt {b})
-ring
-rw [hexpand]
-rw [{hsa}, {hsb}, ← {hmul}]
-```"
-  obtain hidentity : (Real.sqrt a - Real.sqrt b) ^ 2 = a + b - 2 * Real.sqrt (a * b)
-  obtain hexpand : (Real.sqrt a - Real.sqrt b) ^ 2 = (Real.sqrt a) ^ 2 + (Real.sqrt b) ^ 2 - 2 * (Real.sqrt a * Real.sqrt b)
-  ring
-  rw [hexpand]
-  rw [hsa, hsb, ← hmul]
+  Hint (hidden := true) "補助命題は証明と一緒に入力します。`have hexpand : (Real.sqrt {a} - Real.sqrt {b}) ^ 2 = (Real.sqrt {a}) ^ 2 + (Real.sqrt {b}) ^ 2 - 2 * (Real.sqrt {a} * Real.sqrt {b}) := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hexpand : (Real.sqrt a - Real.sqrt b) ^ 2 = (Real.sqrt a) ^ 2 + (Real.sqrt b) ^ 2 - 2 * (Real.sqrt a * Real.sqrt b) := by ring
+  Hint (hidden := true) "補助命題は証明と一緒に入力します。`have hidentity : (Real.sqrt a - Real.sqrt b) ^ 2 = a + b - 2 * Real.sqrt (a * b) := by rw [hexpand]; rw [hsa, hsb, ← hmul]` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hidentity : (Real.sqrt a - Real.sqrt b) ^ 2 = a + b - 2 * Real.sqrt (a * b) := by rw [hexpand]; rw [hsa, hsb, ← hmul]
   Hint (hidden := true) "`{hsq}` は平方が非負であること、`{hidentity}` はその平方が二つの平均の差の2倍であることを表します。`linarith only [{hsq}, {hidentity}]` で結論を示しましょう。"
   linarith only [hsq, hidentity]
 

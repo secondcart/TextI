@@ -1,7 +1,5 @@
 import Game.Doc.ContrapositionParity
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 World "ContrapositionParity"
 Level 1
@@ -40,10 +38,8 @@ Statement (P Q : Prop) :
   intro hcontra hp
   Hint "ゴールは `{Q}` です。`by_contra hnq` を使うと、`hnq : ¬ {Q}` を仮定して `False` を示すゴールに変わります。"
   by_contra hnq
-  Hint "対偶から `¬ {P}` が得られることを、補助命題 `hnp` として証明しましょう。`obtain hnp : ¬ {P}` で始めます。"
-  obtain hnp : ¬ P
-  apply hcontra
-  exact hnq
+  Hint "対偶から `¬ {P}` が得られることを、補助命題 `hnp` として証明しましょう。補助命題は証明と一緒に入力します。`have hnp : ¬ {P} := by apply hcontra; exact hnq` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hnp : ¬ P := by apply hcontra; exact hnq
   Hint "`{hnp} : ¬ {P}` を使うと矛盾 `False` を示すには `{P}` を示せばよくなります。"
   apply hnp
   Hint "`{P}` は最初に仮定した `{hp}` で示せます。"

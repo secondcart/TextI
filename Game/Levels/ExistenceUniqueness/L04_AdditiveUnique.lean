@@ -1,7 +1,5 @@
 import Game.Doc.EquivalenceSets
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 World "ExistenceUniqueness"
 Level 4
@@ -24,9 +22,8 @@ Introduction "
 Statement (a : ℝ) :
     ∃! x : ℝ, x + a = 0 := by
   Hint (hidden := true) "数直線で `a` から0へ戻るには、どちら向きにどれだけ移動するでしょうか。その移動を、`a` に足す数で表してみましょう。"
-  Hint (hidden := true) "まず `-a + a = 0` を `ring` で確かめ、証明に `h` という名前を付けましょう。"
-  obtain h : -a + a = 0
-  ring
+  Hint (hidden := true) "まず `-a + a = 0` を `ring` で確かめ、証明に `h` という名前を付けましょう。補助命題は証明と一緒に入力します。`have h : -a + a = 0 := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have h : -a + a = 0 := by ring
   Hint "`refine ⟨-a, h, ?_⟩` で存在の部分を示し、残った一意性のゴールを考えましょう。"
   refine ⟨-a, h, ?_⟩
   Hint (hidden := true) "`intro y hy` で任意の別の解 `y` と `hy : y + a = 0` を導入します。"

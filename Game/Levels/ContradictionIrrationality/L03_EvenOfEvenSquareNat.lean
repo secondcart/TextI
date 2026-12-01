@@ -2,8 +2,6 @@ import Game.Doc.ContradictionIrrationality
 import Game.Levels.ContradictionIrrationality.L11_IsEvenIffDvd
 import Game.Levels.ContrapositionParity
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 /-- 自然数の2乗が2で割り切れるなら、もとの自然数も2で割り切れます。 -/
 TheoremDoc even_of_even_square_nat as "2乗が偶数ならもとの自然数も偶数"
@@ -37,21 +35,14 @@ Introduction "
 /-- `2 ∣ n ^ 2` から `2 ∣ n` を示してください。 -/
 Statement even_of_even_square_nat (n : ℕ)
     (h : 2 ∣ n ^ 2) : 2 ∣ n := by
-  Hint "最初の段階は自然数から整数への移動です。`obtain hZ : (2 : ℤ) ∣ ({n} : ℤ) ^ 2` の後で `exact_mod_cast {h}` と書きます。`(2 : ℤ)` と `({n} : ℤ)` は整数の型を明示しています。"
-  obtain hZ : (2 : ℤ) ∣ (n : ℤ) ^ 2
-  exact_mod_cast h
-  Hint "第5問の同値をゴールで使います。`obtain hsq : IsEven (({n} : ℤ) ^ 2)` として、次の手で `rw [isEven_iff_two_dvd]`、続いて `exact {hZ}` と書きます。"
-  obtain hsq : IsEven ((n : ℤ) ^ 2)
-  rw [isEven_iff_two_dvd]
-  exact hZ
-  Hint "第5回の定理 `even_of_even_square_custom` によって、整数の2乗が偶数なら整数そのものも偶数です。`obtain hn : IsEven ({n} : ℤ)` の後で `apply even_of_even_square_custom` と `exact {hsq}` を使います。"
-  obtain hn : IsEven (n : ℤ)
-  apply even_of_even_square_custom
-  exact hsq
-  Hint "今度は整数の偶数から整除に戻ります。`obtain hd : (2 : ℤ) ∣ ({n} : ℤ)` の後で `rw [← isEven_iff_two_dvd]`、`exact {hn}` と入力します。`←` は等価な書き換えを逆向きにする印です。"
-  obtain hd : (2 : ℤ) ∣ (n : ℤ)
-  rw [← isEven_iff_two_dvd]
-  exact hn
+  Hint "最初の段階は自然数から整数への移動です。補助命題は証明と一緒に入力します。`have hZ : (2 : ℤ) ∣ ({n} : ℤ) ^ 2 := by exact_mod_cast {h}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hZ : (2 : ℤ) ∣ (n : ℤ) ^ 2 := by exact_mod_cast h
+  Hint "第5問の同値をゴールで使います。補助命題は証明と一緒に入力します。`have hsq : IsEven (({n} : ℤ) ^ 2) := by rw [isEven_iff_two_dvd]; exact {hZ}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hsq : IsEven ((n : ℤ) ^ 2) := by rw [isEven_iff_two_dvd]; exact hZ
+  Hint "第5回の定理 `even_of_even_square_custom` によって、整数の2乗が偶数なら整数そのものも偶数です。補助命題は証明と一緒に入力します。`have hn : IsEven ({n} : ℤ) := by apply even_of_even_square_custom; exact {hsq}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hn : IsEven (n : ℤ) := by apply even_of_even_square_custom; exact hsq
+  Hint "今度は整数の偶数から整除に戻ります。補助命題は証明と一緒に入力します。`have hd : (2 : ℤ) ∣ ({n} : ℤ) := by rw [← isEven_iff_two_dvd]; exact {hn}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hd : (2 : ℤ) ∣ (n : ℤ) := by rw [← isEven_iff_two_dvd]; exact hn
   Hint "最後に、整数の整除を自然数の整除に戻します。`exact_mod_cast {hd}` と入力しましょう。"
   exact_mod_cast hd
 

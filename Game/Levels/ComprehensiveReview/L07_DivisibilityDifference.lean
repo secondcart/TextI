@@ -1,7 +1,5 @@
 import Game.Doc.ProofPlanning
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 World "ComprehensiveReview"
 Level 7
@@ -17,8 +15,7 @@ Statement (a b c : ℤ) (hb : a ∣ b) (hsum : a ∣ b + c) : a ∣ c := by
   rcases hb with ⟨k, hk⟩
   rcases hsum with ⟨l, hl⟩
   refine ⟨l - k, ?_⟩
-  obtain hdifference : c = (b + c) - b
-  ring
+  have hdifference : c = (b + c) - b := by ring
   rw [hdifference]
   rw [hl, hk]
   ring

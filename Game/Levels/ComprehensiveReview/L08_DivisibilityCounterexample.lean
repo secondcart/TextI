@@ -1,7 +1,5 @@
 import Game.Doc.ProofPlanning
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 World "ComprehensiveReview"
 Level 8
@@ -17,8 +15,7 @@ Introduction "
 Statement : ¬ (∀ a b c : ℕ, a ∣ b + c → a ∣ b ∨ a ∣ c) := by
   Hint (hidden := true) "同じ数を二つ足して、割る数のちょうど1倍になる例を考えましょう。"
   intro h
-  obtain hsum : (2 : ℕ) ∣ 1 + 1
-  norm_num
+  have hsum : (2 : ℕ) ∣ 1 + 1 := by norm_num
   have hbad := h 2 1 1 hsum
   norm_num at hbad
 

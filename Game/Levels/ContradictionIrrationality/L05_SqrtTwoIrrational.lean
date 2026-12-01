@@ -1,8 +1,6 @@
 import Game.Levels.ContradictionIrrationality.L04_CoprimeSquareNe
 import Game.Levels.ContradictionIrrationality.L12_SqrtFractionSquare
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 /-- `Irrational x` は、実数 `x` が有理数として表せないという命題です。 -/
 DefinitionDoc Irrational as "無理数であること"
@@ -65,25 +63,16 @@ Introduction "
 Statement irrational_sqrt_two_custom : Irrational (Real.sqrt 2) := by
   Hint "`by_contra h` で、`√2` が無理数でないと仮定しましょう。"
   by_contra h
-  Hint "`Real.sqrt_nonneg` を使い、`√2 ≥ 0` を補助命題 `hnonneg` として示します。"
-  obtain hnonneg : 0 ≤ Real.sqrt 2
-  apply Real.sqrt_nonneg
-  Hint "Introductionで紹介した `nonnegative_rational_as_coprime_fraction` を使います。この定理に必要なのは、`√2` が0以上であること（`hnonneg`）と、無理数ではないこと（`{h}`）です。まず `obtain hfrac : ∃ p q : ℕ, q ≠ 0 ∧ Nat.Coprime p q ∧ Real.sqrt 2 = (p : ℝ) / (q : ℝ)` と置き、`apply nonnegative_rational_as_coprime_fraction` の後で2つの前提を示しましょう。"
-  obtain hfrac : ∃ p q : ℕ, q ≠ 0 ∧ Nat.Coprime p q ∧ Real.sqrt 2 = (p : ℝ) / (q : ℝ)
-  apply nonnegative_rational_as_coprime_fraction
-  exact hnonneg
-  exact h
+  Hint "`Real.sqrt_nonneg` を使い、`√2 ≥ 0` を補助命題 `hnonneg` として示します。補助命題は証明と一緒に入力します。`have hnonneg : 0 ≤ Real.sqrt 2 := by apply Real.sqrt_nonneg` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hnonneg : 0 ≤ Real.sqrt 2 := by apply Real.sqrt_nonneg
+  Hint "Introductionで紹介した `nonnegative_rational_as_coprime_fraction` を使います。この定理に必要なのは、`√2` が0以上であること（`hnonneg`）と、無理数ではないこと（`{h}`）です。補助命題は証明と一緒に入力します。`have hfrac : ∃ p q : ℕ, q ≠ 0 ∧ Nat.Coprime p q ∧ Real.sqrt 2 = (p : ℝ) / (q : ℝ) := by apply nonnegative_rational_as_coprime_fraction; exact hnonneg; exact {h}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hfrac : ∃ p q : ℕ, q ≠ 0 ∧ Nat.Coprime p q ∧ Real.sqrt 2 = (p : ℝ) / (q : ℝ) := by apply nonnegative_rational_as_coprime_fraction; exact hnonneg; exact h
   Hint "`rcases {hfrac} with ⟨p, q, hq, hcop, heq⟩` で、分子・分母と3つの条件を取り出します。"
   rcases hfrac with ⟨p, q, hq, hcop, heq⟩
-  Hint "第8問の定理で平方根を含む等式を自然数の等式に変えます。`obtain hsq : {p} ^ 2 = 2 * {q} ^ 2` の後で `apply nat_square_of_sqrt_eq_div`、`exact {hq}`、`exact {heq}` を使いましょう。"
-  obtain hsq : p ^ 2 = 2 * q ^ 2
-  apply nat_square_of_sqrt_eq_div
-  exact hq
-  exact heq
-  Hint "第7問は、互いに素な `{p}`、`{q}` がこの等式を満たすことはないと示しました。`obtain hbad : {p} ^ 2 ≠ 2 * {q} ^ 2` の後で `apply coprime_square_ne` と `exact {hcop}` を使い、最後に `apply hbad`、`exact {hsq}` で矛盾を示しましょう。"
-  obtain hbad : p ^ 2 ≠ 2 * q ^ 2
-  apply coprime_square_ne
-  exact hcop
+  Hint "第8問の定理で平方根を含む等式を自然数の等式に変えます。補助命題は証明と一緒に入力します。`have hsq : {p} ^ 2 = 2 * {q} ^ 2 := by apply nat_square_of_sqrt_eq_div; exact {hq}; exact {heq}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hsq : p ^ 2 = 2 * q ^ 2 := by apply nat_square_of_sqrt_eq_div; exact hq; exact heq
+  Hint "第7問は、互いに素な `{p}`、`{q}` がこの等式を満たすことはないと示しました。補助命題は証明と一緒に入力します。`have hbad : {p} ^ 2 ≠ 2 * {q} ^ 2 := by apply coprime_square_ne; exact {hcop}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hbad : p ^ 2 ≠ 2 * q ^ 2 := by apply coprime_square_ne; exact hcop
   apply hbad
   exact hsq
 

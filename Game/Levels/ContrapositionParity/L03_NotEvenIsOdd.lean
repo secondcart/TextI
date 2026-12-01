@@ -1,7 +1,5 @@
 import Game.Doc.ContrapositionParity
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 /-- 偶数でない整数は奇数です。 -/
 TheoremDoc not_even_is_odd as "偶数でない整数は奇数"
@@ -13,7 +11,7 @@ Title "偶数でない整数は奇数"
 Introduction "
 整数 `n` が偶数でないという仮定 `hn : ¬ IsEven n` から、`n` が奇数だと示します。第4回で使った `Int.even_or_odd' n` によって、`n = 2 * k` の場合と `n = 2 * k + 1` の場合に分けられます。
 
-偶数の場合には、偶数だという証明と、偶数でないという仮定が同時にあります。`obtain` で「偶数である」を明示的に示したあと、既習の `contradiction` で矛盾を見つけましょう。奇数の場合は、定義を開き、得られた整数を `use` で指定します。この問題では `use k` の後、すでにある等式の仮定によって残りのゴールも自動で閉じられます。
+偶数の場合には、偶数だという証明と、偶数でないという仮定が同時にあります。`have ... := by ...` で「偶数である」を明示的に示したあと、既習の `contradiction` で矛盾を見つけましょう。奇数の場合は、定義を開き、得られた整数を `use` で指定します。この問題では `use k` の後、すでにある等式の仮定によって残りのゴールも自動で閉じられます。
 "
 
 /-- 整数 `n` が偶数でないという仮定から、`n` が奇数であることを示してください。 -/
@@ -23,10 +21,8 @@ Statement not_even_is_odd (n : ℤ)
   rcases Int.even_or_odd' n with ⟨k, hk⟩
   Hint "`rcases {hk} with heven | hodd` で、二つの式の場合に分けましょう。"
   rcases hk with heven | hodd
-  Hint "最初は `{heven}` により `n = 2 * {k}` が分かる場合です。`obtain he : IsEven n` として、まず偶数であることを示します。"
-  obtain he : IsEven n
-  unfold IsEven
-  use k
+  Hint "最初は `{heven}` により `n = 2 * {k}` が分かる場合です。補助命題は証明と一緒に入力します。`have he : IsEven n := by unfold IsEven; use {k}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have he : IsEven n := by unfold IsEven; use k
   Hint "いま `he : IsEven n` と `{hn} : ¬ IsEven n` がそろいました。`contradiction` で矛盾を確認しましょう。"
   contradiction
   Hint "次は奇数の形の場合です。`unfold IsOdd` で奇数の定義を開きましょう。"

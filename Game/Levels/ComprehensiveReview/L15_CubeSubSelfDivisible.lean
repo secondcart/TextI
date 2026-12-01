@@ -1,7 +1,5 @@
 import Game.Levels.ComprehensiveReview.L01_SquareAddSelfEven
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 /-- どの整数 `n` についても、`n ^ 3 - n` は6の倍数です。 -/
 TheoremDoc six_dvd_cube_sub_self as "整数の立方から元の数を引くと6の倍数"
@@ -14,35 +12,27 @@ Introduction "
 ### 立方と元の数の差
 任意の整数 `n` について、差 `n ^ 3 - n` が6の倍数であることを示します。まず式の形から、これまでに示した性質を使えそうか考えましょう。途中で別の性質が必要になったら、その性質を補題として先に示すこともできます。
 
-証明を組み立てる際は、まず2による整除、次に3による整除、最後に6による整除という三つの段階に分けられないか考えましょう。第9問で見たように、二つの整除性だけから積による整除性を無条件に結論づけることはできません。最後の段階も根拠を示す必要があります。
+証明を組み立てる際は、まず2による整除、次に3による整除、最後に6による整除という三つの段階に分けられないか考えましょう。第9問で見たように、二つの整除性だけから積による整除性を無条件に結論づけることはできません。最後の段階も根拠を示す必要があります。3による整除では、余り0、1、2の場合ごとに含意を補助定理として証明し、全称命題と含意への適用を組み合わせます。第2回10問目で学んだように、短い補助証明は `have ... := by ...` の1行で入力します。
 "
 
 /-- 任意の整数 `n` について、`n ^ 3 - n` が6の倍数であることを示してください。 -/
 Statement six_dvd_cube_sub_self (n : ℤ) : (6 : ℤ) ∣ n ^ 3 - n := by
-  Hint (hidden := true) "差を連続する三つの整数の積に分解できます。そのうち二つをまとめると、第1問で調べた平方と元の数の和が現れます。まず積が2の倍数になる理由を考えましょう。"
-  obtain htwo : (2 : ℤ) ∣ n ^ 3 - n
+  Hint (hidden := true) "まず第1問の定理から、n²+n が偶数であることの証人を `rcases square_add_self_even {n} with ⟨k, hk⟩` で取り出しましょう。"
   rcases square_add_self_even n with ⟨k, hk⟩
-  refine ⟨k * (n - 1), ?_⟩
-  obtain hfactor : n ^ 3 - n = (n ^ 2 + n) * (n - 1)
-  ring
-  rw [hfactor]
-  rw [hk]
-  ring
-  Hint (hidden := true) "続いて積が3の倍数であることを示しましょう。元の数を3で割った余りが0、1、2の場合に、連続する三つの整数のうちどれが3の倍数になるでしょうか。"
-  obtain hthree : (3 : ℤ) ∣ n ^ 3 - n
-  obtain hcases : ∃ k : ℤ, n = 3 * k ∨ n = 3 * k + 1 ∨ n = 3 * k + 2
-  use n / 3
-  omega
-  rcases hcases with ⟨k, h0 | h1 | h2⟩
-  refine ⟨k * (n ^ 2 - 1), ?_⟩
-  rw [h0]
-  ring
-  refine ⟨k * n * (n + 1), ?_⟩
-  rw [h1]
-  ring
-  refine ⟨(k + 1) * n * (n - 1), ?_⟩
-  rw [h2]
-  ring
+  Hint (hidden := true) "因数分解した等式を `have hfactor : {n} ^ 3 - {n} = ({n} ^ 2 + {n}) * ({n} - 1) := by ring` で用意しましょう。"
+  have hfactor : n ^ 3 - n = (n ^ 2 + n) * (n - 1) := by ring
+  Hint (hidden := true) "証人は `{k} * ({n} - 1)` です。`have htwo : (2 : ℤ) ∣ {n} ^ 3 - {n} := by refine ⟨{k} * ({n} - 1), ?_⟩; rw [{hfactor}]; rw [{hk}]; ring` と入力します。"
+  have htwo : (2 : ℤ) ∣ n ^ 3 - n := by refine ⟨k * (n - 1), ?_⟩; rw [hfactor]; rw [hk]; ring
+  Hint (hidden := true) "3で割った余りを三つの場合に分けるため、`have hcases : ∃ j : ℤ, {n} = 3 * j ∨ {n} = 3 * j + 1 ∨ {n} = 3 * j + 2 := by use {n} / 3; omega` と書きましょう。"
+  have hcases : ∃ j : ℤ, n = 3 * j ∨ n = 3 * j + 1 ∨ n = 3 * j + 2 := by use n / 3; omega
+  Hint (hidden := true) "まず余り0の場合の補助定理を用意します。`have hrem0 : ∀ j : ℤ, {n} = 3 * j → (3 : ℤ) ∣ {n} ^ 3 - {n} := by intro j hj; refine ⟨j * ({n} ^ 2 - 1), ?_⟩; rw [hj]; ring` と書きましょう。"
+  have hrem0 : ∀ j : ℤ, n = 3 * j → (3 : ℤ) ∣ n ^ 3 - n := by intro j hj; refine ⟨j * (n ^ 2 - 1), ?_⟩; rw [hj]; ring
+  Hint (hidden := true) "余り1の場合は n−1 が3の倍数です。`have hrem1 : ∀ j : ℤ, {n} = 3 * j + 1 → (3 : ℤ) ∣ {n} ^ 3 - {n} := by intro j hj; refine ⟨j * {n} * ({n} + 1), ?_⟩; rw [hj]; ring` と書きます。"
+  have hrem1 : ∀ j : ℤ, n = 3 * j + 1 → (3 : ℤ) ∣ n ^ 3 - n := by intro j hj; refine ⟨j * n * (n + 1), ?_⟩; rw [hj]; ring
+  Hint (hidden := true) "余り2の場合は n+1 が3の倍数です。`have hrem2 : ∀ j : ℤ, {n} = 3 * j + 2 → (3 : ℤ) ∣ {n} ^ 3 - {n} := by intro j hj; refine ⟨(j + 1) * {n} * ({n} - 1), ?_⟩; rw [hj]; ring` と書きます。"
+  have hrem2 : ∀ j : ℤ, n = 3 * j + 2 → (3 : ℤ) ∣ n ^ 3 - n := by intro j hj; refine ⟨(j + 1) * n * (n - 1), ?_⟩; rw [hj]; ring
+  Hint (hidden := true) "三つの補助定理を使って、3で割った余りがどの場合でも3の倍数と分かります。`have hthree : (3 : ℤ) ∣ {n} ^ 3 - {n} := by rcases {hcases} with ⟨j, h0 | h1 | h2⟩; exact {hrem0} j h0; exact {hrem1} j h1; exact {hrem2} j h2` と入力しましょう。"
+  have hthree : (3 : ℤ) ∣ n ^ 3 - n := by rcases hcases with ⟨j, h0 | h1 | h2⟩; exact hrem0 j h0; exact hrem1 j h1; exact hrem2 j h2
   Hint (hidden := true) "3の倍数だという証明から、3を掛ける整数を取り出します。その整数が偶数か奇数かで分け、奇数の場合は元の積が偶数だという事実と両立するか確かめましょう。"
   rcases hthree with ⟨q, hq⟩
   rcases Int.even_or_odd' q with ⟨r, heven | hodd⟩

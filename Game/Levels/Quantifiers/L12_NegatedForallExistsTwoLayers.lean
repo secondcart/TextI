@@ -1,7 +1,5 @@
 import Game.Doc.Quantifiers
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 World "Quantifiers"
 Level 12
@@ -21,13 +19,11 @@ Statement (R : ℝ → ℝ → Prop) :
   Hint (hidden := true) "まず左の存在命題と、右を否定するための全称命題をそれぞれ仮定し、`rcases` で反例となる `x` を取り出しましょう。"
   intro h hall
   rcases h with ⟨x, hx⟩
-  Hint (hidden := true) "`obtain he : ∃ y, R {x} y` を置き、`apply {hall}` で `x` に対する存在命題を導きましょう。"
-  obtain he : ∃ y, R x y
-  apply hall
+  Hint (hidden := true) "補助命題は証明と一緒に入力します。`have he : ∃ y, R {x} y := by apply {hall}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have he : ∃ y, R x y := by apply hall
   rcases he with ⟨y, hy⟩
-  Hint (hidden := true) "`{hx}` はすべての `y` について `¬ R {x} y` です。`obtain hnot : ¬ R {x} {y}` と置き、`apply {hx}` で証明しましょう。"
-  obtain hnot : ¬ R x y
-  apply hx
+  Hint (hidden := true) "`{hx}` はすべての `y` について `¬ R {x} y` です。補助命題は証明と一緒に入力します。`have hnot : ¬ R {x} {y} := by apply {hx}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hnot : ¬ R x y := by apply hx
   Hint (hidden := true) "`{hnot}` と `{hy}` は矛盾します。`apply {hnot}` の後、`exact {hy}` で証明を閉じましょう。"
   apply hnot
   exact hy

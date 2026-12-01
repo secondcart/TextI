@@ -1,7 +1,5 @@
 import Game.Doc.EquivalenceSets
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 World "ExistenceUniqueness"
 Level 9
@@ -18,9 +16,7 @@ Statement : ∃! x : ℝ, x ^ 2 = 0 := by
   norm_num
   intro y hy
   rw [pow_two] at hy
-  obtain hor : y = 0 ∨ y = 0
-  apply mul_eq_zero.mp
-  exact hy
+  have hor : y = 0 ∨ y = 0 := by apply mul_eq_zero.mp; exact hy
   rcases hor with hz | hz
   exact hz
   exact hz

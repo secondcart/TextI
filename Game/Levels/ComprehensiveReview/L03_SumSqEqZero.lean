@@ -1,7 +1,5 @@
 import Game.Doc.ProofPlanning
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 /-- 二つの実数の平方の和が0なら、元の実数もそれぞれ0です。 -/
 TheoremDoc sum_sq_eq_zero as "平方の和が0なら両方の数が0"
@@ -20,12 +18,10 @@ Introduction "
 /-- 実数 `x` と `y` の平方の和が0なら、両方の数が0であることを示してください。 -/
 Statement sum_sq_eq_zero (x y : ℝ) (h : x ^ 2 + y ^ 2 = 0) :
     x = 0 ∧ y = 0 := by
-  Hint (hidden := true) "二つの非負な数を足して0になるとき、それぞれの数はどうなりますか。平方の非負性を使いましょう。"
-  obtain hx2 : x ^ 2 = 0
-  nlinarith only [h, sq_nonneg x, sq_nonneg y]
-  Hint (hidden := true) "もう一方の平方も同じ理由で0になります。`nlinarith only` に和の等式と二つの平方の非負性を渡せます。"
-  obtain hy2 : y ^ 2 = 0
-  nlinarith only [h, sq_nonneg x, sq_nonneg y]
+  Hint (hidden := true) "二つの非負な数を足して0になるとき、それぞれの数はどうなりますか。平方の非負性を使いましょう。補助命題は証明と一緒に入力します。`have hx2 : x ^ 2 = 0 := by nlinarith only [h, sq_nonneg x, sq_nonneg y]` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hx2 : x ^ 2 = 0 := by nlinarith only [h, sq_nonneg x, sq_nonneg y]
+  Hint (hidden := true) "もう一方の平方も同じ理由で0になります。`nlinarith only` に和の等式と二つの平方の非負性を渡せます。補助命題は証明と一緒に入力します。`have hy2 : y ^ 2 = 0 := by nlinarith only [h, sq_nonneg x, sq_nonneg y]` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hy2 : y ^ 2 = 0 := by nlinarith only [h, sq_nonneg x, sq_nonneg y]
   Hint (hidden := true) "結論は連言です。二つの等式を別々に示しましょう。"
   constructor
   Hint (hidden := true) "`rw [pow_two] at {hx2}` で積が0という等式に直します。`mul_eq_zero.mp` から二つの場合を取り出しましょう。"

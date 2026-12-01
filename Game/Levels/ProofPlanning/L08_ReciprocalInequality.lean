@@ -1,7 +1,5 @@
 import Game.Doc.ProofPlanning
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 /-- `div_nonneg ha hb` は、Lean の実数では分子と分母が非負なら商も非負であることを示します。通常の数学では0による除算を定義しませんが、Lean の実数では `x / 0 = 0` と定めています。通常の分数として扱うには分母が0でないことを別に確認します。 -/
 TheoremDoc div_nonneg as "非負な数の商は非負"
@@ -23,13 +21,10 @@ Introduction "
 /-- 逆数との和は2以上であり、等号が成り立つのは `x = 1` の場合であると示してください。 -/
 Statement (x : ℝ) (hx : 0 < x) :
     2 ≤ x + 1 / x ∧ (x + 1 / x = 2 ↔ x = 1) := by
-  Hint (hidden := true) "分母をそろえて2を引くと、分子が平方の形になります。分母を払うには、正の数が0でないことを使いましょう。"
-  obtain hx0 : x ≠ 0
-  linarith only [hx]
-  Hint (hidden := true) "紙では x+1/x−2=(x²−2x+1)/x=(x−1)²/x と変形できます。したがって元の和は 2+(x−1)²/x です。この等式に名前を付けて、`field_simp` に分母が0でない証明 `{hx0}` を渡し、`ring` で整理しましょう。"
-  obtain hid : x + 1 / x = 2 + (x - 1) ^ 2 / x
-  field_simp [hx0]
-  ring
+  Hint (hidden := true) "分母をそろえて2を引くと、分子が平方の形になります。分母を払うには、正の数が0でないことを使いましょう。補助命題は証明と一緒に入力します。`have hx0 : x ≠ 0 := by linarith only [hx]` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hx0 : x ≠ 0 := by linarith only [hx]
+  Hint (hidden := true) "紙では x+1/x−2=(x²−2x+1)/x=(x−1)²/x と変形できます。したがって元の和は 2+(x−1)²/x です。この等式に名前を付けて、`field_simp` に分母が0でない証明 `{hx0}` を渡し、`ring` で整理しましょう。補助命題は証明と一緒に入力します。`have hid : x + 1 / x = 2 + (x - 1) ^ 2 / x := by field_simp [{hx0}]; ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hid : x + 1 / x = 2 + (x - 1) ^ 2 / x := by field_simp [hx0]; ring
   Hint (hidden := true) "`rw [{hid}]` で、論理積の不等式側と等号成立条件側の両方に現れる元の和を同じ式に置き換えます。"
   rw [hid]
   Hint (hidden := true) "ゴールは `2 ≤ 2 + (x - 1) ^ 2 / x ∧ (2 + (x - 1) ^ 2 / x = 2 ↔ x = 1)` という形です（変数名は画面に合わせます）。平方は非負で、分母は正です。`div_nonneg` に分子と分母の非負性を渡し、余分に足した項が非負であることを示します。"
@@ -39,13 +34,10 @@ Statement (x : ℝ) (hx : 0 < x) :
   linarith only [hn]
   constructor
   intro heq
-  Hint (hidden := true) "和が2なら、余分に足した項は0です。分母を払うと、平方が0になります。"
-  obtain hd : (x - 1) ^ 2 / x = 0
-  linarith only [heq]
-  Hint (hidden := true) "分母が0でないので、商が0なら分子が0です。`field_simp` で商が0という仮定 `{hd}` の分母を払い、必要なら `simpa using` で得られた式を使います。"
-  obtain hs : (x - 1) ^ 2 = 0
-  field_simp [hx0] at hd
-  simpa using hd
+  Hint (hidden := true) "和が2なら、余分に足した項は0です。分母を払うと、平方が0になります。補助命題は証明と一緒に入力します。`have hd : (x - 1) ^ 2 / x = 0 := by linarith only [heq]` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hd : (x - 1) ^ 2 / x = 0 := by linarith only [heq]
+  Hint (hidden := true) "分母が0でないので、商が0なら分子が0です。`field_simp` で商が0という仮定 `{hd}` の分母を払い、必要なら `simpa using` で得られた式を使います。補助命題は証明と一緒に入力します。`have hs : (x - 1) ^ 2 = 0 := by field_simp [hx0] at {hd}; simpa using {hd}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hs : (x - 1) ^ 2 = 0 := by field_simp [hx0] at hd; simpa using hd
   rw [pow_two] at hs
   rcases mul_eq_zero.mp hs with h | h
   linarith only [h]

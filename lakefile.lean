@@ -88,9 +88,6 @@ package Game where
   leanOptions := #[
     /- linter warnings might block the player. (IMPORTANT) -/
     ⟨`linter.all, false⟩,
-    /- Mathlib registers this option after imports. The weak prefix makes
-       it conditional, including in modules that do not load Mathlib. -/
-    ⟨`weak.linter.oldObtain, false⟩,
     /- to display the values of let declarations, like `:= 42` (IMPORTANT)  -/
     ⟨`pp.showLetValues, true⟩,
     /- make all assumptions always accessible. -/

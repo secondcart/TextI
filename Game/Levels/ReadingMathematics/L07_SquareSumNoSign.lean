@@ -1,7 +1,5 @@
 import Game.Doc.ProofPlanning
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 World "ReadingMathematics"
 Level 7
@@ -18,9 +16,8 @@ Introduction "
 
 /-- 任意の実数 `x` と `y` について、和の2乗がそれぞれの2乗の和の2倍以下であることを示してください。 -/
 Statement (x y : ℝ) : (x + y) ^ 2 ≤ 2 * (x ^ 2 + y ^ 2) := by
-  Hint (hidden := true) "右辺から左辺を引いて整理しましょう。どんな式の2乗になるか分かれば、元の数の符号にかかわらず、その差が0以上だと示せます。"
-  obtain hid : 2 * (x ^ 2 + y ^ 2) - (x + y) ^ 2 = (x - y) ^ 2
-  ring
+  Hint (hidden := true) "右辺から左辺を引いて整理しましょう。どんな式の2乗になるか分かれば、元の数の符号にかかわらず、その差が0以上だと示せます。補助命題は証明と一緒に入力します。`have hid : 2 * (x ^ 2 + y ^ 2) - (x + y) ^ 2 = (x - y) ^ 2 := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hid : 2 * (x ^ 2 + y ^ 2) - (x + y) ^ 2 = (x - y) ^ 2 := by ring
   Hint (hidden := true) "差の等式 `{hid}` と実数の平方が非負であることを合わせると、元の不等式を示せます。"
   linarith only [hid, sq_nonneg (x - y)]
 

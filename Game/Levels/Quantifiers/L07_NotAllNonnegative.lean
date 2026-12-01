@@ -1,7 +1,5 @@
 import Game.Doc.Quantifiers
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 World "Quantifiers"
 Level 7
@@ -14,15 +12,14 @@ Introduction "
 ### 全称命題を仮定して反例を当てはめる
 `intro hall` と書き、すべての実数が0以上だと仮定します。反例として `-1` を選ぶと、仮定から `0 ≤ -1` が導かれますが、これは成り立ちません。
 
-Leanでは `(0 : ℝ)` と書くと、数字の `0` を**実数型 `ℝ` の値**として指定できます。今回は `0 ≤ (-1 : ℝ)` という補助命題を置きます。`obtain ...` の後で `apply hall` と書けば、全称命題を反例の `-1` に適用できます。
+Leanでは `(0 : ℝ)` と書くと、数字の `0` を**実数型 `ℝ` の値**として指定できます。今回は `0 ≤ (-1 : ℝ)` という補助命題を置きます。`have hbad : (0 : ℝ) ≤ -1 := by apply hall` と書けば、全称命題を反例の `-1` に適用できます。
 "
 
 /-- 0以上にならない実数があることを使い、すべての実数が0以上であるという主張を否定してください。 -/
 Statement : ¬ (∀ x : ℝ, 0 ≤ x) := by
   intro hall
-  Hint "反例は `-1` です。`obtain hbad : (0 : ℝ) ≤ -1` で補助命題を置き、次の手で `apply {hall}` を使いましょう。"
-  obtain hbad : (0 : ℝ) ≤ -1
-  apply hall
+  Hint "反例は `-1` です。補助命題は証明と一緒に入力します。`have hbad : (0 : ℝ) ≤ -1 := by apply {hall}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hbad : (0 : ℝ) ≤ -1 := by apply hall
   Hint "`{hbad}` の両辺は数だけなので、`norm_num at {hbad}` で計算すると矛盾を示せます。"
   norm_num at hbad
 

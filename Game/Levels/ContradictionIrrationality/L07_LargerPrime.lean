@@ -1,8 +1,6 @@
 import Game.Doc.ContradictionIrrationality
 import Mathlib.Data.Nat.Factorial.Basic
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 /-- `Nat.Prime n` は、自然数 `n` が素数であることを表します。素数は2以上で、正の約数が1と自身だけです。 -/
 DefinitionDoc Nat.Prime as "素数の定義"
@@ -67,39 +65,22 @@ Statement : ∀ N : ℕ, ∃ p : ℕ, Nat.Prime p ∧ N < p := by
   Hint "`h` は『素数をすべて上から抑える自然数が存在する』という意味になりました。`rcases h with ⟨N, hN⟩` で、その自然数 `N` と性質 `hN` を取り出します。"
   rcases h with ⟨N, hN⟩
 
-  Hint (hidden := true) "次は `N.factorial + 1` の最小素因数を考えます。`Nat.factorial_pos` から `N.factorial > 0` を示せます。すると `N.factorial + 1 ≠ 1` となり、`Nat.minFac_prime` が使えます。"
-  obtain hpos : 0 < N.factorial
-  apply Nat.factorial_pos
-  obtain hM : N.factorial + 1 ≠ 1
-  omega
-  obtain hp : Nat.Prime (N.factorial + 1).minFac
-  apply Nat.minFac_prime
-  exact hM
+  Hint (hidden := true) "次は `N.factorial + 1` の最小素因数を考えます。`Nat.factorial_pos` から `N.factorial > 0` を示せます。すると `N.factorial + 1 ≠ 1` となり、`Nat.minFac_prime` が使えます。補助命題は証明と一緒に入力します。`have hpos : 0 < N.factorial := by apply Nat.factorial_pos` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hpos : 0 < N.factorial := by apply Nat.factorial_pos
+  have hM : N.factorial + 1 ≠ 1 := by omega
+  have hp : Nat.Prime (N.factorial + 1).minFac := by apply Nat.minFac_prime; exact hM
 
-  Hint (hidden := true) "`hp` は、選んだ最小素因数が素数だという事実です。すべての素数が `N` 以下という仮定 `hN` に `apply hN`、`exact hp` で当てはめましょう。"
-  obtain hle : (N.factorial + 1).minFac ≤ N
-  apply hN
-  exact hp
+  Hint (hidden := true) "`hp` は、選んだ最小素因数が素数だという事実です。すべての素数が `N` 以下という仮定 `hN` に `apply hN`、`exact hp` で当てはめましょう。補助命題は証明と一緒に入力します。`have hle : (N.factorial + 1).minFac ≤ N := by apply hN; exact hp` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hle : (N.factorial + 1).minFac ≤ N := by apply hN; exact hp
 
-  Hint (hidden := true) "素数 `p` が正で `p ≤ N` なら、`Nat.dvd_factorial` により `p ∣ N.factorial` です。また `Nat.minFac_dvd` により、選んだ素因数は `N.factorial + 1` を割ります。"
-  obtain h1 : (N.factorial + 1).minFac ∣ N.factorial
-  apply Nat.dvd_factorial
-  apply Nat.Prime.pos
-  exact hp
-  exact hle
-  obtain h2 : (N.factorial + 1).minFac ∣ N.factorial + 1
-  apply Nat.minFac_dvd
+  Hint (hidden := true) "素数 `p` が正で `p ≤ N` なら、`Nat.dvd_factorial` により `p ∣ N.factorial` です。また `Nat.minFac_dvd` により、選んだ素因数は `N.factorial + 1` を割ります。補助命題は証明と一緒に入力します。`have h1 : (N.factorial + 1).minFac ∣ N.factorial := by apply Nat.dvd_factorial; apply Nat.Prime.pos; exact hp; exact hle` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have h1 : (N.factorial + 1).minFac ∣ N.factorial := by apply Nat.dvd_factorial; apply Nat.Prime.pos; exact hp; exact hle
+  have h2 : (N.factorial + 1).minFac ∣ N.factorial + 1 := by apply Nat.minFac_dvd
 
-  Hint (hidden := true) "同じ数が `N.factorial` と `N.factorial + 1` を割るなら、差の1も割ります。`Nat.dvd_add_right` の同値を使って `h3` を示し、その後 `Nat.dvd_one` と素数の性質を合わせて矛盾を導きましょう。"
-  obtain h3 : (N.factorial + 1).minFac ∣ 1
-  apply (Nat.dvd_add_right h1).mp
-  exact h2
-  obtain hone : (N.factorial + 1).minFac = 1
-  apply Nat.dvd_one.mp
-  exact h3
-  obtain hlt : 1 < (N.factorial + 1).minFac
-  apply Nat.Prime.one_lt
-  exact hp
+  Hint (hidden := true) "同じ数が `N.factorial` と `N.factorial + 1` を割るなら、差の1も割ります。`Nat.dvd_add_right` の同値を使って `h3` を示し、その後 `Nat.dvd_one` と素数の性質を合わせて矛盾を導きましょう。補助命題は証明と一緒に入力します。`have h3 : (N.factorial + 1).minFac ∣ 1 := by apply (Nat.dvd_add_right h1).mp; exact h2` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have h3 : (N.factorial + 1).minFac ∣ 1 := by apply (Nat.dvd_add_right h1).mp; exact h2
+  have hone : (N.factorial + 1).minFac = 1 := by apply Nat.dvd_one.mp; exact h3
+  have hlt : 1 < (N.factorial + 1).minFac := by apply Nat.Prime.one_lt; exact hp
   omega
 
 NewTactic refine
@@ -115,37 +96,21 @@ Leanでは最初に `by_contra h`、`push Not at h`、`rcases h with ⟨N, hN⟩
 `Nat.minFac_prime` と `Nat.minFac_dvd` は、最小素因数が素数であり、元の数を割り切ることを保証します。`Nat.dvd_factorial` は `p ≤ N` から階乗の整除を示し、`Nat.dvd_add_right` は差の1へ帰着させます。
 
 ### 別解：任意のNから、Nより大きい素数を構成する
-背理法を冒頭から使わず、任意の `N` を取り、`N! + 1` の最小素因数が `N` より大きいことを示しても証明できます。次は変更前の模範解答です。`refine` は、証人と一部の証明を指定し、残りのゴールだけを `?_` として残すタクティクです。
+背理法を冒頭から使わず、任意の `N` を取り、`N! + 1` の最小素因数が `N` より大きいことを示しても証明できます。次は直接構成する別解です。`refine` は、証人と一部の証明を指定し、残りのゴールだけを `?_` として残すタクティクです。
 
 ```lean
 intro N
-obtain hpos : 0 < N.factorial
-apply Nat.factorial_pos
-obtain hM : N.factorial + 1 ≠ 1
-omega
-obtain hp : Nat.Prime (N.factorial + 1).minFac
-apply Nat.minFac_prime
-exact hM
+have hpos : 0 < N.factorial := by apply Nat.factorial_pos
+have hM : N.factorial + 1 ≠ 1 := by omega
+have hp : Nat.Prime (N.factorial + 1).minFac := by apply Nat.minFac_prime; exact hM
 refine ⟨(N.factorial + 1).minFac, hp, ?_⟩
 by_contra h
-obtain hle : (N.factorial + 1).minFac ≤ N
-omega
-obtain h1 : (N.factorial + 1).minFac ∣ N.factorial
-apply Nat.dvd_factorial
-apply Nat.Prime.pos
-exact hp
-exact hle
-obtain h2 : (N.factorial + 1).minFac ∣ N.factorial + 1
-apply Nat.minFac_dvd
-obtain h3 : (N.factorial + 1).minFac ∣ 1
-apply (Nat.dvd_add_right h1).mp
-exact h2
-obtain hone : (N.factorial + 1).minFac = 1
-apply Nat.dvd_one.mp
-exact h3
-obtain hlt : 1 < (N.factorial + 1).minFac
-apply Nat.Prime.one_lt
-exact hp
+have hle : (N.factorial + 1).minFac ≤ N := by omega
+have h1 : (N.factorial + 1).minFac ∣ N.factorial := by apply Nat.dvd_factorial; apply Nat.Prime.pos; exact hp; exact hle
+have h2 : (N.factorial + 1).minFac ∣ N.factorial + 1 := by apply Nat.minFac_dvd
+have h3 : (N.factorial + 1).minFac ∣ 1 := by apply (Nat.dvd_add_right h1).mp; exact h2
+have hone : (N.factorial + 1).minFac = 1 := by apply Nat.dvd_one.mp; exact h3
+have hlt : 1 < (N.factorial + 1).minFac := by apply Nat.Prime.one_lt; exact hp
 omega
 ```
 

@@ -1,8 +1,6 @@
 import Game.Doc
 import Game.Topics.Multiples
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 World "LogicMultiples"
 Level 10
@@ -29,26 +27,30 @@ Introduction "
 
 `intro n` と入力しても構いません。その場合は同じ全称命題が `n` という仮定名になります。以降は仮定一覧に表示された名前を使いましょう。整数の名前と区別するため、以下の説明では `h` とします。まだ矛盾は得られていないので、ここから False を証明します。
 
-### 補助的な事実を作る `obtain`
-`MultipleOf m n` は「n は m の倍数」という意味です。まず、5が5の倍数であることを途中の事実として示します。
+### 補助命題に名前を付ける `have`
+証明の途中で使いたい事実を先に証明し、その証明に名前を付けるには `have 名前 : 命題 := by タクティク` と書きます。`:=` の左側が証明したい命題、`by` の右側がその証明です。証明が成功すると、元のゴールはそのままで、名前の付いた事実を仮定一覧から利用できます。
 
-`obtain h5 : MultipleOf 5 5` と入力すると、元のゴールを残したまま、新たに `MultipleOf 5 5` を示すゴールが先頭にできます。`unfold MultipleOf` で定義に戻り、`use 1` で整数を指定し、`norm_num` で等式を確かめます。このゴールが閉じると、元のゴールに戻り、`h5 : MultipleOf 5 5` を利用できます。
+`MultipleOf m n` は「n は m の倍数」という意味です。まず 5 = 5 × 1 を利用します。
 
-このゲームでは `obtain` の後に `:= by` を付けず、一手ずつ入力します。証明済みの項に名前を付けるときには `have h : P := hp` も使えます。
+`have h5 : MultipleOf 5 5 := by unfold MultipleOf; use 1; norm_num`
 
-先に `obtain h5 : MultipleOf 5 5` で5が5の倍数であることを証明し、その後で全称命題を `intro` しても構いません。次の段階では、全称命題の仮定と5が5の倍数であることの証明がそろっているかを確認します。
+`by` の中では、第1回から使ってきた三つの操作を順に行います。`unfold MultipleOf` で定義に戻り、`use 1` で整数を指定し、`norm_num` で等式を確かめます。セミコロン `;` は同じ行に複数のタクティクを順番に書くための区切りです。通常の Lean では字下げした複数行でも書けますが、このゲームでは短い補助証明を1行の入力にまとめます。途中のゴールは画面に表示されない場合があります。
 
-### 全称命題を `apply` で利用する
-`∀ n : ℤ, ...` という仮定は、任意の整数を一つ指定して使えます。今回は反例として5を選んだので、仮定 `h` の n に5を入れると、「5が5の倍数ならば5が10の倍数である」という含意が得られます。全称命題の証明そのものについては第3回で詳しく練習します。
+この1行が終わると `h5 : MultipleOf 5 5` が仮定一覧に増えます。先にこの補助命題を証明してから全称命題を `intro` しても構いません。名前は自由に付けられます。
 
-そこで、`obtain h10 : MultipleOf 10 5` で「5は10の倍数である」という補助ゴールを用意します。現在のゴールが `MultipleOf 10 5` のとき、第5問で学んだ `apply` が使えます。
+### 全称命題の証明に値と前提を渡す
+仮定 `h : ∀ n : ℤ, MultipleOf 5 n → MultipleOf 10 n` の n に整数5を入れてみましょう。
 
-- `h : ∀ n : ℤ, MultipleOf 5 n → MultipleOf 10 n` が仮定一覧にある場合、`apply h` と入力します。
-- `intro n` で全称命題を受け取った場合は、代わりに `apply n` と入力します。
+- `h 5` は `MultipleOf 5 5 → MultipleOf 10 5` の証明です。まだ5が5の倍数であるという前提が必要です。
+- 先ほど得た `h5 : MultipleOf 5 5` を渡すと、`h 5 h5` は `MultipleOf 10 5` の証明になります。
 
-Lean は現在のゴール `MultipleOf 10 5` と仮定の結論 `MultipleOf 10 n` を対応させ、整数 n として5を選びます。そのため、仮定を使うために必要な前提 `MultipleOf 5 5` が新しいゴールになります。
+`h 5 h5` は `(h 5) h5` という意味で、整数5を指定し、その整数についての前提の証明を渡す、という二段階の操作です。`exact h 5 h5` は `exact ((h 5) h5)` と同じで、exact に複数の証明を渡すのではなく、得られた一つの証明をゴールに与えます。
 
-この前提は先ほど証明した `h5` と一致するので、`exact h5` で閉じられます（別の名前を付けた場合は、その名前を使います）。こうして `h10 : MultipleOf 10 5` が得られ、元のゴール `False` に戻ります。`apply` だけで証明が終わるのではなく、必要な前提を `exact` で証明したことが大切です。
+これを補助命題の証明に使うと、`have h10 : MultipleOf 10 5 := by exact h 5 h5` となります。元のゴール False はまだ残っていますが、`h10 : MultipleOf 10 5` が新たに使えます。
+
+第5問で学んだ `apply` で考えると、補助命題のゴール `MultipleOf 10 5` に `apply h` を使えば、Lean が整数5を選び、前提 `MultipleOf 5 5` が残ります。その前提を `exact h5` で示すことと同じ推論です。したがって `have h10 : MultipleOf 10 5 := by apply h; exact h5` という別の書き方もできます。
+
+仮定名を `n` にした場合は `h 5 h5` ではなく `n 5 h5` と書きます。h5 に別の名前を付けた場合も、仮定一覧の名前を使いましょう。
 
 ### 整数の計算を行う `omega`
 5が10の倍数だという証明から、`rcases` で整数 k と等式 `5 = 10 * k` を取り出せます。整数 k に対してこの等式は不可能です。
@@ -62,20 +64,10 @@ Lean は現在のゴール `MultipleOf 10 5` と仮定の結論 `MultipleOf 10 n
 Statement : ¬ (∀ n : ℤ, MultipleOf 5 n → MultipleOf 10 n) := by
   Hint (strict := true) "ゴールは全称命題の否定です。`¬ A` は `A → False` なので、`intro h` で全称命題全体を仮定にし、False を示すゴールにします。名前は自由に付けられます。"
   intro h
-  Hint (strict := true) "反例は整数5です。まだ5が5の倍数であることを示していないので、`obtain h5 : MultipleOf 5 5` で補助ゴールを用意しましょう。"
-  obtain h5 : MultipleOf 5 5
-  Hint (strict := true) "新しいゴールは `MultipleOf 5 5` です。`unfold MultipleOf` で定義に戻しましょう。"
-  unfold MultipleOf
-  Hint "5 = 5 × 1 なので `use 1` で整数を指定します。"
-  use 1
-  Hint "残った数値の等式を `norm_num` で確かめましょう。"
-  norm_num
-  Hint (strict := true) "全称命題の仮定 `{h}` と5が5の倍数であることの証明 `{h5}` がそろいました。`obtain h10 : MultipleOf 10 5` で、5が10の倍数であることを示す補助ゴールを用意しましょう。補助命題の名前は自由です。"
-  obtain h10 : MultipleOf 10 5
-  Hint "今のゴールは `MultipleOf 10 5` です。全称命題の仮定 `{h}` の結論と対応するので、`apply {h}` を使いましょう。Lean が整数として5を選び、前提 `MultipleOf 5 5` が新しいゴールになります。"
-  apply h
-  Hint "現在のゴールは `MultipleOf 5 5` です。先ほど得た証明 `{h5}` と一致するので、`exact {h5}` で閉じます。これによって5が10の倍数であることの補助証明が完了し、False を示す元のゴールに戻ります。"
-  exact h5
+  Hint (strict := true) "反例は整数5です。定義を開き、証人1を指定して等式を確かめます。`have h5 : MultipleOf 5 5 := by unfold MultipleOf; use 1; norm_num` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have h5 : MultipleOf 5 5 := by unfold MultipleOf; use 1; norm_num
+  Hint (strict := true) "全称命題の仮定 `{h}` と5が5の倍数であることの証明 `{h5}` がそろいました。`{h} 5` に前提の証明 `{h5}` を渡すと、5が10の倍数であるという証明になります。`have h10 : MultipleOf 10 5 := by exact {h} 5 {h5}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have h10 : MultipleOf 10 5 := by exact h 5 h5
   Hint (hidden := true) "仮定 `{h10}` は『5は10の倍数』という証明です。`rcases {h10} with ⟨k, hk⟩` で、倍数の定義に含まれる整数と等式を取り出しましょう。k と hk は新たに付ける名前です。"
   rcases h10 with ⟨k, hk⟩
   Hint (hidden := true) "等式の仮定 `{hk}` は `5 = 10 * {k}` という内容です。しかし、この等式を満たす整数は存在しません。`omega` で矛盾を示しましょう。"
@@ -93,12 +85,16 @@ Conclusion "
 
 ### Lean の操作を振り返る
 - `intro h`：全称命題全体を仮定にし、False を示すゴールにする。
-- `obtain`：途中の事実を先に証明し、名前を付ける。
-- `apply h`：全称命題の結論を現在のゴールと対応させ、必要な前提を新しいゴールにする。
-- `exact h5`：既に証明した前提を渡し、補助ゴールを閉じる。
+- `have ... := by ...`：途中の事実を証明して名前を付ける。
+- `h 5`：全称命題を整数5の場合に適用する。
+- `h 5 h5`：5が5の倍数であるという証明を渡し、5が10の倍数であるという証明を得る。
+- `exact h 5 h5`：その一つの証明で補助命題を閉じる。
 - `rcases`：倍数の定義から整数と等式を取り出す。
 - `omega`：整数の等式が成り立たないことから矛盾を示す。
 
-仮定の名前は自分で付けられます。例えば `intro n` としたなら、全称命題を使う箇所は `apply n` になります。名前が違っても、使っている仮定の内容と数学的な推論は同じです。
+仮定の名前は自分で付けられます。例えば `intro n` としたなら、全称命題を使う箇所は `exact n 5 h5` になります。名前が違っても、使っている仮定の内容と数学的な推論は同じです。
+
+### 短い復習
+もし `hall : ∀ n : ℤ, MultipleOf 5 n → MultipleOf 10 n` と `ha : MultipleOf 5 15` があれば、`hall 15` はどのような命題の証明でしょうか。`hall 15 ha` の型も考えてみましょう。答えはそれぞれ `MultipleOf 5 15 → MultipleOf 10 15` と `MultipleOf 10 15` です（hall は仮定として与えたものです）。
 "
 

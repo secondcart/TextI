@@ -52,20 +52,20 @@ def main():
             assert sol.strip() and 'Hint ' not in sol, p
             assert not re.search(r'\b(?:sorry|admit)\b', sol), p
             assert 'Conclusion "' not in sol, p
-            # The game UI exposes top-level tactic steps, not nested tactic states.
-            # This is a conservative source-level check, not the Lean parser.
+            # The game UI exposes top-level tactic steps. Standard have proofs may
+            # contain a short tactic sequence on the same physical line.
             for line in sol.splitlines():
                 code = line.split('--', 1)[0].strip()
                 if not code or code.startswith(('/-', '-/')):
                     continue
-                assert not re.search(r'^·|\bby\b|^(?:calc|case|next|first|all_goals|focus)\b|<;>|;', code), (p, 'non-flat model proof', line)
-                assert not (re.match(r'^have\s+\S+\s*:', code) and ':=' not in code), (p, 'use obtain for auxiliary goals', line)
                 assert not line.startswith((' ', '\t')), (p, 'indented model tactic', line)
-            # The oldObtain linter can prevent a mathematically complete game proof
-            # from being marked completed. The Runner reuses the Statement scope.
-            if any(re.match(r'^obtain\b', line) and ':=' not in line for line in sol.splitlines()):
-                prefix = s.split('\nStatement', 1)[0]
-                assert re.search(r'^set_option linter\.oldObtain false[ \t]*$', prefix, re.M), (p, 'missing oldObtain option before Statement')
+                assert not re.search(r'^·|^(?:calc|case|next|first|all_goals|focus)\b|<;>', code), (p, 'unsupported top-level structure', line)
+                assert not (re.match(r'^obtain\b', code) and ':=' not in code), (p, 'obsolete obtain without proof', line)
+                assert not (re.match(r'^have\s+\S+\s*:', code) and ':=' not in code), (p, 'have must include a proof', line)
+                if re.search(r'\bby\b|;', code):
+                    assert re.match(r'^have\b.+:= by\s+\S', code), (p, 'only inline have proof may contain by/semicolon', line)
+                    assert not re.search(r'·|\b(?:calc|case|next|first|all_goals|focus)\b', code), (p, 'unsupported nested structure', line)
+            assert not re.search(r'^set_option linter\.oldObtain false', s, re.M), (p, 'obsolete linter workaround')
             new=[a.strip('«»') for line in re.findall(r'^New(?:Hidden)?Tactic (.+)$',s,re.M) for a in line.split()]
             all_new.extend(new)
             if re.search(r'^\s*exfalso\b',sol,re.M): assert 'exfalso' in all_new,(p,'exfalso not unlocked')
@@ -74,10 +74,9 @@ def main():
     assert len(records)==160
     assert set(ROOT.glob('Game/Levels/*/*.lean'))==registered
     print(f'OK {len(records)} registered levels; Statement/Introduction/Conclusion; no explicit sorry/admit in extracted model proofs')
-    print('OK flat model proofs: no nested by/cdot/calc/case/combinators or indented tactic lines')
-    assert not re.search(r'⟨\s*`linter\.oldObtain\s*,', (ROOT/'lakefile.lean').read_text()), 'do not pass a Mathlib-only option globally to non-Mathlib modules'
-    assert re.search(r'⟨\s*`weak\.linter\.oldObtain\s*,\s*false\s*⟩', (ROOT/'lakefile.lean').read_text()), 'missing conditional package option'
-    print('OK oldObtain: explicit level-scope option and conditional weak package option')
+    print('OK model proofs: flat top-level steps; inline have proofs allowed; no obsolete obtain')
+    assert not re.search(r'`(?:weak\.)?linter\.oldObtain\b', (ROOT/'lakefile.lean').read_text()), 'obsolete package-level linter workaround'
+    print('OK no oldObtain linter workaround in package or levels')
     print('NOT checked: Lean elaboration, theorem whitelist, runtime difficulty restrictions, clear status, UI')
     if args.export:
         args.export.parent.mkdir(parents=True,exist_ok=True)

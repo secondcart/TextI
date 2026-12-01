@@ -1,8 +1,6 @@
 import Game.Levels.ContradictionIrrationality.L04_CoprimeSquareNe
 import Game.Levels.ContradictionIrrationality.L13_ThreeDvdNat
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 /-- 互いに素な自然数 `p` と `q` は `p ^ 2 = 3 * q ^ 2` を満たしません。 -/
 TheoremDoc coprime_square_three_ne as "互いに素な分子と分母の平方は3倍の関係にならない"
@@ -23,28 +21,17 @@ Statement coprime_square_three_ne (p q : ℕ) (hcop : Nat.Coprime p q) :
     p ^ 2 ≠ 3 * q ^ 2 := by
   Hint (hidden := true) "まず `intro hsq` で等式を仮定します。`p² = 3q²` から `3 ∣ p²` を示し、前問の `three_dvd_nat` で `3 ∣ p` を導きましょう。"
   intro hsq
-  obtain hp2 : 3 ∣ p ^ 2
-  exact ⟨q ^ 2, hsq⟩
-  obtain hp : 3 ∣ p
-  apply three_dvd_nat
-  exact hp2
+  have hp2 : 3 ∣ p ^ 2 := by exact ⟨q ^ 2, hsq⟩
+  have hp : 3 ∣ p := by apply three_dvd_nat; exact hp2
   Hint (hidden := true) "`obtain ⟨k, rfl⟩ := hp` で `p = 3k` と置きます。これを等式に代入して `q² = 3k²` を示すのが次の目標です。"
   obtain ⟨k, rfl⟩ := hp
-  Hint (hidden := true) "`(3 * {k}) ^ 2 = 9 * {k} ^ 2` と展開すると、もとの等式を整理して `{q} ^ 2` が3の倍数だと分かります。第7問で使った、平方から元の数へ進む手順を繰り返しましょう。"
-  obtain hscaled : (3 * k) ^ 2 = 9 * k ^ 2
-  ring
-  obtain hqeq : q ^ 2 = 3 * k ^ 2
-  linarith only [hscaled, hsq]
-  obtain hq2 : 3 ∣ q ^ 2
-  exact ⟨k ^ 2, hqeq⟩
-  obtain hq : 3 ∣ q
-  apply three_dvd_nat
-  exact hq2
-  Hint (hidden := true) "`3` が `3 * k` と `q` の両方を割るので、`Nat.dvd_gcd` を使いましょう。ゴールは最大公約数が1であるという仮定と矛盾します。"
-  obtain hgcd : 3 ∣ Nat.gcd (3 * k) q
-  apply Nat.dvd_gcd
-  exact ⟨k, rfl⟩
-  exact hq
+  Hint (hidden := true) "`(3 * {k}) ^ 2 = 9 * {k} ^ 2` と展開すると、もとの等式を整理して `{q} ^ 2` が3の倍数だと分かります。第7問で使った、平方から元の数へ進む手順を繰り返しましょう。補助命題は証明と一緒に入力します。`have hscaled : (3 * {k}) ^ 2 = 9 * {k} ^ 2 := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hscaled : (3 * k) ^ 2 = 9 * k ^ 2 := by ring
+  have hqeq : q ^ 2 = 3 * k ^ 2 := by linarith only [hscaled, hsq]
+  have hq2 : 3 ∣ q ^ 2 := by exact ⟨k ^ 2, hqeq⟩
+  have hq : 3 ∣ q := by apply three_dvd_nat; exact hq2
+  Hint (hidden := true) "`3` が `3 * k` と `q` の両方を割るので、`Nat.dvd_gcd` を使いましょう。ゴールは最大公約数が1であるという仮定と矛盾します。補助命題は証明と一緒に入力します。`have hgcd : 3 ∣ Nat.gcd (3 * k) q := by apply Nat.dvd_gcd; exact ⟨k, rfl⟩; exact hq` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hgcd : 3 ∣ Nat.gcd (3 * k) q := by apply Nat.dvd_gcd; exact ⟨k, rfl⟩; exact hq
   rw [hcop] at hgcd
   norm_num at hgcd
 

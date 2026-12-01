@@ -3,8 +3,6 @@ import Game.Levels.ContrapositionParity.L02_OddSquare
 import Game.Levels.ContrapositionParity.L03_NotEvenIsOdd
 import Game.Levels.ContrapositionParity.L04_OddNotEven
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 /-- 整数の2乗が偶数なら、元の整数も偶数です。 -/
 TheoremDoc even_of_even_square_custom as "2乗が偶数なら元の整数も偶数"
@@ -27,14 +25,10 @@ Statement even_of_even_square_custom (n : ℤ) :
   contrapose
   Hint "`intro hn` で、`n` が偶数でないという仮定 `hn` を受け取りましょう。"
   intro hn
-  Hint "第3問の `not_even_is_odd` を使い、`n` が奇数であるという補助命題を証明しましょう。`obtain hodd : IsOdd n` に続けて `apply not_even_is_odd` と書きます。"
-  obtain hodd : IsOdd n
-  apply not_even_is_odd
-  exact hn
-  Hint "第2問の `odd_square_custom` で、`n ^ 2` が奇数だと示しましょう。ここも `obtain ...` の後で `apply` と `exact` を使います。"
-  obtain hodd_sq : IsOdd (n ^ 2)
-  apply odd_square_custom
-  exact hodd
+  Hint "第3問の `not_even_is_odd` を使い、`n` が奇数であるという補助命題を証明しましょう。補助命題は証明と一緒に入力します。`have hodd : IsOdd n := by apply not_even_is_odd; exact hn` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hodd : IsOdd n := by apply not_even_is_odd; exact hn
+  Hint "第2問の `odd_square_custom` で、`n ^ 2` が奇数だと示しましょう。補助命題は証明と一緒に入力します。`have hodd_sq : IsOdd (n ^ 2) := by apply odd_square_custom; exact hodd` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hodd_sq : IsOdd (n ^ 2) := by apply odd_square_custom; exact hodd
   Hint "最後は第4問の `odd_not_even_custom` を適用します。`n ^ 2` が奇数であるという仮定は、すでに `{hodd_sq}` で証明されています。"
   apply odd_not_even_custom
   exact hodd_sq
@@ -48,5 +42,5 @@ Conclusion "
 2. `IsOdd n` から、`odd_square_custom` により `IsOdd (n ^ 2)`。
 3. `IsOdd (n ^ 2)` から、`odd_not_even_custom` により `¬ IsEven (n ^ 2)`。
 
-`obtain ...` で補助命題を作り、`apply` と `exact` で既習の定理をつないでいます。
+`have ... := by ...` の中で `apply` と `exact` を使い、既習の定理をつないでいます。
 "

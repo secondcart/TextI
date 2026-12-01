@@ -1,7 +1,5 @@
 import Game.Doc.EquivalenceSets
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 World "ExistenceUniqueness"
 Level 6
@@ -24,34 +22,14 @@ Statement positive_square_unique_custom (a x y : ℝ)
     (hxa : x ^ 2 = a)
     (hya : y ^ 2 = a) :
     x = y := by
-  Hint "`{hx}` と `{hy}` から、二つの正の実数の和も正だと示します。
-
-```lean
-obtain hsum : 0 < {x} + {y}
-linarith
-```"
-  obtain hsum : 0 < x + y
-  linarith
-  Hint "まず積と平方の差の関係だけを計算しましょう。`ring` は両辺の多項式を展開して同じ形に整理します。
-
-```lean
-obtain hid : ({x} - {y}) * ({x} + {y}) = {x} ^ 2 - {y} ^ 2
-ring
-```"
-  obtain hid : (x - y) * (x + y) = x ^ 2 - y ^ 2
-  ring
-  Hint "`{hxa}` と `{hya}` の右辺はともに `{a}` です。その差は0になるので、`{hid}` と合わせて積が0だと示しましょう。
-
-```lean
-obtain hprod : ({x} - {y}) * ({x} + {y}) = 0
-linarith only [{hid}, {hxa}, {hya}]
-```"
-  obtain hprod : (x - y) * (x + y) = 0
-  linarith only [hid, hxa, hya]
-  Hint "`mul_eq_zero` は「積が0 ↔ 少なくとも一方の因子が0」という同値です。`.mp` はその左から右の向きを使います。まず `apply mul_eq_zero.mp` と `exact {hprod}` で選言を得て、`rcases` で場合分けしましょう。"
-  obtain hor : x - y = 0 ∨ x + y = 0
-  apply mul_eq_zero.mp
-  exact hprod
+  Hint "`{hx}` と `{hy}` から、二つの正の実数の和も正だと示します。補助命題は証明と一緒に入力します。`have hsum : 0 < {x} + {y} := by linarith` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hsum : 0 < x + y := by linarith
+  Hint "まず積と平方の差の関係だけを計算しましょう。`ring` は両辺の多項式を展開して同じ形に整理します。補助命題は証明と一緒に入力します。`have hid : ({x} - {y}) * ({x} + {y}) = {x} ^ 2 - {y} ^ 2 := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hid : (x - y) * (x + y) = x ^ 2 - y ^ 2 := by ring
+  Hint "`{hxa}` と `{hya}` の右辺はともに `{a}` です。その差は0になるので、`{hid}` と合わせて積が0だと示しましょう。補助命題は証明と一緒に入力します。`have hprod : ({x} - {y}) * ({x} + {y}) = 0 := by linarith only [{hid}, {hxa}, {hya}]` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hprod : (x - y) * (x + y) = 0 := by linarith only [hid, hxa, hya]
+  Hint "`mul_eq_zero` は「積が0 ↔ 少なくとも一方の因子が0」という同値です。`.mp` はその左から右の向きを使います。まず `apply mul_eq_zero.mp` と `exact {hprod}` で選言を得て、`rcases` で場合分けしましょう。補助命題は証明と一緒に入力します。`have hor : x - y = 0 ∨ x + y = 0 := by apply mul_eq_zero.mp; exact {hprod}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hor : x - y = 0 ∨ x + y = 0 := by apply mul_eq_zero.mp; exact hprod
   rcases hor with hdiff | hzero
   Hint "差が0なら二つの実数は等しくなります。`linarith` で示しましょう。"
   linarith
@@ -66,5 +44,5 @@ Conclusion "
 
 平方の差を積に直す計算は `ring` で確かめました。`mul_eq_zero.mp` から得た「差が0、または和が0」を `rcases` で分け、和が0の場合は正であることと矛盾すると示しました。
 
-今回は積が0であるという一つの仮定から、場合分けのための命題を `obtain hor : ...` で取り出しました。
+今回は積が0であるという一つの仮定から、場合分けのための命題を `have hor : ... := by apply mul_eq_zero.mp; exact hprod` で取り出しました。
 "

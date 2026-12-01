@@ -1,8 +1,6 @@
 import Game.Doc.Counterexamples
 import Game.Mathlib.RealContinuity
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 World "Counterexamples"
 Level 13
@@ -21,16 +19,12 @@ Introduction "
 Statement :
     ¬ (∀ f : ℝ → ℝ, Continuous f → ∃ m : ℝ, ∀ x : ℝ, f x ≤ f m) := by
   intro h
-  Hint (hidden := true) "入力と出力が同じになる恒等関数 `fun x : ℝ => x` を考えてみましょう。その連続性は `continuous_id` で示せます。"
-  obtain hid : Continuous (fun x : ℝ => x)
-  exact continuous_id
-  obtain hmax : ∃ m : ℝ, ∀ x : ℝ, (fun t : ℝ => t) x ≤ (fun t : ℝ => t) m
-  apply h
-  exact hid
+  Hint (hidden := true) "入力と出力が同じになる恒等関数 `fun x : ℝ => x` を考えてみましょう。その連続性は `continuous_id` で示せます。補助命題は証明と一緒に入力します。`have hid : Continuous (fun x : ℝ => x) := by exact continuous_id` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hid : Continuous (fun x : ℝ => x) := by exact continuous_id
+  have hmax : ∃ m : ℝ, ∀ x : ℝ, (fun t : ℝ => t) x ≤ (fun t : ℝ => t) m := by apply h; exact hid
   rcases hmax with ⟨m, hm⟩
-  Hint (hidden := true) "最大となる入力 `m` があると仮定しました。`m + 1` を入力すれば、仮定 `hm` からどのような不等式が出るでしょうか。"
-  obtain hbad : m + 1 ≤ m
-  apply hm
+  Hint (hidden := true) "最大となる入力 `m` があると仮定しました。`m + 1` を入力すれば、仮定 `hm` からどのような不等式が出るでしょうか。補助命題は証明と一緒に入力します。`have hbad : m + 1 ≤ m := by apply hm` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hbad : m + 1 ≤ m := by apply hm
   linarith
 
 NewTheorem continuous_id

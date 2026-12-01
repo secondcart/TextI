@@ -1,8 +1,6 @@
 import Game.Doc.ProofPlanning
 import Game.Mathlib.RealSqrt
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 /-- `Real.sqrt_one` は、実数の1の平方根が1であることを示します。 -/
 TheoremDoc Real.sqrt_one as "1の平方根"
@@ -23,9 +21,8 @@ Introduction "
 /-- 二つの値をともに `-1` にすると、相加平均が積の平方根以上になるという主張が成り立たないことを示してください。 -/
 Statement :
     ¬ (((-1 : ℝ) + (-1)) / 2 ≥ Real.sqrt ((-1 : ℝ) * (-1))) := by
-  Hint "平方根の中身を先に計算します。`obtain hprod : (-1 : ℝ) * (-1) = 1`、続いて `norm_num` と入力しましょう。`(-1 : ℝ)` は負の1を実数として扱うという指定です。"
-  obtain hprod : (-1 : ℝ) * (-1) = 1
-  norm_num
+  Hint "平方根の中身を先に計算します。補助命題は証明と一緒に入力します。`have hprod : (-1 : ℝ) * (-1) = 1 := by norm_num` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hprod : (-1 : ℝ) * (-1) = 1 := by norm_num
   Hint "`{hprod}` で平方根の中身を `1` に書き換え、`Real.sqrt_one` で平方根を `1` に書き換えます。二つを順に使うには `rw [{hprod}, Real.sqrt_one]` と入力します。"
   rw [hprod, Real.sqrt_one]
   Hint "残った不等式の両辺は数値だけで計算できます。`norm_num` で、左辺は `-1` なので `1` 以上にはならないことを確かめましょう。"

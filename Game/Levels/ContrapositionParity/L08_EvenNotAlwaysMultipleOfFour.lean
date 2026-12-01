@@ -1,7 +1,5 @@
 import Game.Levels.ContrapositionParity.L07_FourMultipleEven
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 World "ContrapositionParity"
 Level 8
@@ -29,22 +27,10 @@ Statement :
         IsEven n → MultipleOfFour n) := by
   Hint "`intro h` で、すべての偶数が4の倍数だと仮定しましょう。ゴールは `False` です。"
   intro h
-  Hint "`2` を仮定 `{h}` に当てはめるには、まず `2` が偶数であることを示す必要があります。次の `obtain` では、その証明に `h2` と名前を付けます。各タクティクを1行ずつ入力し、ゴールの変化を確認しましょう。
-
-```lean
-obtain h2 : IsEven 2
-unfold IsEven
-use 1
-norm_num
-```"
-  obtain h2 : IsEven 2
-  unfold IsEven
-  use 1
-  norm_num
-  Hint "仮定 `{h}` は任意の整数についての含意です。`obtain h4 : MultipleOfFour 2` で補助命題を作り、`apply {h}` と `exact {h2}` を順に使いましょう。"
-  obtain h4 : MultipleOfFour 2
-  apply h
-  exact h2
+  Hint "`2` を仮定 `{h}` に当てはめるには、まず `2` が偶数であることを示す必要があります。補助命題は証明と一緒に入力します。`have h2 : IsEven 2 := by unfold IsEven; use 1; norm_num` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have h2 : IsEven 2 := by unfold IsEven; use 1; norm_num
+  Hint "仮定 `{h}` は任意の整数についての含意です。補助命題は証明と一緒に入力します。`have h4 : MultipleOfFour 2 := by apply {h}; exact {h2}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have h4 : MultipleOfFour 2 := by apply h; exact h2
   Hint "`rcases {h4} with ⟨k, hk⟩` で、整数 `k` と、`2 = 4 * k` という等式 `hk` を取り出しましょう。"
   rcases h4 with ⟨k, hk⟩
   Hint "`{k}` は整数です。0以下なら `4 * {k}` は0以下、1以上なら4以上です。`{hk}` はどちらの場合も成り立たないので、`omega` で矛盾を示しましょう。"

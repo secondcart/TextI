@@ -1,7 +1,5 @@
 import Game.Doc.EquivalenceSets
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 World "EquivalenceSets"
 Level 10
@@ -52,10 +50,8 @@ Statement {α : Type*} (A B : Set α) :
   exact hx
   intro h
   intro x hx
-  Hint (hidden := true) "`{x}` は `{A}` の要素です。和集合の要素でもあることを示し、和集合と `{B}` の等号を使いましょう。"
-  obtain hu : x ∈ A ∪ B
-  left
-  exact hx
+  Hint (hidden := true) "`{x}` は `{A}` の要素です。和集合の要素でもあることを示し、和集合と `{B}` の等号を使いましょう。補助命題は証明と一緒に入力します。`have hu : {x} ∈ {A} ∪ {B} := by left; exact hx` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hu : x ∈ A ∪ B := by left; exact hx
   rw [h] at hu
   exact hu
 

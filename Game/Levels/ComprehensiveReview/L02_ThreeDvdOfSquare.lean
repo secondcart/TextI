@@ -1,7 +1,5 @@
 import Game.Doc.ProofPlanning
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 /-- 整数 `n` の平方が3の倍数なら、`n` も3の倍数です。 -/
 TheoremDoc three_dvd_of_three_dvd_square as "平方が3の倍数なら元の整数も3の倍数"
@@ -22,28 +20,16 @@ Statement three_dvd_of_three_dvd_square
     (n : ℤ) (h : (3 : ℤ) ∣ n ^ 2) : (3 : ℤ) ∣ n := by
   Hint (hidden := true) "まず整除の仮定を定義に戻し、平方を3と整数の積として表しましょう。存在する整数は `rcases` で取り出せます。"
   rcases h with ⟨m, hm⟩
-  Hint (hidden := true) "3で割った余りは0、1、2のいずれかです。値が分からなくても、商と式の形を一緒に取り出せます。各タクティクを1行ずつ入力し、ゴールの変化を確認しましょう。
-
-```lean
-obtain hc : ∃ k : ℤ, {n} = 3 * k ∨ {n} = 3 * k + 1 ∨ {n} = 3 * k + 2
-use {n} / 3
-omega
-```"
-  obtain hc : ∃ k : ℤ, n = 3 * k ∨ n = 3 * k + 1 ∨ n = 3 * k + 2
-  use n / 3
-  omega
+  Hint (hidden := true) "補助命題は証明と一緒に入力します。`have hc : ∃ k : ℤ, {n} = 3 * k ∨ {n} = 3 * k + 1 ∨ {n} = 3 * k + 2 := by use {n} / 3; omega` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hc : ∃ k : ℤ, n = 3 * k ∨ n = 3 * k + 1 ∨ n = 3 * k + 2 := by use n / 3; omega
   Hint (hidden := true) "`rcases {hc} with ⟨k, h0 | h1 | h2⟩` で余りごとに分けます。"
   rcases hc with ⟨k, h0 | h1 | h2⟩
   exact ⟨k, h0⟩
-  Hint (hidden := true) "平方を展開し、3で割った余りが1である形に直すと、平方が3の倍数という仮定に反します。"
-  obtain hr : n ^ 2 = 3 * (3 * k ^ 2 + 2 * k) + 1
-  rw [h1]
-  ring
+  Hint (hidden := true) "平方を展開し、3で割った余りが1である形に直すと、平方が3の倍数という仮定に反します。補助命題は証明と一緒に入力します。`have hr : n ^ 2 = 3 * (3 * k ^ 2 + 2 * k) + 1 := by rw [h1]; ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hr : n ^ 2 = 3 * (3 * k ^ 2 + 2 * k) + 1 := by rw [h1]; ring
   omega
-  Hint (hidden := true) "元の数の余りが2でも、平方で余る数を展開から求められます。"
-  obtain hr : n ^ 2 = 3 * (3 * k ^ 2 + 4 * k + 1) + 1
-  rw [h2]
-  ring
+  Hint (hidden := true) "元の数の余りが2でも、平方で余る数を展開から求められます。補助命題は証明と一緒に入力します。`have hr : n ^ 2 = 3 * (3 * k ^ 2 + 4 * k + 1) + 1 := by rw [h2]; ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hr : n ^ 2 = 3 * (3 * k ^ 2 + 4 * k + 1) + 1 := by rw [h2]; ring
   omega
 
 Conclusion "

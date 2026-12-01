@@ -1,7 +1,5 @@
 import Game.Doc.ParityInequalitiesSets
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 World "ParityInequalitiesSets"
 Level 9
@@ -16,9 +14,8 @@ Introduction "
 
 /-- どの実数 `x` についても、`x ^ 2 + 1` が `2 * x` 以上になることを示してください。 -/
 Statement (x : ℝ) : x ^ 2 + 1 ≥ 2 * x := by
-  Hint (hidden := true) "左辺から右辺を引いた式を考えてみましょう。どんな式の2乗にまとめられるでしょうか。第2問の `ring` と `linarith only` を組み合わせる方法でも、`nlinarith` に平方の非負性を渡す方法でも構いません。"
-  obtain hid : x ^ 2 + 1 - 2 * x = (x - 1) ^ 2
-  ring
+  Hint (hidden := true) "左辺から右辺を引いた式を考えてみましょう。どんな式の2乗にまとめられるでしょうか。第2問の `ring` と `linarith only` を組み合わせる方法でも、`nlinarith` に平方の非負性を渡す方法でも構いません。補助命題は証明と一緒に入力します。`have hid : x ^ 2 + 1 - 2 * x = (x - 1) ^ 2 := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hid : x ^ 2 + 1 - 2 * x = (x - 1) ^ 2 := by ring
   Hint (hidden := true) "差の値を表す `{hid}` と、平方が0以上であるという事実を組み合わせましょう。"
   linarith only [hid, sq_nonneg (x - 1)]
 

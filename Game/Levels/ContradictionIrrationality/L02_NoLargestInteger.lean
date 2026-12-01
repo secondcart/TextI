@@ -1,7 +1,5 @@
 import Game.Doc.ContradictionIrrationality
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 /-- すべての整数以上になる整数は存在しません。 -/
 TheoremDoc no_largest_integer as "最大の整数は存在しない"
@@ -24,9 +22,8 @@ Statement no_largest_integer :
   intro h
   Hint "`rcases {h} with ⟨M, hM⟩` で、整数 `M` と、どの整数も `M` 以下だという証明 `hM` を取り出しましょう。"
   rcases h with ⟨M, hM⟩
-  Hint "`{hM}` はどの整数も `{M}` 以下という仮定です。`obtain` で `{M} + 1 ≤ {M}` を取り出し、`apply {hM}` で示しましょう。`obtain` の後は新しいゴールを同じ位置から一手ずつ証明します。"
-  obtain hbad : M + 1 ≤ M
-  apply hM
+  Hint "`{hM}` はどの整数も `{M}` 以下という仮定です。補助命題は証明と一緒に入力します。`have hbad : {M} + 1 ≤ {M} := by apply {hM}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hbad : M + 1 ≤ M := by apply hM
   Hint "`{M} + 1` は `{M}` より大きいので、`{hbad}` は成り立ちません。整数の不等式の矛盾を `omega` で示しましょう。"
   omega
 

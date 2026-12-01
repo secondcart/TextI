@@ -1,7 +1,5 @@
 import Game.Doc.ContrapositionParity
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 /-- 実数の2乗が4未満なら、その実数は `-2` と `2` の間にあります。 -/
 TheoremDoc square_lt_four as "2乗が4未満なら−2と2の間"
@@ -31,9 +29,8 @@ Statement square_lt_four (x : ℝ) :
   Hint "`rcases {hx} with hlo | hhi` で、数直線の左側と右側の場合に分けましょう。"
   rcases hx with hlo | hhi
   Hint "`{x} ≤ -2` の場合です。`({x} + 2) ^ 2 ≥ 0` から `{x} ^ 2` の下限を作り、`{hlo}` と組み合わせる方針を考えましょう。"
-  Hint (hidden := true) "平方を展開すると `{x} ^ 2 + 4 * {x} + 4 ≥ 0` です。`obtain h : {x} ^ 2 ≥ -4 * {x} - 4` と書き、`linarith only [sq_nonneg ({x} + 2)]` で補助命題を示せます。"
-  obtain h : x ^ 2 ≥ -4 * x - 4
-  linarith only [sq_nonneg (x + 2)]
+  Hint (hidden := true) "平方を展開すると `{x} ^ 2 + 4 * {x} + 4 ≥ 0` です。補助命題は証明と一緒に入力します。`have h : {x} ^ 2 ≥ -4 * {x} - 4 := by linarith only [sq_nonneg ({x} + 2)]` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have h : x ^ 2 ≥ -4 * x - 4 := by linarith only [sq_nonneg (x + 2)]
   Hint "`{hlo}` があるので、`-4 * {x} - 4` は4以上です。`linarith only [{h}, {hlo}]` でこの下限と `{h}` を組み合わせましょう。"
   linarith only [h, hlo]
   Hint "`2 ≤ {x}` の場合は、`({x} - 2) ^ 2` が0以上なので `{x} ^ 2 ≥ 4 * {x} - 4` です。`{hhi}` と組み合わせるために `linarith only [{hhi}, sq_nonneg ({x} - 2)]` と書きましょう。"

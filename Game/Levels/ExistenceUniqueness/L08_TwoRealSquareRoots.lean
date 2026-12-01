@@ -1,7 +1,5 @@
 import Game.Doc.EquivalenceSets
 
--- Flat Proof: allow one-step auxiliary goals in both Statement and Runner.
-set_option linter.oldObtain false
 
 World "ExistenceUniqueness"
 Level 8
@@ -20,20 +18,14 @@ Statement : ¬ (∃! x : ℝ, x ^ 2 = 1) := by
   Hint (hidden := true) "符号が異なる数を平方にしてみましょう。一意性の仮定をそれぞれの解に適用すると、二つの値は同じ値と等しくなります。"
   intro h
   rcases h with ⟨x, hx, hu⟩
-  Hint (hidden := true) "まず `1` と `-1` がそれぞれ方程式を満たすことを `obtain` と `norm_num` で示しましょう。"
-  obtain hplus : (1 : ℝ) ^ 2 = 1
-  norm_num
-  obtain hp : (1 : ℝ) = x
-  apply hu
-  exact hplus
-  obtain hminus : (-1 : ℝ) ^ 2 = 1
-  norm_num
-  obtain hm : (-1 : ℝ) = x
-  apply hu
-  exact hminus
+  Hint (hidden := true) "補助命題は証明と一緒に入力します。`have hplus : (1 : ℝ) ^ 2 = 1 := by norm_num` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  have hplus : (1 : ℝ) ^ 2 = 1 := by norm_num
+  have hp : (1 : ℝ) = x := by apply hu; exact hplus
+  have hminus : (-1 : ℝ) ^ 2 = 1 := by norm_num
+  have hm : (-1 : ℝ) = x := by apply hu; exact hminus
   Hint (hidden := true) "一意性から `1 = x` と `-1 = x` が得られました。異なる数が等しいという矛盾を示しましょう。"
   linarith only [hp, hm]
 
-Conclusion "1と−1はどちらも解です。それぞれが解であることを先に `obtain` で示し、そのあとで一意性の仮定 `hu` に `apply` しました。
+Conclusion "1と−1はどちらも解です。それぞれが解であることを先に `have ... := by norm_num` で示し、そのあとで一意性の仮定 `hu` を `apply` で使いました。
 
 **ここで否定したのは「解の存在」ではなく「一意性」です。** 二つの異なる解があるため、ただ一つの解しかないという主張は成り立ちません。"
