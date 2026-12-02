@@ -13,6 +13,7 @@ Introduction "
 
 /-- どの実数 `x` に対しても、`x` に掛けて積が0になる実数 `y` があることを示してください。 -/
 Statement : ∀ x : ℝ, ∃ y : ℝ, x * y = 0 := by
+  Hint (hidden := true) "外側の量化記号や含意を一段ずつ扱います。例えば `intro x` と入力しましょう。名前は自由です。"
   intro x
   Hint (hidden := true) "どのような数に掛けても、積が同じ値になる数を考えてみましょう。"
   use 0

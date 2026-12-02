@@ -29,6 +29,7 @@ TheoremDoc even_square as "偶数の2乗は偶数"
 
 /-- `n` が偶数であるという仮定から、`n ^ 2` も偶数であることを示してください。 -/
 Statement even_square (n : ℤ) (hn : IsEven n) : IsEven (n ^ 2) := by
+  Hint (hidden := true) "仮定や定理から必要な情報を取り出します。例えば `rcases {hn} with ⟨k, hk⟩` と入力しましょう。新しく付ける名前は自由です。"
   rcases hn with ⟨k, hk⟩
   Hint "`unfold IsEven` でゴールにある偶数の定義を開きましょう。`n ^ 2` を2倍の形に書くための整数を選ぶゴールになります。"
   unfold IsEven

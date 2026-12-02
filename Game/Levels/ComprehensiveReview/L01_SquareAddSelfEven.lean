@@ -16,7 +16,7 @@ Introduction "
 
 /-- 任意の整数 `n` について、`n ^ 2 + n` が2の倍数であることを示してください。 -/
 Statement square_add_self_even (n : ℤ) : (2 : ℤ) ∣ n ^ 2 + n := by
-  Hint (hidden := true) "整数は偶数か奇数です。第4回の偶奇の場合分けを思い出し、どちらの場合も和を2と整数の積にしましょう。困ったら `Int.even_or_odd'` の型を確認して `rcases` を使います。"
+  Hint (hidden := true) (strict := true) "整数は偶数か奇数です。第4回の偶奇の場合分けを思い出し、どちらの場合も和を2と整数の積にしましょう。困ったら `Int.even_or_odd'` の型を確認して `rcases` を使います。"
   rcases Int.even_or_odd' n with ⟨k, heven | hodd⟩
   Hint (hidden := true) "偶数の場合は `{heven}` を代入して展開し、2をくくった残りを証人にします。`refine` で証人を選びましょう。"
   refine ⟨2 * k ^ 2 + k, ?_⟩

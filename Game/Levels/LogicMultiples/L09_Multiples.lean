@@ -23,6 +23,7 @@ Leanでは `rcases` で整数 `k` と等式を取り出し、`unfold` でゴー�
 
 /-- 10の倍数である整数 `n` は、5の倍数でもあることを示してください。 -/
 Statement (n : ℤ) (h : MultipleOf 10 n) : MultipleOf 5 n := by
+  Hint (hidden := true) "仮定や定理から必要な情報を取り出します。例えば `rcases {h} with ⟨k, hk⟩` と入力しましょう。新しく付ける名前は自由です。"
   rcases h with ⟨k, hk⟩
   unfold MultipleOf
   Hint (hidden := true) "10は5の2倍です。仮定から得た等式の右辺を、5に整数を掛けた形に書き直してみましょう。5に何を掛ければ `n` になるでしょうか。"

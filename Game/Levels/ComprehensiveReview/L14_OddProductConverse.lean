@@ -20,13 +20,15 @@ Statement (a b : ℤ) : IsOdd (a * b) → IsOdd a ∧ IsOdd b := by
   rcases hab with ⟨k, hk⟩
   constructor
   rcases Int.even_or_odd' a with ⟨m, hm | hm⟩
-  Hint (hidden := true) "a が偶数なら積も2の倍数です。積を2と整数の積に表し、奇数という仮定と矛盾させましょう。補助命題は証明と一緒に入力します。`have he : a * b = 2 * (m * b) := by rw [hm]; ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "a が偶数なら積も2の倍数です。積を2と整数の積に表し、奇数という仮定と矛盾させましょう。補助命題は証明と一緒に入力します。`have he : {a} * {b} = 2 * ({m} * {b}) := by rw [{hm}]; ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have he : a * b = 2 * (m * b) := by rw [hm]; ring
+  Hint (hidden := true) (strict := true) "仮定から矛盾を示せばこの場合は閉じられます。`exfalso` でゴールを `False` に変えましょう。"
   exfalso
   omega
   exact ⟨m, hm⟩
-  Hint (hidden := true) "もう一方の因子にも同じ議論が使えます。偶数の場合に矛盾を示し、奇数の場合には証人を使います。"
+  Hint (hidden := true) (strict := true) "もう一方の因子にも同じ議論が使えます。偶数の場合に矛盾を示し、奇数の場合には証人を使います。"
   rcases Int.even_or_odd' b with ⟨n, hn | hn⟩
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have he : {a} * {b} = 2 * ({a} * {n}) := by rw [{hn}]; ring` と入力しましょう。名前は自由に付けられます。"
   have he : a * b = 2 * (a * n) := by rw [hn]; ring
   exfalso
   omega

@@ -13,8 +13,9 @@ Introduction "
 
 /-- `P` が成り立つと仮定し、`P` を示してください。 -/
 Statement (P : Prop) : P → P := by
+  Hint (hidden := true) "外側の量化記号や含意を一段ずつ扱います。例えば `intro hp` と入力しましょう。名前は自由です。"
   intro hp
-  Hint "`intro hp` のあと、ゴールは `P`、仮定は `hp : P` になっています。`exact hp` は、この仮定をそのまま `P` の証明として渡す操作です。"
+  Hint "`intro hp` のあと、ゴールは `P`、仮定は `{hp} : P` になっています。`exact {hp}` は、この仮定をそのまま `P` の証明として渡す操作です。"
   exact hp
 
 

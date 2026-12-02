@@ -18,9 +18,8 @@ Statement (P Q : Prop)
     P ↔ Q := by
   Hint "`constructor` で、同値を示すゴールを二つの向きに分けましょう。"
   constructor
-  Hint "最初のゴールは `{P} → {Q}` です。`exact {hpq}` で、手元の証明を使いましょう。"
+  Hint "どちらの向きでも、ゴールの含意と同じ型を持つ仮定を選び、`exact` で渡しましょう。例えば今のゴールには `exact {hpq}` が使えます。"
   exact hpq
-  Hint "次のゴールは `{Q} → {P}` です。`exact {hqp}` で示しましょう。"
   exact hqp
 
 Conclusion "

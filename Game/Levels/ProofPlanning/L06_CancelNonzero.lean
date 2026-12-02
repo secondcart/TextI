@@ -17,11 +17,11 @@ Statement (a b c : ℝ)
     (ha : a ≠ 0)
     (h : a * b = a * c) :
     b = c := by
-  Hint (hidden := true) "補助命題は証明と一緒に入力します。`have hexpand : {a} * ({b} - {c}) = {a} * {b} - {a} * {c} := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "補助命題は証明と一緒に入力します。`have hexpand : {a} * ({b} - {c}) = {a} * {b} - {a} * {c} := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hexpand : a * (b - c) = a * b - a * c := by ring
-  Hint (hidden := true) "補助命題は証明と一緒に入力します。`have hprod : a * (b - c) = 0 := by rw [hexpand]; exact sub_eq_zero.mpr h` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "補助命題は証明と一緒に入力します。`have hprod : {a} * ({b} - {c}) = 0 := by rw [{hexpand}]; exact sub_eq_zero.mpr {h}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hprod : a * (b - c) = 0 := by rw [hexpand]; exact sub_eq_zero.mpr h
-  Hint (hidden := true) "`rcases mul_eq_zero.mp {hprod} with hzero | hdiff` で、積のどちらの因子が0かを場合分けしましょう。"
+  Hint (hidden := true) (strict := true) "`rcases mul_eq_zero.mp {hprod} with hzero | hdiff` で、積のどちらの因子が0かを場合分けしましょう。"
   rcases mul_eq_zero.mp hprod with hzero | hdiff
   Hint (hidden := true) "`{ha} {hzero}` は、0でないという仮定に `a = 0` の証明を渡して得られる矛盾です。`exact False.elim ({ha} {hzero})` で、この場合のゴールを閉じましょう。矛盾そのものを `have hfalse : False := by exact {ha} {hzero}` で取り出し、続けて `exact False.elim hfalse` と書く方法もあります。"
   exact False.elim (ha hzero)

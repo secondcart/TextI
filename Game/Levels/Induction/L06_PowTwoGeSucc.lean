@@ -18,7 +18,7 @@ Introduction "
 
 /-- 自然数 `n` に対して、`n + 1 ≤ 2 ^ n` を帰納法で示してください。 -/
 Statement pow_two_ge_succ (n : ℕ) : n + 1 ≤ 2 ^ n := by
-  Hint "`induction n` で、基底と帰納段階のゴールに分けましょう。"
+  Hint "`induction {n}` で、基底と帰納段階のゴールに分けましょう。"
   induction n
   Hint "基底では `0 + 1 ≤ 2 ^ 0` を確かめます。`norm_num` で両辺を計算しましょう。"
   norm_num

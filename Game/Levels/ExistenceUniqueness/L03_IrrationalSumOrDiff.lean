@@ -36,23 +36,26 @@ Introduction "
 Statement (x : ℝ) :
     Irrational (x + Real.sqrt 2) ∨
     Irrational (x - Real.sqrt 2) := by
-  Hint "左側が無理数かどうかを `by_cases hsum : Irrational ({x} + Real.sqrt 2)` で場合分けしましょう。"
+  Hint (strict := true) "左側が無理数かどうかを `by_cases hsum : Irrational ({x} + Real.sqrt 2)` で場合分けしましょう。"
   by_cases hsum : Irrational (x + Real.sqrt 2)
   left
   exact hsum
   right
   Hint "右側が無理数でないと仮定して矛盾を示します。`by_contra hdiff` とすると `hdiff : ¬ Irrational ({x} - Real.sqrt 2)` が得られます。"
   by_contra hdiff
-  Hint (hidden := true) "`exists_rat_of_not_irrational` に `hsum` を使い、`{x} + √2` を有理数 `p` で表します。証人は既習の `rcases` で取り出せます。補助命題は証明と一緒に入力します。`have hp_exists : ∃ p : ℚ, {x} + Real.sqrt 2 = (p : ℝ) := by apply exists_rat_of_not_irrational; exact hsum` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "`exists_rat_of_not_irrational` に `{hsum}` を使い、`{x} + √2` を有理数 `p` で表します。証人は既習の `rcases` で取り出せます。補助命題は証明と一緒に入力します。`have hp_exists : ∃ p : ℚ, {x} + Real.sqrt 2 = (p : ℝ) := by apply exists_rat_of_not_irrational; exact {hsum}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hp_exists : ∃ p : ℚ, x + Real.sqrt 2 = (p : ℝ) := by apply exists_rat_of_not_irrational; exact hsum
+  Hint (hidden := true) (strict := true) "仮定や定理から必要な情報を取り出します。例えば `rcases {hp_exists} with ⟨p, hp⟩` と入力しましょう。新しく付ける名前は自由です。"
   rcases hp_exists with ⟨p, hp⟩
-  Hint (hidden := true) "同じ定理を `hdiff` にも使い、`{x} - √2` を別の有理数 `q` で表しましょう。補助命題は証明と一緒に入力します。`have hq_exists : ∃ q : ℚ, {x} - Real.sqrt 2 = (q : ℝ) := by apply exists_rat_of_not_irrational; exact hdiff` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "同じ定理を `{hdiff}` にも使い、`{x} - √2` を別の有理数 `q` で表しましょう。補助命題は証明と一緒に入力します。`have hq_exists : ∃ q : ℚ, {x} - Real.sqrt 2 = (q : ℝ) := by apply exists_rat_of_not_irrational; exact {hdiff}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hq_exists : ∃ q : ℚ, x - Real.sqrt 2 = (q : ℝ) := by apply exists_rat_of_not_irrational; exact hdiff
+  Hint (hidden := true) (strict := true) "仮定や定理から必要な情報を取り出します。例えば `rcases {hq_exists} with ⟨q, hq⟩` と入力しましょう。新しく付ける名前は自由です。"
   rcases hq_exists with ⟨q, hq⟩
-  Hint (hidden := true) "二つの等式を引くと `2 * √2 = p - q` です。`push_cast` で有理数の計算を実数側に移し、`linarith only [hp, hq]` で `√2 = (p - q) / 2` を示します。補助命題は証明と一緒に入力します。`have hsqrt : Real.sqrt 2 = (((p - q) / 2 : ℚ) : ℝ) := by push_cast; linarith only [hp, hq]` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "二つの等式を引くと `2 * √2 = {p} - {q}` です。`push_cast` で有理数の計算を実数側に移し、`linarith only [{hp}, {hq}]` で `√2 = ({p} - {q}) / 2` を示します。補助命題は証明と一緒に入力します。`have hsqrt : Real.sqrt 2 = ((({p} - {q}) / 2 : ℚ) : ℝ) := by push_cast; linarith only [{hp}, {hq}]` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hsqrt : Real.sqrt 2 = (((p - q) / 2 : ℚ) : ℝ) := by push_cast; linarith only [hp, hq]
-  Hint (hidden := true) "`irrational_sqrt_two_custom` と `Irrational.ne_rat` から、`√2` はどの有理数とも等しくないと分かります。これを `hne` に取り出して、`hsqrt` と矛盾させましょう。補助命題は証明と一緒に入力します。`have hne : Real.sqrt 2 ≠ (((p - q) / 2 : ℚ) : ℝ) := by apply Irrational.ne_rat; exact irrational_sqrt_two_custom` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "`irrational_sqrt_two_custom` と `Irrational.ne_rat` から、`√2` はどの有理数とも等しくないと分かります。これを `hne` に取り出して、`hsqrt` と矛盾させましょう。補助命題は証明と一緒に入力します。`have hne : Real.sqrt 2 ≠ ((({p} - {q}) / 2 : ℚ) : ℝ) := by apply Irrational.ne_rat; exact irrational_sqrt_two_custom` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hne : Real.sqrt 2 ≠ (((p - q) / 2 : ℚ) : ℝ) := by apply Irrational.ne_rat; exact irrational_sqrt_two_custom
+  Hint (hidden := true) (strict := true) "今のゴールを示すために、使える仮定や定理を適用します。`apply {hne}` と入力しましょう。"
   apply hne
   exact hsqrt
 

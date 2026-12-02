@@ -20,14 +20,14 @@ Statement (a b : ℤ)
     (ha : ∃ k : ℤ, a = 2 * k)
     (hb : ∃ l : ℤ, b = 2 * l) :
     ∃ m : ℤ, a + b = 2 * m := by
-  Hint (hidden := true) "`ha` と `hb` から得られる係数をそれぞれ取り出しましょう。二つの等式を足して2をくくると、和はどんな整数の2倍になりますか。"
+  Hint (hidden := true) "`{ha}` と `hb` から得られる係数をそれぞれ取り出しましょう。二つの等式を足して2をくくると、和はどんな整数の2倍になりますか。"
   -- 二つの偶数の仮定から、それぞれの係数と等式を得る。
   rcases ha with ⟨k, hk⟩
   rcases hb with ⟨l, hl⟩
   -- 和を2倍の形に書くための整数を選ぶ。
   refine ⟨(k + l : ℤ), ?_⟩
   show a + b = 2 * (k + l)
-  Hint (hidden := true) "`rw [hk, hl]` でゴールの左辺を書き換えると、2をくくる段階を `ring` で分けて示せます。"
+  Hint (hidden := true) "`rw [{hk}, {hl}]` でゴールの左辺を書き換えると、2をくくる段階を `ring` で分けて示せます。"
   -- 仮定の等式で和を書き換えてから、2をくくる。
   rw [hk, hl]
   ring

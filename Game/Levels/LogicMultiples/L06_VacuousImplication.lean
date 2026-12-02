@@ -22,7 +22,7 @@ Leanでは `¬ P` は `P → False` として扱われます。`False` は矛盾
 Statement (P Q : Prop) (hnp : ¬ P) : P → Q := by
   Hint "`intro hp` で `{P}` を仮定しましょう。"
   intro hp
-  Hint "`hnp : ¬ P` と `hp : P` がそろっています。両方が同時に成り立つことはありません。`contradiction` で矛盾を見つけましょう。"
+  Hint "`{hnp} : ¬ {P}` と `{hp} : {P}` がそろっています。両方が同時に成り立つことはありません。`contradiction` で矛盾を見つけましょう。"
   contradiction
 
 NewTactic contradiction

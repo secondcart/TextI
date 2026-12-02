@@ -18,10 +18,9 @@ Introduction "
 Statement (P : Prop) : P ↔ P := by
   Hint "`constructor` で二方向に分けます。"
   constructor
-  Hint "左から右です。前問と同じように `intro hp` と `exact hp` を使いましょう。"
+  Hint "二方向とも同じ含意 `P → P` です。それぞれ `intro hp` で仮定を受け取り、ゴールと同じ命題の証明を `exact` で渡しましょう。"
   intro hp
   exact hp
-  Hint "右から左も別の含意です。改めて仮定を受け取って結論に渡しましょう。"
   intro hp
   exact hp
 

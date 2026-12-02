@@ -16,7 +16,9 @@ Statement : ∃! x : ℝ, x ^ 2 = 0 := by
   norm_num
   intro y hy
   rw [pow_two] at hy
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hor : {y} = 0 ∨ {y} = 0 := by apply mul_eq_zero.mp; exact {hy}` と入力しましょう。名前は自由に付けられます。"
   have hor : y = 0 ∨ y = 0 := by apply mul_eq_zero.mp; exact hy
+  Hint (hidden := true) (strict := true) "仮定や定理から必要な情報を取り出します。例えば `rcases {hor} with hz | hz` と入力しましょう。新しく付ける名前は自由です。"
   rcases hor with hz | hz
   exact hz
   exact hz

@@ -23,13 +23,13 @@ Introduction "
 /-- 連続する整数 `n` と `n + 1` の積が偶数であることを示してください。 -/
 Statement consecutive_product_even (n : ℤ) :
     IsEven (n * (n + 1)) := by
-  Hint "`rcases Int.even_or_odd' n with ⟨k, hk⟩` で整数 `k` と、偶数か奇数の形であることを示す `hk` を取り出しましょう。"
+  Hint (strict := true) "`rcases Int.even_or_odd' {n} with ⟨k, hk⟩` で整数 `k` と、偶数か奇数の形であることを示す `hk` を取り出しましょう。"
   rcases Int.even_or_odd' n with ⟨k, hk⟩
   Hint "`{hk}` は `∨` を含む仮定です。`rcases {hk} with heven | hodd` で二つの場合に分けましょう。"
   rcases hk with heven | hodd
   Hint "まず `{heven}` を使える場合です。`unfold IsEven` で積を2倍の形に書くゴールにしましょう。"
   unfold IsEven
-  Hint "`n = 2 * {k}` なので、積は `(2 * {k}) * (n + 1)` と書けます。2をくくった `use {k} * (n + 1)` で整数を指定しましょう。"
+  Hint "`{n} = 2 * {k}` なので、積は `(2 * {k}) * ({n} + 1)` と書けます。2をくくった `use {k} * ({n} + 1)` で整数を指定しましょう。"
   use k * (n + 1)
   Hint "`rw [{heven}]` で `n` を偶数の式に置き換えましょう。"
   rw [heven]
@@ -37,7 +37,7 @@ Statement consecutive_product_even (n : ℤ) :
   ring
   Hint "次は `{hodd}` を使える場合です。ここでも `unfold IsEven` で偶数の定義を開きましょう。"
   unfold IsEven
-  Hint "`n = 2 * {k} + 1` なので、`n + 1` は `2 * ({k} + 1)` です。積の2を除いた `use n * ({k} + 1)` で整数を指定しましょう。"
+  Hint "`{n} = 2 * {k} + 1` なので、`{n} + 1` は `2 * ({k} + 1)` です。積の2を除いた `use {n} * ({k} + 1)` で整数を指定しましょう。"
   use n * (k + 1)
   Hint "`rw [{hodd}]` で `n` を奇数の式に置き換えましょう。"
   rw [hodd]

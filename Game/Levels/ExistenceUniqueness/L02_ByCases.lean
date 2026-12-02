@@ -15,7 +15,7 @@ Introduction "
 Statement (P E : Prop)
     (hP : P → E)
     (hnP : ¬ P → E) : E := by
-  Hint "`by_cases hp : {P}` を実行して、`{P}` の真偽で場合を分けましょう。"
+  Hint (strict := true) "`by_cases hp : {P}` を実行して、`{P}` の真偽で場合を分けましょう。"
   by_cases hp : P
   Hint "この場合は `{hp} : {P}` があります。`apply {hP}` でゴールを `{P}` に変え、`exact {hp}` で閉じましょう。"
   apply hP

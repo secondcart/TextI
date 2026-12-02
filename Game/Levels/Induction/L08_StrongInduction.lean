@@ -21,13 +21,12 @@ Statement (P : ℕ → Prop)
     ∀ n, P n := by
   Hint "まず `intro n` で、任意の自然数 `n` を受け取りましょう。"
   intro n
-  Hint "`induction n using Nat.strong_induction_on` で、強い帰納法の定理を使って帰納段階に進みましょう。"
+  Hint "`induction {n} using Nat.strong_induction_on` で、強い帰納法の定理を使って帰納段階に進みましょう。"
   induction n using Nat.strong_induction_on
-  Hint "`rename_i k ih` で自然数と帰納法の仮定に名前を付けます。`ih : ∀ m, m < k → P m` が得られます。"
+  Hint "帰納段階の変数や仮定が自動名のままなら、`rename_i k ih` で名前を付けましょう。既に名前を付けた場合はこの操作は不要です。以下の名前は実際に付けた名前に合わせてください。いまのゴールは `P k` です。`apply {step}` すると、`k` より小さい任意の数について `P` が成立することが新しいゴールになります。"
   rename_i k ih
-  Hint "いまのゴールは `P k` です。`apply step` すると、`k` より小さい任意の数について `P` が成立することが新しいゴールになります。"
   apply step
-  Hint "このゴールは、そのまま帰納法の仮定 `ih` です。"
+  Hint "このゴールは、そのまま帰納法の仮定 `{ih}` です。"
   exact ih
 
 NewTheorem Nat.strong_induction_on

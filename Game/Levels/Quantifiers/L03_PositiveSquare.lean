@@ -17,6 +17,7 @@ Introduction "
 
 /-- 正の実数 `x` について、`x` の2乗も正であることを示してください。 -/
 Statement : ∀ x : ℝ, 0 < x → 0 < x ^ 2 := by
+  Hint (hidden := true) "外側の量化記号や含意を一段ずつ扱います。例えば `intro x hx` と入力しましょう。名前は自由です。"
   intro x hx
   Hint "ゴールは `{x}` の2乗が正であることです。`positivity` は仮定 `{hx}` を使い、正の数を自分自身に掛けた結果も正であることを確かめられます。"
   positivity

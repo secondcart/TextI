@@ -21,17 +21,23 @@ Statement coprime_square_three_ne (p q : ℕ) (hcop : Nat.Coprime p q) :
     p ^ 2 ≠ 3 * q ^ 2 := by
   Hint (hidden := true) "まず `intro hsq` で等式を仮定します。`p² = 3q²` から `3 ∣ p²` を示し、前問の `three_dvd_nat` で `3 ∣ p` を導きましょう。"
   intro hsq
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hp2 : 3 ∣ {p} ^ 2 := by exact ⟨{q} ^ 2, {hsq}⟩` と入力しましょう。名前は自由に付けられます。"
   have hp2 : 3 ∣ p ^ 2 := by exact ⟨q ^ 2, hsq⟩
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hp : 3 ∣ {p} := by apply three_dvd_nat; exact {hp2}` と入力しましょう。名前は自由に付けられます。"
   have hp : 3 ∣ p := by apply three_dvd_nat; exact hp2
-  Hint (hidden := true) "`obtain ⟨k, rfl⟩ := hp` で `p = 3k` と置きます。これを等式に代入して `q² = 3k²` を示すのが次の目標です。"
+  Hint (hidden := true) "`obtain ⟨k, rfl⟩ := {hp}` で `p = 3k` と置きます。これを等式に代入して `q² = 3k²` を示すのが次の目標です。"
   obtain ⟨k, rfl⟩ := hp
-  Hint (hidden := true) "`(3 * {k}) ^ 2 = 9 * {k} ^ 2` と展開すると、もとの等式を整理して `{q} ^ 2` が3の倍数だと分かります。第7問で使った、平方から元の数へ進む手順を繰り返しましょう。補助命題は証明と一緒に入力します。`have hscaled : (3 * {k}) ^ 2 = 9 * {k} ^ 2 := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "`(3 * {k}) ^ 2 = 9 * {k} ^ 2` と展開すると、もとの等式を整理して `{q} ^ 2` が3の倍数だと分かります。第7問で使った、平方から元の数へ進む手順を繰り返しましょう。補助命題は証明と一緒に入力します。`have hscaled : (3 * {k}) ^ 2 = 9 * {k} ^ 2 := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hscaled : (3 * k) ^ 2 = 9 * k ^ 2 := by ring
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hqeq : {q} ^ 2 = 3 * {k} ^ 2 := by linarith only [{hscaled}, {hsq}]` と入力しましょう。名前は自由に付けられます。"
   have hqeq : q ^ 2 = 3 * k ^ 2 := by linarith only [hscaled, hsq]
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hq2 : 3 ∣ {q} ^ 2 := by exact ⟨{k} ^ 2, {hqeq}⟩` と入力しましょう。名前は自由に付けられます。"
   have hq2 : 3 ∣ q ^ 2 := by exact ⟨k ^ 2, hqeq⟩
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hq : 3 ∣ {q} := by apply three_dvd_nat; exact {hq2}` と入力しましょう。名前は自由に付けられます。"
   have hq : 3 ∣ q := by apply three_dvd_nat; exact hq2
-  Hint (hidden := true) "`3` が `3 * k` と `q` の両方を割るので、`Nat.dvd_gcd` を使いましょう。ゴールは最大公約数が1であるという仮定と矛盾します。補助命題は証明と一緒に入力します。`have hgcd : 3 ∣ Nat.gcd (3 * k) q := by apply Nat.dvd_gcd; exact ⟨k, rfl⟩; exact hq` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "`3` が `3 * {k}` と `{q}` の両方を割るので、`Nat.dvd_gcd` を使いましょう。ゴールは最大公約数が1であるという仮定と矛盾します。補助命題は証明と一緒に入力します。`have hgcd : 3 ∣ Nat.gcd (3 * {k}) {q} := by apply Nat.dvd_gcd; exact ⟨{k}, rfl⟩; exact {hq}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hgcd : 3 ∣ Nat.gcd (3 * k) q := by apply Nat.dvd_gcd; exact ⟨k, rfl⟩; exact hq
+  Hint (hidden := true) (strict := true) "手元の等式や定理を使って書き換えましょう。`rw [{hcop}] at {hgcd}` と入力します。"
   rw [hcop] at hgcd
   norm_num at hgcd
 

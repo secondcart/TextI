@@ -16,6 +16,7 @@ Introduction "
 Statement :
     ∀ x : ℝ, 0 < x →
       ∃ y : ℝ, 0 < y ∧ y < x := by
+  Hint (hidden := true) "外側の量化記号や含意を一段ずつ扱います。例えば `intro x h` と入力しましょう。名前は自由です。"
   intro x h
   Hint (hidden := true) "数直線で0と `{x}` のちょうど真ん中を考えてみましょう。その位置は `{x}` を使ってどんな式で表せるでしょうか。"
   use x / 2

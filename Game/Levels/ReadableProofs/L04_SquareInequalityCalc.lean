@@ -17,10 +17,11 @@ Introduction "
 /-- 任意の実数 `x` と `y` について、途中式を使って `(x + y) ^ 2 ≤ 2 * (x ^ 2 + y ^ 2)` を示してください。 -/
 Statement (x y : ℝ) :
     (x + y) ^ 2 ≤ 2 * (x ^ 2 + y ^ 2) := by
-  Hint "補助命題は証明と一緒に入力します。`have hsq : 0 ≤ (x - y) ^ 2 := by apply sq_nonneg` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "補助命題は証明と一緒に入力します。`have hsq : 0 ≤ ({x} - {y}) ^ 2 := by apply sq_nonneg` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hsq : 0 ≤ (x - y) ^ 2 := by apply sq_nonneg
-  Hint "補助命題は証明と一緒に入力します。`have hexpand : (x + y) ^ 2 = 2 * (x ^ 2 + y ^ 2) - (x - y) ^ 2 := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "補助命題は証明と一緒に入力します。`have hexpand : ({x} + {y}) ^ 2 = 2 * ({x} ^ 2 + {y} ^ 2) - ({x} - {y}) ^ 2 := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hexpand : (x + y) ^ 2 = 2 * (x ^ 2 + y ^ 2) - (x - y) ^ 2 := by ring
+  Hint (hidden := true) (strict := true) "手元の等式や定理を使って書き換えましょう。`rw [{hexpand}]` と入力します。"
   rw [hexpand]
   linarith
 

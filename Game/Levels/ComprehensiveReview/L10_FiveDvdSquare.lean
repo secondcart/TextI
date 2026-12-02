@@ -19,18 +19,26 @@ Introduction "
 Statement five_dvd_of_square_nat (n : ℕ) (h : 5 ∣ n ^ 2) : 5 ∣ n := by
   Hint (hidden := true) "第2問を思い出しましょう。まず平方が5倍になることを表す整数（ここでは自然数）を取り出します。"
   rcases h with ⟨m, hm⟩
-  Hint (hidden := true) "商 n / 5 を証人に選び、余り0から4の五つの形を `omega` で示せます。補助命題は証明と一緒に入力します。`have hc : ∃ k : ℕ, n = 5 * k ∨ n = 5 * k + 1 ∨ n = 5 * k + 2 ∨ n = 5 * k + 3 ∨ n = 5 * k + 4 := by use n / 5; omega` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "商 n / 5 を証人に選び、余り0から4の五つの形を `omega` で示せます。補助命題は証明と一緒に入力します。`have hc : ∃ k : ℕ, {n} = 5 * k ∨ {n} = 5 * k + 1 ∨ {n} = 5 * k + 2 ∨ {n} = 5 * k + 3 ∨ {n} = 5 * k + 4 := by use {n} / 5; omega` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hc : ∃ k : ℕ, n = 5 * k ∨ n = 5 * k + 1 ∨ n = 5 * k + 2 ∨ n = 5 * k + 3 ∨ n = 5 * k + 4 := by use n / 5; omega
+  Hint (hidden := true) (strict := true) "仮定や定理から必要な情報を取り出します。例えば `rcases {hc} with ⟨k, h0 | h1 | h2 | h3 | h4⟩` と入力しましょう。新しく付ける名前は自由です。"
   rcases hc with ⟨k, h0 | h1 | h2 | h3 | h4⟩
   exact ⟨k, h0⟩
-  Hint (hidden := true) "余り1の場合は平方を5倍の式に1を足した形にします。`rw` と `ring` で等式を作り、`omega` で矛盾を示しましょう。補助命題は証明と一緒に入力します。`have hr : n ^ 2 = 5 * (5 * k ^ 2 + 2 * k) + 1 := by rw [h1]; ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "余り1の場合は平方を5倍の式に1を足した形にします。`rw` と `ring` で等式を作り、`omega` で矛盾を示しましょう。補助命題は証明と一緒に入力します。`have hr : {n} ^ 2 = 5 * (5 * {k} ^ 2 + 2 * {k}) + 1 := by rw [{h1}]; ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hr : n ^ 2 = 5 * (5 * k ^ 2 + 2 * k) + 1 := by rw [h1]; ring
+  Hint (hidden := true) (strict := true) "元の数を5で割った余りが1の場合です。平方の余りと整除の仮定が矛盾しています。新しい等式 `{hr}` を使い、`omega` でこの場合を閉じましょう。"
   omega
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hr : {n} ^ 2 = 5 * (5 * {k} ^ 2 + 4 * {k}) + 4 := by rw [{h2}]; ring` と入力しましょう。名前は自由に付けられます。"
   have hr : n ^ 2 = 5 * (5 * k ^ 2 + 4 * k) + 4 := by rw [h2]; ring
+  Hint (hidden := true) (strict := true) "元の数を5で割った余りが2の場合です。平方の余りと整除の仮定が矛盾しています。新しい等式 `{hr}` を使い、`omega` でこの場合を閉じましょう。"
   omega
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hr : {n} ^ 2 = 5 * (5 * {k} ^ 2 + 6 * {k} + 1) + 4 := by rw [{h3}]; ring` と入力しましょう。名前は自由に付けられます。"
   have hr : n ^ 2 = 5 * (5 * k ^ 2 + 6 * k + 1) + 4 := by rw [h3]; ring
+  Hint (hidden := true) (strict := true) "元の数を5で割った余りが3の場合です。平方の余りと整除の仮定が矛盾しています。新しい等式 `{hr}` を使い、`omega` でこの場合を閉じましょう。"
   omega
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hr : {n} ^ 2 = 5 * (5 * {k} ^ 2 + 8 * {k} + 3) + 1 := by rw [{h4}]; ring` と入力しましょう。名前は自由に付けられます。"
   have hr : n ^ 2 = 5 * (5 * k ^ 2 + 8 * k + 3) + 1 := by rw [h4]; ring
+  Hint (hidden := true) (strict := true) "元の数を5で割った余りが4の場合です。平方の余りと整除の仮定が矛盾しています。新しい等式 `{hr}` を使い、`omega` でこの場合を閉じましょう。"
   omega
 
 Conclusion "

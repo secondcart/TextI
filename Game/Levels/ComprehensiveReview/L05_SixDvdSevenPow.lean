@@ -25,9 +25,8 @@ Statement six_dvd_seven_pow_sub_one (n : ℕ) : (6 : ℤ) ∣ (7 : ℤ) ^ n - 1 
   induction n
   Hint (hidden := true) "指数が0なら、7の0乗は1なので、そこから1を引くと0です。0は6の倍数と `simp` で示せます。"
   simp
-  Hint (hidden := true) "次の指数を扱うゴールに進みました。`rename_i n ih` で、元の指数に `n`、その指数についての帰納法の仮定に `ih` と名前を付けます。"
+  Hint (hidden := true) "帰納段階の変数や仮定が自動名のままなら、`rename_i n ih` で名前を付けましょう。既に名前を付けた場合はこの操作は不要です。以下の名前は実際に付けた名前に合わせてください。帰納法の仮定には、`7 ^ n - 1` が6の倍数だと書かれています。`rcases ih with ⟨k, hk⟩` で、6を掛ける整数とその等式を取り出しましょう。"
   rename_i n ih
-  Hint (hidden := true) "帰納法の仮定には、`7 ^ {n} - 1` が6の倍数だと書かれています。`rcases {ih} with ⟨k, hk⟩` で、6を掛ける整数とその等式を取り出しましょう。"
   rcases ih with ⟨k, hk⟩
   Hint (hidden := true) "次の段階では、`7 ^ ({n} + 1) - 1` を前の段階の式の7倍に6を足した形で表せます。`{hk}` を代入して6をくくり、残る整数を `refine` で選びましょう。"
   refine ⟨7 * k + 1, ?_⟩

@@ -13,6 +13,7 @@ Introduction "
 
 /-- `P` と `Q` の仮定を使って、`P ∧ Q` を示してください。 -/
 Statement (P Q : Prop) : P → Q → P ∧ Q := by
+  Hint (hidden := true) "外側の量化記号や含意を一段ずつ扱います。例えば `intro hp hq` と入力しましょう。名前は自由です。"
   intro hp hq
   Hint "いまのゴールは `P ∧ Q` です。`constructor` で `P` を示すゴールと `Q` を示すゴールに分けましょう。"
   constructor

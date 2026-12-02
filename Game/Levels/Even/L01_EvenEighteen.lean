@@ -22,6 +22,7 @@ Typewriterに `unfold IsEven` を入力し、実行したらゴールの変化�
 
 /-- 18が偶数であることを示してください。 -/
 Statement : IsEven 18 := by
+  Hint (hidden := true) "定義を展開し、条件を具体的な形で考えましょう。`unfold IsEven` と入力します。"
   unfold IsEven
   Hint "`use` は、『存在する』と示したいものに具体的な値を指定するタクティクです。2倍すると18になる整数は9なので、`use 9` と書きます。すると、選んだ9について `18 = 2 * 9` を示すゴールが残ります。"
   use 9

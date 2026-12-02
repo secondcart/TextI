@@ -36,15 +36,15 @@ Statement odd_of_odd_square_custom (n : ℤ) :
   apply not_even_is_odd
   Hint (hidden := true) "ゴールは `¬ IsEven n` です。`intro heven` と書いて、`n` が偶数だと仮定しましょう。矛盾を示すゴールになります。"
   intro heven
-  Hint (hidden := true) "最初の仮定 `{hodd_sq}` は、`n ^ 2` が奇数であるというものです。補助命題は証明と一緒に入力します。`have hnot : ¬ IsEven (n ^ 2) := by apply odd_not_even_custom; exact {hodd_sq}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "最初の仮定 `{hodd_sq}` は、`{n} ^ 2` が奇数であるというものです。補助命題は証明と一緒に入力します。`have hnot : ¬ IsEven ({n} ^ 2) := by apply odd_not_even_custom; exact {hodd_sq}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hnot : ¬ IsEven (n ^ 2) := by apply odd_not_even_custom; exact hodd_sq
-  Hint (hidden := true) "`hnot : ¬ IsEven (n ^ 2)` があります。現在のゴール `False` を示すため、`apply hnot` で『`n ^ 2` は偶数』というゴールに変えましょう。"
+  Hint (hidden := true) "`{hnot} : ¬ IsEven (n ^ 2)` があります。現在のゴール `False` を示すため、`apply {hnot}` で『`n ^ 2` は偶数』というゴールに変えましょう。"
   apply hnot
   Hint (hidden := true) "ゴールは `IsEven (n ^ 2)` です。`pow_two` は `n ^ 2 = n * n` という定理なので、`rw [pow_two]` でゴールを `IsEven (n * n)` に書き換えられます。"
   rw [pow_two]
   Hint (hidden := true) "ゴールが `IsEven (n * n)` になりました。第1回の `even_mul` を `apply even_mul` で使うと、『`n` は偶数』を示せばよくなります。"
   apply even_mul
-  Hint (hidden := true) "最後のゴールは `IsEven n` です。これは先ほどの仮定 `{heven}` を `exact heven` で使えば完了します。"
+  Hint (hidden := true) "最後のゴールは `IsEven n` です。これは先ほどの仮定 `{heven}` を `exact {heven}` で使えば完了します。"
   exact heven
 
 NewTheorem pow_two

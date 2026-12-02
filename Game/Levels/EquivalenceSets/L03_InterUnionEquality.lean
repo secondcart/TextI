@@ -50,21 +50,20 @@ Statement {α : Type*} (A B C : Set α) :
   rcases hab with ⟨ha, hb⟩
   Hint "ゴールは `{x} ∈ {A} ∩ ({B} ∪ {C})` です。まず `constructor` で、二つの所属に分けましょう。"
   constructor
-  Hint "`{x} ∈ {A}` は仮定 `ha` で示せます。"
+  Hint "`{x} ∈ {A}` は仮定 `{ha}` で示せます。`exact {ha}` と入力しましょう。"
   exact ha
   Hint "`{x} ∈ {B} ∪ {C}` では `left` で `{B}` の側を選びます。"
   left
-  Hint "`{x} ∈ {B}` は仮定 `hb` で示せます。"
+  Hint "`{x} ∈ {B}` は仮定 `{hb}` で示せます。"
   exact hb
   Hint "`rcases {hac} with ⟨ha, hc⟩` で、`{x}` が `{A}` と `{C}` に入ることを取り出します。"
   rcases hac with ⟨ha, hc⟩
   Hint "同じく共通部分のゴールを `constructor` で二つに分けましょう。"
   constructor
-  Hint "`{x} ∈ {A}` は仮定 `ha` で示せます。"
   exact ha
   Hint "`{x} ∈ {B} ∪ {C}` では `right` で `{C}` の側を選びます。"
   right
-  Hint "`{x} ∈ {C}` は仮定 `hc` で示せます。"
+  Hint "`{x} ∈ {C}` は仮定 `{hc}` で示せます。"
   exact hc
 
 NewDefinition Or.inl Or.inr

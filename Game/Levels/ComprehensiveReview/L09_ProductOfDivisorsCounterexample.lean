@@ -13,11 +13,17 @@ Introduction "
 Statement : ¬ (∀ a b c : ℕ, 1 < a → 1 < b → a ∣ c → b ∣ c → (a * b) ∣ c) := by
   Hint (hidden := true) "両方で割り切れる小さな値を選び、二つの約数の積と比べましょう。"
   intro h
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have ha : 4 ∣ (12 : ℕ) := by norm_num` と入力しましょう。名前は自由に付けられます。"
   have ha : 4 ∣ (12 : ℕ) := by norm_num
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hb : 6 ∣ (12 : ℕ) := by norm_num` と入力しましょう。名前は自由に付けられます。"
   have hb : 6 ∣ (12 : ℕ) := by norm_num
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have h4 : 1 < (4 : ℕ) := by norm_num` と入力しましょう。名前は自由に付けられます。"
   have h4 : 1 < (4 : ℕ) := by norm_num
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have h6 : 1 < (6 : ℕ) := by norm_num` と入力しましょう。名前は自由に付けられます。"
   have h6 : 1 < (6 : ℕ) := by norm_num
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hbad := {h} 4 6 12 {h4} {h6} {ha} {hb}` と入力しましょう。名前は自由に付けられます。"
   have hbad := h 4 6 12 h4 h6 ha hb
+  Hint (hidden := true) (strict := true) "現在のゴールと仮定を確認し、`norm_num at {hbad}` で示しましょう。"
   norm_num at hbad
 
 Conclusion "

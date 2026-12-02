@@ -23,11 +23,11 @@ Introduction "
 
 /-- `even_mul` を証明してください。仮定 `ha : IsEven a` から取り出せる等式に注目しましょう。 -/
 Statement even_mul (a b : ℤ) (ha : IsEven a) : IsEven (a * b) := by
-  Hint (hidden := true) "まず `ha : IsEven a` を定義の内容に戻して考えましょう。`rcases ha with ⟨k, hk⟩` とすると、整数 `k` と `a = 2 * k` という等式が得られます。"
+  Hint (hidden := true) "まず `{ha} : IsEven a` を定義の内容に戻して考えましょう。`rcases {ha} with ⟨k, hk⟩` とすると、整数 `k` と `a = 2 * k` という等式が得られます。"
   rcases ha with ⟨k, hk⟩
   Hint (hidden := true) "結論も偶数の定義に戻します。`unfold IsEven` と入力すると、ある整数を一つ選ぶゴールになります。"
   unfold IsEven
-  Hint (hidden := true) "`a = 2 * {k}` なので、`a * b = (2 * {k}) * b = 2 * ({k} * b)` となります。2倍する整数として何を選べばよいでしょうか。"
+  Hint (hidden := true) "`a = 2 * {k}` なので、`a * {b} = (2 * {k}) * {b} = 2 * ({k} * {b})` となります。2倍する整数として何を選べばよいでしょうか。"
   use k * b
   Hint (hidden := true) "仮定から得た等式 `{hk}` を使い、`rw [{hk}]` で `a` を `2 * {k}` に書き換えます。"
   rw [hk]

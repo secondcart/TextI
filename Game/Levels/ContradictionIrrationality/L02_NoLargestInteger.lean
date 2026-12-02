@@ -22,7 +22,7 @@ Statement no_largest_integer :
   intro h
   Hint "`rcases {h} with ⟨M, hM⟩` で、整数 `M` と、どの整数も `M` 以下だという証明 `hM` を取り出しましょう。"
   rcases h with ⟨M, hM⟩
-  Hint "`{hM}` はどの整数も `{M}` 以下という仮定です。補助命題は証明と一緒に入力します。`have hbad : {M} + 1 ≤ {M} := by apply {hM}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "`{hM}` はどの整数も `{M}` 以下という仮定です。補助命題は証明と一緒に入力します。`have hbad : {M} + 1 ≤ {M} := by apply {hM}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hbad : M + 1 ≤ M := by apply hM
   Hint "`{M} + 1` は `{M}` より大きいので、`{hbad}` は成り立ちません。整数の不等式の矛盾を `omega` で示しましょう。"
   omega

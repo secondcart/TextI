@@ -15,7 +15,7 @@ Introduction "
 Statement (P : Prop) : P → P := by
   Hint "`intro hp` で、含意の左側を仮定として受け取りましょう。"
   intro hp
-  Hint "ゴールと同じ命題の証明が仮定にあります。`exact hp` で渡しましょう。"
+  Hint "ゴールと同じ命題の証明が仮定にあります。`exact {hp}` で渡しましょう。"
   exact hp
 
 NewTactic intro exact

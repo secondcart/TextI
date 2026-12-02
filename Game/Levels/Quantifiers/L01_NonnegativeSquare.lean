@@ -15,6 +15,7 @@ Introduction "
 
 /-- どの実数 `x` についても、`x` の2乗が0以上であることを示してください。 -/
 Statement : ∀ x : ℝ, 0 ≤ x ^ 2 := by
+  Hint (hidden := true) "外側の量化記号や含意を一段ずつ扱います。例えば `intro x` と入力しましょう。名前は自由です。"
   intro x
   Hint "`sq_nonneg {x}` で `0 ≤ {x} ^ 2` の証明を得られます。ゴールと同じ命題なので `exact sq_nonneg {x}` と書きましょう。"
   exact sq_nonneg x

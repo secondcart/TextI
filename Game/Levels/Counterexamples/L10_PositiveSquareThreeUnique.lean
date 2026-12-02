@@ -18,11 +18,11 @@ Introduction "
 
 /-- 正で、2乗すると3になる実数がただ一つ存在することを示してください。 -/
 Statement : ∃! x : ℝ, 0 < x ∧ x ^ 2 = 3 := by
-  Hint "補助命題は証明と一緒に入力します。`have hpos : 0 < Real.sqrt 3 := by apply Real.sqrt_pos.mpr; norm_num` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "補助命題は証明と一緒に入力します。`have hpos : 0 < Real.sqrt 3 := by apply Real.sqrt_pos.mpr; norm_num` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hpos : 0 < Real.sqrt 3 := by apply Real.sqrt_pos.mpr; norm_num
-  Hint "補助命題は証明と一緒に入力します。`have hsq : (Real.sqrt 3) ^ 2 = 3 := by apply Real.sq_sqrt; norm_num` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "補助命題は証明と一緒に入力します。`have hsq : (Real.sqrt 3) ^ 2 = 3 := by apply Real.sq_sqrt; norm_num` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hsq : (Real.sqrt 3) ^ 2 = 3 := by apply Real.sq_sqrt; norm_num
-  Hint "`refine ⟨Real.sqrt 3, ⟨hpos, hsq⟩, ?_⟩` で、候補と二つの条件の証明を渡しましょう。`?_` のところに一意性のゴールが残ります。"
+  Hint "`refine ⟨Real.sqrt 3, ⟨{hpos}, {hsq}⟩, ?_⟩` で、候補と二つの条件の証明を渡しましょう。`?_` のところに一意性のゴールが残ります。"
   refine ⟨Real.sqrt 3, ⟨hpos, hsq⟩, ?_⟩
   Hint "一意性のゴールでは、任意の解 `y` とその条件 `hy` を `intro y hy` で受け取ります。"
   intro y hy

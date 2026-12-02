@@ -16,8 +16,9 @@ Introduction "
 Statement :
     ¬ (∀ a b c : ℝ, a * b = a * c → b = c) := by
   intro h
-  Hint (hidden := true) "共通因子にどの値を選べば、掛ける相手が違っていても二つの積が等しくなるでしょうか。補助命題は証明と一緒に入力します。`have hprod : (0 : ℝ) * 1 = 0 * 2 := by norm_num` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "共通因子にどの値を選べば、掛ける相手が違っていても二つの積が等しくなるでしょうか。補助命題は証明と一緒に入力します。`have hprod : (0 : ℝ) * 1 = 0 * 2 := by norm_num` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hprod : (0 : ℝ) * 1 = 0 * 2 := by norm_num
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hbad : (1 : ℝ) = 2 := {h} 0 1 2 {hprod}` と入力しましょう。名前は自由に付けられます。"
   have hbad : (1 : ℝ) = 2 := h 0 1 2 hprod
   Hint (hidden := true) "選んだ値で全称命題を使った結果が `{hbad}` です。等式の両辺の値を調べてみましょう。"
   norm_num at hbad

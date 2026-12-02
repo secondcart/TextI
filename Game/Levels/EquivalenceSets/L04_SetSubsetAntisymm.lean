@@ -19,9 +19,8 @@ Statement {α : Type*} (A B : Set α)
     A = B := by
   Hint "`apply Set.Subset.antisymm` で、集合の等号を二方向の包含のゴールに分けましょう。"
   apply Set.Subset.antisymm
-  Hint "最初のゴール `{A} ⊆ {B}` は `exact {hAB}` で示せます。"
+  Hint "現在の包含のゴールと同じ型の仮定を選び、`exact` で渡しましょう。例えば `exact {hAB}` が使えます。"
   exact hAB
-  Hint "次のゴール `{B} ⊆ {A}` は `exact {hBA}` で示せます。"
   exact hBA
 
 NewTheorem Set.Subset.antisymm

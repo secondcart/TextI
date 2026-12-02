@@ -18,7 +18,7 @@ Statement {α : Type*} (A : Set α) : A ∩ A = A := by
   Hint "`constructor` で二方向の含意に分けます。"
   constructor
   intro hx
-  Hint "共通部分への所属を `rcases hx with ⟨ha, hb⟩` で分け、片方を `exact ha` で使いましょう。"
+  Hint "共通部分への所属を `rcases {hx} with ⟨ha, hb⟩` で分け、片方を `exact ha` で使いましょう。"
   rcases hx with ⟨ha, hb⟩
   exact ha
   intro ha

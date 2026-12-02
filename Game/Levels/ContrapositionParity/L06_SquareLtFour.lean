@@ -31,8 +31,8 @@ Statement square_lt_four (x : ℝ) :
   push Not
   Hint "`rcases {hx} with hlo | hhi` で、数直線の左側と右側の場合に分けましょう。"
   rcases hx with hlo | hhi
-  Hint "`{x} ≤ -2` の場合です。`({x} + 2) ^ 2 ≥ 0` から `{x} ^ 2` の下限を作り、`{hlo}` と組み合わせる方針を考えましょう。"
-  Hint (hidden := true) "平方を展開すると `{x} ^ 2 + 4 * {x} + 4 ≥ 0` です。補助命題は証明と一緒に入力します。`have h : {x} ^ 2 ≥ -4 * {x} - 4 := by linarith only [sq_nonneg ({x} + 2)]` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "`{x} ≤ -2` の場合です。`({x} + 2) ^ 2 ≥ 0` から `{x} ^ 2` の下限を作り、`{hlo}` と組み合わせる方針を考えましょう。"
+  Hint (hidden := true) (strict := true) "平方を展開すると `{x} ^ 2 + 4 * {x} + 4 ≥ 0` です。補助命題は証明と一緒に入力します。`have h : {x} ^ 2 ≥ -4 * {x} - 4 := by linarith only [sq_nonneg ({x} + 2)]` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have h : x ^ 2 ≥ -4 * x - 4 := by linarith only [sq_nonneg (x + 2)]
   Hint "`{hlo}` があるので、`-4 * {x} - 4` は4以上です。`linarith only [{h}, {hlo}]` でこの下限と `{h}` を組み合わせましょう。"
   linarith only [h, hlo]

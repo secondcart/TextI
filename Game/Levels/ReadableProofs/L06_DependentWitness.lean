@@ -16,7 +16,7 @@ Statement :
     ∀ x : ℝ, ∃ y : ℝ, x < y := by
   Hint "`intro x` で任意の実数 `x` を受け取りましょう。"
   intro x
-  Hint "`refine ⟨x + 1, ?_⟩` で、受け取った `x` より1大きい実数を `y` に選びましょう。"
+  Hint "`refine ⟨{x} + 1, ?_⟩` で、受け取った `{x}` より1大きい実数を `y` に選びましょう。"
   refine ⟨x + 1, ?_⟩
   Hint "残った `x < x + 1` を `linarith` で示しましょう。"
   linarith

@@ -21,11 +21,11 @@ Statement :
   intro n
   Hint "`intro hn` で、`n` がある整数の2倍であるという仮定を受け取りましょう。"
   intro hn
-  Hint "`rcases hn with ⟨k, hk⟩` で、存在が分かっている整数 `k` と等式 `hk` を取り出しましょう。"
+  Hint "`rcases {hn} with ⟨k, hk⟩` で、存在が分かっている整数 `k` と等式 `hk` を取り出しましょう。"
   rcases hn with ⟨k, hk⟩
-  Hint "`hk` から `n ^ 2 = (2 * k) ^ 2` です。これは `2 * (2 * k ^ 2)` と書けるので、`use 2 * k ^ 2` で結論の整数を選びましょう。"
+  Hint "`hk` から `n ^ 2 = (2 * {k}) ^ 2` です。これは `2 * (2 * {k} ^ 2)` と書けるので、`use 2 * {k} ^ 2` で結論の整数を選びましょう。"
   use 2 * k ^ 2
-  Hint "`rw [hk]` で `n` を `2 * k` に置き換えましょう。"
+  Hint "`rw [{hk}]` で `n` を `2 * k` に置き換えましょう。"
   rw [hk]
   Hint "残った等式を `ring` で確かめましょう。"
   ring

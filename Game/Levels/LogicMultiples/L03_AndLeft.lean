@@ -13,6 +13,7 @@ Introduction "
 
 /-- `P ∧ Q` の仮定から、左側の `P` を示してください。 -/
 Statement (P Q : Prop) : P ∧ Q → P := by
+  Hint (hidden := true) "外側の量化記号や含意を一段ずつ扱います。例えば `intro h` と入力しましょう。名前は自由です。"
   intro h
   Hint "`{h} : P ∧ Q` から、`{h}.1` が `P` の証明、`{h}.2` が `Q` の証明です。今回のゴールは `P` なので、`exact {h}.1` が使えます。"
   exact h.1

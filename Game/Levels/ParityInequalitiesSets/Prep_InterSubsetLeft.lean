@@ -17,9 +17,9 @@ Introduction "
 Statement {α : Type*} (A B : Set α) : A ∩ B ⊆ A := by
   Hint "`intro x hx` で任意の元と共通部分への所属を受け取ります。"
   intro x hx
-  Hint "共通部分への所属は連言です。`rcases hx with ⟨ha, hb⟩` で二つに分けましょう。"
+  Hint "共通部分への所属は連言です。`rcases {hx} with ⟨ha, hb⟩` で二つに分けましょう。"
   rcases hx with ⟨ha, hb⟩
-  Hint "ゴールは A への所属です。`exact ha` で閉じられます。"
+  Hint "ゴールは A への所属です。`exact {ha}` で閉じられます。"
   exact ha
 
 Conclusion "任意の x が共通部分に入るなら、A にも B にも入ります。A に入るという仮定だけを使って、包含の定義を満たしました。次は入れ子になった共通部分でこの操作を繰り返します。"

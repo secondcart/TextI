@@ -21,13 +21,13 @@ Introduction "
 /-- 0から `n` までの自然数の和が `(n + 1) ^ 2` より小さいことを示してください。 -/
 Statement (n : ℕ) :
     (∑ i ∈ Finset.range (n + 1), i) < (n + 1) ^ 2 := by
-  Hint (hidden := true) "`n` が一つ増えると、和には最後の項だけが足されます。`n` で成り立つ不等式を次の段階に使えるか考えましょう。"
+  Hint (hidden := true) "`{n}` が一つ増えると、和には最後の項だけが足されます。`{n}` で成り立つ不等式を次の段階に使えるか考えましょう。"
   induction n
   norm_num
   rename_i k ih
   Hint (hidden := true) "新しい和を、それまでの和と最後の項に分けてみましょう。それまでの和は帰納法の仮定で評価できます。"
   rw [Finset.sum_range_succ]
-  Hint (hidden := true) "中間の値 `(k + 1) ^ 2 + (k + 1)` を選び、`refine lt_of_lt_of_le (b := (k + 1) ^ 2 + (k + 1)) ?_ ?_` で二つの不等式に分けましょう。"
+  Hint (hidden := true) "中間の値 `({k} + 1) ^ 2 + ({k} + 1)` を選び、`refine lt_of_lt_of_le (b := ({k} + 1) ^ 2 + ({k} + 1)) ?_ ?_` で二つの不等式に分けましょう。"
   refine lt_of_lt_of_le (b := (k + 1) ^ 2 + (k + 1)) ?_ ?_
   Hint (hidden := true) "第一のゴールは帰納法の仮定の両辺に `k + 1` を加えた不等式です。`omega` で示しましょう。"
   omega

@@ -27,23 +27,23 @@ Statement : ∀ n : ℕ, 2 ≤ n → ∃ p : ℕ, Nat.Prime p ∧ p ∣ n := by
   Hint "`rename_i k ih` で自然数と帰納法の仮定を命名し、`intro hk` で `2 ≤ k` の仮定を受け取りましょう。"
   rename_i k ih
   intro hk
-  Hint "`by_cases hp : Nat.Prime k` で `k` が素数かどうかの場合に分けます。"
+  Hint (strict := true) "`by_cases hp : Nat.Prime {k}` で `{k}` が素数かどうかの場合に分けます。"
   by_cases hp : Nat.Prime k
-  Hint "`k` 自身が素数なら、探している素因数は `k` です。`refine ⟨k, hp, 1, ?_⟩` とすると、素数 `k` を選び、`k = k * 1` を示すゴールが残ります。"
+  Hint "`{k}` 自身が素数なら、探している素因数は `{k}` です。`refine ⟨{k}, {hp}, 1, ?_⟩` とすると、素数 `{k}` を選び、`{k} = {k} * 1` を示すゴールが残ります。"
   refine ⟨k, hp, 1, ?_⟩
   ring
-  Hint "`k` が素数でない場合、`Nat.exists_dvd_of_not_prime2 hk hp` は、仮定 `hk : 2 ≤ k` と `hp : ¬ Nat.Prime k` を受け取って小さい約数の存在の証明を返します。`have hex : ∃ m : ℕ, m ∣ k ∧ 2 ≤ m ∧ m < k := Nat.exists_dvd_of_not_prime2 hk hp` でその証明に名前を付けます。"
+  Hint (strict := true) "`{k}` が素数でない場合、`Nat.exists_dvd_of_not_prime2 {hk} {hp}` は、仮定 `{hk} : 2 ≤ {k}` と `{hp} : ¬ Nat.Prime {k}` を受け取って小さい約数の存在の証明を返します。`have hex : ∃ m : ℕ, m ∣ {k} ∧ 2 ≤ m ∧ m < {k} := Nat.exists_dvd_of_not_prime2 {hk} {hp}` でその証明に名前を付けます。"
   have hex : ∃ m : ℕ, m ∣ k ∧ 2 ≤ m ∧ m < k := Nat.exists_dvd_of_not_prime2 hk hp
-  Hint "存在を示したので、`rcases hex with ⟨m, hmk, hm2, hmlt⟩` で、小さい約数 `m` と三つの性質を取り出しましょう。"
+  Hint "存在を示したので、`rcases {hex} with ⟨m, hmk, hm2, hmlt⟩` で、小さい約数 `m` と三つの性質を取り出しましょう。"
   rcases hex with ⟨m, hmk, hm2, hmlt⟩
-  Hint "次は `m` に強い帰納法の仮定 `ih` を適用します。`ih m hmlt hm2` は、自然数 `m`、`hmlt : m < k`、`hm2 : 2 ≤ m` を順に渡した証明です。`have hprime : ∃ p : ℕ, Nat.Prime p ∧ p ∣ m := ih m hmlt hm2` と入力しましょう。"
+  Hint (strict := true) "次は `{m}` に強い帰納法の仮定 `{ih}` を適用します。`{ih} {m} {hmlt} {hm2}` は、自然数 `{m}`、`{hmlt} : {m} < k`、`{hm2} : 2 ≤ {m}` を順に渡した証明です。`have hprime : ∃ p : ℕ, Nat.Prime p ∧ p ∣ {m} := {ih} {m} {hmlt} {hm2}` と入力しましょう。"
   have hprime : ∃ p : ℕ, Nat.Prime p ∧ p ∣ m := ih m hmlt hm2
-  Hint "`rcases hprime with ⟨p, hpp, hpm⟩` で素因数 `p` を取り出します。"
+  Hint "`rcases {hprime} with ⟨p, hpp, hpm⟩` で素因数 `p` を取り出します。"
   rcases hprime with ⟨p, hpp, hpm⟩
-  Hint "`m ∣ k` と `p ∣ m` から、それぞれ商を取り出します。`rcases hmk with ⟨b, hb⟩`、`rcases hpm with ⟨a, ha⟩` を使いましょう。"
+  Hint "`m ∣ k` と `p ∣ m` から、それぞれ商を取り出します。`rcases {hmk} with ⟨b, hb⟩`、`rcases hpm with ⟨a, ha⟩` を使いましょう。"
   rcases hmk with ⟨b, hb⟩
   rcases hpm with ⟨a, ha⟩
-  Hint "`k = m * b` と `m = p * a` が得られました。これを合わせると `k = p * (a * b)` です。`refine ⟨p, hpp, a * b, ?_⟩` で証人を指定し、`rw [hb, ha]`、`ring` と進めましょう。"
+  Hint "`k = m * {b}` と `m = {p} * {a}` が得られました。これを合わせると `k = {p} * ({a} * {b})` です。`refine ⟨{p}, {hpp}, {a} * {b}, ?_⟩` で証人を指定し、`rw [hb, ha]`、`ring` と進めましょう。"
   refine ⟨p, hpp, a * b, ?_⟩
   rw [hb, ha]
   ring

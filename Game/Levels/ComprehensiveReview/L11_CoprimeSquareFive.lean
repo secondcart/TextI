@@ -17,17 +17,25 @@ Statement coprime_square_five_ne (p q : ℕ) (hcop : Nat.Coprime p q) :
     p ^ 2 ≠ 5 * q ^ 2 := by
   Hint (hidden := true) "等式の右辺は5の倍数です。前問を使うと、`p` 自身も5の倍数に書けます。"
   intro h
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hp2 : 5 ∣ {p} ^ 2 := ⟨{q} ^ 2, {h}⟩` と入力しましょう。名前は自由に付けられます。"
   have hp2 : 5 ∣ p ^ 2 := ⟨q ^ 2, h⟩
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hp : 5 ∣ {p} := five_dvd_of_square_nat {p} {hp2}` と入力しましょう。名前は自由に付けられます。"
   have hp : 5 ∣ p := five_dvd_of_square_nat p hp2
+  Hint (hidden := true) (strict := true) "存在する対象とその性質を取り出しましょう。例えば `obtain ⟨k, rfl⟩ := {hp}` と入力します。"
   obtain ⟨k, rfl⟩ := hp
-  Hint (hidden := true) "補助命題は証明と一緒に入力します。`have hid : (5 * k) ^ 2 = 5 * (5 * k ^ 2) := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "補助命題は証明と一緒に入力します。`have hid : (5 * {k}) ^ 2 = 5 * (5 * {k} ^ 2) := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hid : (5 * k) ^ 2 = 5 * (5 * k ^ 2) := by ring
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hqeq : {q} ^ 2 = 5 * {k} ^ 2 := by linarith only [{h}, {hid}]` と入力しましょう。名前は自由に付けられます。"
   have hqeq : q ^ 2 = 5 * k ^ 2 := by linarith only [h, hid]
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hq2 : 5 ∣ {q} ^ 2 := ⟨{k} ^ 2, {hqeq}⟩` と入力しましょう。名前は自由に付けられます。"
   have hq2 : 5 ∣ q ^ 2 := ⟨k ^ 2, hqeq⟩
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hq : 5 ∣ {q} := five_dvd_of_square_nat {q} {hq2}` と入力しましょう。名前は自由に付けられます。"
   have hq : 5 ∣ q := five_dvd_of_square_nat q hq2
-  Hint (hidden := true) "5は両方の数を割り切ります。二つの数の最大公約数について何が言えるでしょうか。"
+  Hint (hidden := true) (strict := true) "5は両方の数を割り切ります。二つの数の最大公約数について何が言えるでしょうか。"
   have hgcd : 5 ∣ Nat.gcd (5 * k) q := Nat.dvd_gcd ⟨k, rfl⟩ hq
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hgcd_one : Nat.gcd (5 * {k}) {q} = 1 := by exact {hcop}` と入力しましょう。名前は自由に付けられます。"
   have hgcd_one : Nat.gcd (5 * k) q = 1 := by exact hcop
+  Hint (hidden := true) (strict := true) "手元の等式や定理を使って書き換えましょう。`rw [{hgcd_one}] at {hgcd}` と入力します。"
   rw [hgcd_one] at hgcd
   norm_num at hgcd
 

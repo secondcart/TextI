@@ -19,20 +19,15 @@ Statement even_add_readable (a b : ℤ)
     (ha : ∃ k : ℤ, a = 2 * k)
     (hb : ∃ l : ℤ, b = 2 * l) :
     ∃ m : ℤ, a + b = 2 * m := by
-  Hint "`rcases ha with ⟨k, hk⟩` で、`a` に対応する整数 `k` と等式を取り出しましょう。"
+  Hint "`rcases {ha} with ⟨k, hk⟩` で、`a` に対応する整数 `k` と等式を取り出しましょう。"
   rcases ha with ⟨k, hk⟩
-  Hint "`rcases hb with ⟨l, hl⟩` で、`b` に対応する整数 `l` と等式を取り出しましょう。"
+  Hint "`rcases {hb} with ⟨l, hl⟩` で、`b` に対応する整数 `l` と等式を取り出しましょう。"
   rcases hb with ⟨l, hl⟩
-  Hint "`refine ⟨k + l, ?_⟩` で、二つの整数の和を選びます。残った `?_` では `a + b = 2 * (k + l)` を証明します。"
+  Hint "`refine ⟨{k} + {l}, ?_⟩` で、二つの整数の和を選びます。残った `?_` では `a + b = 2 * ({k} + {l})` を証明します。"
   refine ⟨k + l, ?_⟩
-  Hint "`show a + b = 2 * (k + l)` と書くと、読者にここから示す式が伝わります。"
+  Hint "読者にここから示す式を伝えるため、`show {a} + {b} = 2 * ({k} + {l})` と書けます。既に同じ式を明示したならこの操作は不要です。次に `rw [{hk}, {hl}]` で仮定を代入し、`ring` で等式を整理しましょう。"
   show a + b = 2 * (k + l)
-  Hint "最初の行は `hk` と `hl` を使って書き換え、次の行は `ring` で確かめます。各タクティクを1行ずつ入力し、ゴールの変化を確認しましょう。
 
-```lean
-rw [hk, hl]
-ring
-```"
   rw [hk, hl]
   Hint "代入後は `2 * k + 2 * l = 2 * (k + l)` を示すゴールです。`ring` で整理しましょう。"
   ring

@@ -23,7 +23,7 @@ Statement (n : ℕ) :
   apply Nat.div_eq_of_eq_mul_right
   Hint (hidden := true) "分母が正であること、すなわち `0 < 6` を `norm_num` で示します。"
   norm_num
-  Hint (hidden := true) "残った掛け算の等式を `induction n` で証明しましょう。"
+  Hint (hidden := true) "残った掛け算の等式を `induction {n}` で証明しましょう。"
   induction n
   simp
   rename_i k ih

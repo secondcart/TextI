@@ -19,12 +19,15 @@ Introduction "
 Statement :
     ¬ (∀ f : ℝ → ℝ, Continuous f → ∃ m : ℝ, ∀ x : ℝ, f x ≤ f m) := by
   intro h
-  Hint (hidden := true) "入力と出力が同じになる恒等関数 `fun x : ℝ => x` を考えてみましょう。その連続性は `continuous_id` で示せます。補助命題は証明と一緒に入力します。`have hid : Continuous (fun x : ℝ => x) := by exact continuous_id` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "入力と出力が同じになる恒等関数 `fun x : ℝ => x` を考えてみましょう。その連続性は `continuous_id` で示せます。補助命題は証明と一緒に入力します。`have hid : Continuous (fun x : ℝ => x) := by exact continuous_id` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hid : Continuous (fun x : ℝ => x) := by exact continuous_id
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hmax : ∃ m : ℝ, ∀ x : ℝ, (fun t : ℝ => t) x ≤ (fun t : ℝ => t) m := by apply {h}; exact {hid}` と入力しましょう。名前は自由に付けられます。"
   have hmax : ∃ m : ℝ, ∀ x : ℝ, (fun t : ℝ => t) x ≤ (fun t : ℝ => t) m := by apply h; exact hid
+  Hint (hidden := true) (strict := true) "仮定や定理から必要な情報を取り出します。例えば `rcases {hmax} with ⟨m, hm⟩` と入力しましょう。新しく付ける名前は自由です。"
   rcases hmax with ⟨m, hm⟩
-  Hint (hidden := true) "最大となる入力 `m` があると仮定しました。`m + 1` を入力すれば、仮定 `hm` からどのような不等式が出るでしょうか。補助命題は証明と一緒に入力します。`have hbad : m + 1 ≤ m := by apply hm` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "最大となる入力 `{m}` があると仮定しました。`{m} + 1` を入力すれば、仮定 `{hm}` からどのような不等式が出るでしょうか。補助命題は証明と一緒に入力します。`have hbad : {m} + 1 ≤ {m} := by apply {hm}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hbad : m + 1 ≤ m := by apply hm
+  Hint (hidden := true) (strict := true) "現在のゴールと仮定を確認し、`linarith` で示しましょう。"
   linarith
 
 NewTheorem continuous_id
