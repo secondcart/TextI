@@ -1,8 +1,26 @@
 import Game.Doc.ContradictionIrrationality
 
 
-/-- すべての整数以上になる整数は存在しません。 -/
-TheoremDoc no_largest_integer as "最大の整数は存在しない"
+/--
+**Leanでの定理名：** `no_largest_integer`
+
+### 数学的な意味
+
+すべての整数以上になる整数は存在しません。
+
+### 使用例
+
+ゴールが `¬ ∃ M : ℤ, ∀ n : ℤ, n ≤ M` のとき、次のように書けます。
+
+```lean
+exact no_largest_integer
+```
+
+ゴールが閉じます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc no_largest_integer as "最大の整数は存在しない（no_largest_integer）"
 
 World "ContradictionIrrationality"
 Level 2

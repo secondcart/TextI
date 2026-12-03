@@ -1,7 +1,25 @@
 import Game.Doc.ReadableProofs
 
-/-- 偶数の和が偶数であることを、等式を順につないで示します。 -/
-TheoremDoc even_add_readable as "偶数の和の途中式を示す"
+/--
+**Leanでの定理名：** `even_add_readable`
+
+### 数学的な意味
+
+偶数の和が偶数であることを、等式を順につないで示します。
+
+### 使用例
+
+整数 a, b に対しゴールが `∃ m : ℤ, a + b = 2 * m` のとき、次のように書けます。
+
+```lean
+apply even_add_readable
+```
+
+a と b がそれぞれ整数の2倍であることを存在命題として示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc even_add_readable as "偶数の和の途中式を示す（even_add_readable）"
 
 World "ReadableProofs"
 Level 3

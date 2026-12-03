@@ -4,8 +4,26 @@ import Game.Levels.ContrapositionParity.L03_NotEvenIsOdd
 import Game.Levels.ContrapositionParity.L04_OddNotEven
 
 
-/-- 整数の2乗が偶数なら、元の整数も偶数です。 -/
-TheoremDoc even_of_even_square_custom as "2乗が偶数なら元の整数も偶数"
+/--
+**Leanでの定理名：** `even_of_even_square_custom`
+
+### 数学的な意味
+
+整数の2乗が偶数なら、元の整数も偶数です。
+
+### 使用例
+
+整数 n に対しゴールが `IsEven n` のとき、次のように書けます。
+
+```lean
+apply even_of_even_square_custom
+```
+
+`IsEven (n ^ 2)` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc even_of_even_square_custom as "2乗が偶数なら元の整数も偶数（even_of_even_square_custom）"
 
 World "ContrapositionParity"
 Level 5

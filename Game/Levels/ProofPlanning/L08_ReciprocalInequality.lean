@@ -1,8 +1,26 @@
 import Game.Doc.ProofPlanning
 
 
-/-- `div_nonneg ha hb` は、Lean の実数では分子と分母が非負なら商も非負であることを示します。通常の数学では0による除算を定義しませんが、Lean の実数では `x / 0 = 0` と定めています。通常の分数として扱うには分母が0でないことを別に確認します。 -/
-TheoremDoc div_nonneg as "非負な数の商は非負"
+/--
+**Leanでの定理名：** `div_nonneg`
+
+### 数学的な意味
+
+`div_nonneg ha hb` は、Lean の実数では分子と分母が非負なら商も非負であることを示します。通常の数学では0による除算を定義しませんが、Lean の実数では `x / 0 = 0` と定めています。通常の分数として扱うには分母が0でないことを別に確認します。
+
+### 使用例
+
+実数 a, b に対しゴールが `0 ≤ a / b` のとき、次のように書けます。
+
+```lean
+apply div_nonneg
+```
+
+`0 ≤ a` と `0 ≤ b` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc div_nonneg as "非負な数の商は非負（div_nonneg）"
 
 World "ProofPlanning"
 Level 9

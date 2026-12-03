@@ -1,8 +1,26 @@
 import Game.Doc.ProofPlanning
 
 
-/-- 和集合 `A ∪ B` が `B` に等しいことと、`A` が `B` に含まれることは同値です。 -/
-TheoremDoc union_eq_iff_subset as "和集合の等号と包含の同値"
+/--
+**Leanでの定理名：** `union_eq_iff_subset`
+
+### 数学的な意味
+
+和集合 `A ∪ B` が `B` に等しいことと、`A` が `B` に含まれることは同値です。
+
+### 使用例
+
+集合 A, B と `h : A ⊆ B` があり、ゴールが `A ∪ B = B` のとき、次のように書けます。
+
+```lean
+exact (union_eq_iff_subset A B).mpr h
+```
+
+包含から等号を示します。逆方向は `.mp` です。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc union_eq_iff_subset as "和集合の等号と包含の同値（union_eq_iff_subset）"
 
 World "ComprehensiveReview"
 Level 4

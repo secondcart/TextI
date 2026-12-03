@@ -2,8 +2,26 @@ import Game.Levels.ContradictionIrrationality.L04_CoprimeSquareNe
 import Game.Levels.ContradictionIrrationality.L13_ThreeDvdNat
 
 
-/-- 互いに素な自然数 `p` と `q` は `p ^ 2 = 3 * q ^ 2` を満たしません。 -/
-TheoremDoc coprime_square_three_ne as "互いに素な分子と分母の平方は3倍の関係にならない"
+/--
+**Leanでの定理名：** `coprime_square_three_ne`
+
+### 数学的な意味
+
+互いに素な自然数 `p` と `q` は `p ^ 2 = 3 * q ^ 2` を満たしません。
+
+### 使用例
+
+自然数 p, q に対しゴールが `p ^ 2 ≠ 3 * q ^ 2` のとき、次のように書けます。
+
+```lean
+apply coprime_square_three_ne
+```
+
+`Nat.Coprime p q` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc coprime_square_three_ne as "互いに素な分子と分母の平方は3倍の関係にならない（coprime_square_three_ne）"
 
 World "ContradictionIrrationality"
 Level 13

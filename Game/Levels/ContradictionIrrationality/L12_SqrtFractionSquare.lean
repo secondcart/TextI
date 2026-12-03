@@ -3,26 +3,134 @@ import Game.Mathlib.Irrational
 import Mathlib.Tactic.FieldSimp
 
 
-/-- `Real.sqrt x` は `x ≥ 0` のとき、2乗すると `x` になる非負の実数です。通常の実数の平方根は非負の入力で扱います。Lean では負の入力にも値を定め、`Real.sqrt x = 0` とします。 -/
-DefinitionDoc Real.sqrt as "実数の平方根"
+/--
+**Leanでの定義名：** `Real.sqrt`
 
-/-- `Real.sq_sqrt h` は、`h : 0 ≤ x` を使って `(Real.sqrt x) ^ 2 = x` を示します。 -/
-TheoremDoc Real.sq_sqrt as "非負の数の平方根を2乗すると元に戻る"
+### 数学的な意味
 
-/-- `Real.sqrt_pos` は `0 < Real.sqrt x` と `0 < x` の同値を表します。 -/
-TheoremDoc Real.sqrt_pos as "平方根が正になる条件"
+`Real.sqrt x` は `x ≥ 0` のとき、2乗すると `x` になる非負の実数です。通常の実数の平方根は非負の入力で扱います。Lean では負の入力にも値を定め、`Real.sqrt x = 0` とします。
 
-/-- `Real.sqrt_nonneg x` は、`Real.sqrt x` が0以上であることを示します。 -/
-TheoremDoc Real.sqrt_nonneg as "平方根は非負"
+### 式の書き方（タクティクではありません）
 
-/-- `div_pow` は、分数のべき乗 `(a / b) ^ n` を `a ^ n / b ^ n` に書き換えます。 -/
-TheoremDoc div_pow as "分数のべき乗"
+実数 x の平方根を式に書くとき、次のように書けます。
+
+```lean
+Real.sqrt x
+```
+
+実数を表す式です。例えば非負性のゴールには `exact Real.sqrt_nonneg x` が使えます（定理解放後）。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+DefinitionDoc Real.sqrt as "実数の平方根（Real.sqrt）"
+
+/--
+**Leanでの定理名：** `Real.sq_sqrt`
+
+### 数学的な意味
+
+`Real.sq_sqrt h` は、`h : 0 ≤ x` を使って `(Real.sqrt x) ^ 2 = x` を示します。
+
+### 使用例
+
+実数 x と `h : 0 ≤ x` があるとき、次のように書けます。
+
+```lean
+exact Real.sq_sqrt h
+```
+
+ゴール `(Real.sqrt x) ^ 2 = x` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Real.sq_sqrt as "非負の数の平方根を2乗すると元に戻る（Real.sq_sqrt）"
+
+/--
+**Leanでの定理名：** `Real.sqrt_pos`
+
+### 数学的な意味
+
+`Real.sqrt_pos` は `0 < Real.sqrt x` と `0 < x` の同値を表します。
+
+### 使用例
+
+実数 x と `h : 0 < x` があるとき、次のように書けます。
+
+```lean
+exact Real.sqrt_pos.mpr h
+```
+
+ゴール `0 < Real.sqrt x` を示します。逆方向は `.mp` です。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Real.sqrt_pos as "平方根が正になる条件（Real.sqrt_pos）"
+
+/--
+**Leanでの定理名：** `Real.sqrt_nonneg`
+
+### 数学的な意味
+
+`Real.sqrt x` は、どの実数 `x` に対しても0以上です。
+
+### 使用例
+
+実数 x に対しゴールが `0 ≤ Real.sqrt x` のとき、次のように書けます。
+
+```lean
+exact Real.sqrt_nonneg x
+```
+
+平方根の非負性を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Real.sqrt_nonneg as "平方根は非負（Real.sqrt_nonneg）"
+
+/--
+**Leanでの定理名：** `div_pow`
+
+### 数学的な意味
+
+`div_pow` は、分数のべき乗 `(a / b) ^ n` を `a ^ n / b ^ n` に書き換えます。
+
+### 使用例
+
+実数 a, b と自然数 n についてゴールに `(a / b) ^ n` があるとき、次のように書けます。
+
+```lean
+rw [div_pow]
+```
+
+`a ^ n / b ^ n` に書き換えます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc div_pow as "分数のべき乗（div_pow）"
 
 /-- `field_simp [h]` は、分母が0でないという証明 `h` などを使って分母を払います。仮定 `heq` を整理するときは `field_simp [h] at heq` と書きます。 -/
 TacticDoc field_simp
 
-/-- 自然数 `d` の平方根が分数 `p/q` に等しければ、`p ^ 2 = d * q ^ 2` が成り立ちます。 -/
-TheoremDoc nat_square_of_sqrt_eq_div as "平方根と分数の等式を自然数に移す"
+/--
+**Leanでの定理名：** `nat_square_of_sqrt_eq_div`
+
+### 数学的な意味
+
+自然数 `d, p, q` について、`q ≠ 0` であり、実数の平方根 `Real.sqrt (d : ℝ)` が実数の商 `(p : ℝ) / (q : ℝ)` に等しければ、自然数の等式 `p ^ 2 = d * q ^ 2` が成り立ちます。
+
+### 使用例
+
+自然数 d, p, q と `hq : q ≠ 0`、`h : Real.sqrt (d : ℝ) = (p : ℝ) / (q : ℝ)` があるとき、次のように書けます。
+
+```lean
+exact nat_square_of_sqrt_eq_div d p q hq h
+```
+
+ゴール `p ^ 2 = d * q ^ 2` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc nat_square_of_sqrt_eq_div as "平方根と分数の等式を自然数に移す（nat_square_of_sqrt_eq_div）"
 
 World "ContradictionIrrationality"
 Level 8

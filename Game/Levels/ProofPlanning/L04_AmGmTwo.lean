@@ -2,8 +2,26 @@ import Game.Doc.ProofPlanning
 import Game.Levels.ProofPlanning.L04_SqrtMulFromUniqueness
 
 
-/-- 二つの正の実数の相乗平均は、相加平均以下です。 -/
-TheoremDoc am_gm_two as "二つの正の実数の相加平均と相乗平均"
+/--
+**Leanでの定理名：** `am_gm_two`
+
+### 数学的な意味
+
+二つの正の実数の相乗平均は、相加平均以下です。
+
+### 使用例
+
+実数 a, b に対しゴールが `Real.sqrt (a * b) ≤ (a + b) / 2` のとき、次のように書けます。
+
+```lean
+apply am_gm_two
+```
+
+`0 < a` と `0 < b` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc am_gm_two as "二つの正の実数の相加平均と相乗平均（am_gm_two）"
 
 World "ProofPlanning"
 Level 5

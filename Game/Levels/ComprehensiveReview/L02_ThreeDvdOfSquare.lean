@@ -1,8 +1,26 @@
 import Game.Doc.ProofPlanning
 
 
-/-- 整数 `n` の平方が3の倍数なら、`n` も3の倍数です。 -/
-TheoremDoc three_dvd_of_three_dvd_square as "平方が3の倍数なら元の整数も3の倍数"
+/--
+**Leanでの定理名：** `three_dvd_of_three_dvd_square`
+
+### 数学的な意味
+
+整数 `n` の平方が3の倍数なら、`n` も3の倍数です。
+
+### 使用例
+
+整数 n に対しゴールが `(3 : ℤ) ∣ n` のとき、次のように書けます。
+
+```lean
+apply three_dvd_of_three_dvd_square
+```
+
+`(3 : ℤ) ∣ n ^ 2` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc three_dvd_of_three_dvd_square as "平方が3の倍数なら元の整数も3の倍数（three_dvd_of_three_dvd_square）"
 
 World "ComprehensiveReview"
 Level 2

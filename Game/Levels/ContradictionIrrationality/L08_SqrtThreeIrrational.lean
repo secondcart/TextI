@@ -1,8 +1,26 @@
 import Game.Levels.ContradictionIrrationality.L05_SqrtTwoIrrational
 import Game.Levels.ContradictionIrrationality.L14_CoprimeSquareThree
 
-/-- 3の平方根は無理数です。既約分数で表せると、分子と分母が両方とも3で割り切れるためです。 -/
-TheoremDoc irrational_sqrt_three_custom as "3の平方根は無理数"
+/--
+**Leanでの定理名：** `irrational_sqrt_three_custom`
+
+### 数学的な意味
+
+3の平方根は無理数です。既約分数で表せると、分子と分母が両方とも3で割り切れるためです。
+
+### 使用例
+
+ゴールが `Irrational (Real.sqrt 3)` のとき、次のように書けます。
+
+```lean
+exact irrational_sqrt_three_custom
+```
+
+ゴールが閉じます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc irrational_sqrt_three_custom as "3の平方根は無理数（irrational_sqrt_three_custom）"
 
 World "ContradictionIrrationality"
 Level 14

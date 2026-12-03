@@ -1,7 +1,25 @@
 import Game.Doc.ProofPlanning
 
-/-- 奇数を2乗すると奇数になります。奇数の定義から整数を一つ選び、等式を順につないで示せます。 -/
-TheoremDoc odd_square_readable as "奇数の平方は奇数"
+/--
+**Leanでの定理名：** `odd_square_readable`
+
+### 数学的な意味
+
+奇数を2乗すると奇数になります。奇数の定義から整数を一つ選び、等式を順につないで示せます。
+
+### 使用例
+
+整数 n に対しゴールが `IsOdd (n ^ 2)` のとき、次のように書けます。
+
+```lean
+apply odd_square_readable
+```
+
+`IsOdd n` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc odd_square_readable as "奇数の平方は奇数（odd_square_readable）"
 
 World "ReadingMathematics"
 Level 5

@@ -1,7 +1,25 @@
 import Game.Doc.EquivalenceSets
 
-/-- `A ⊆ B` と `B ⊆ A` が成り立つなら、`A = B` が成り立ちます。 -/
-TheoremDoc Set.Subset.antisymm as "互いに含まれる集合は等しい"
+/--
+**Leanでの定理名：** `Set.Subset.antisymm`
+
+### 数学的な意味
+
+`A ⊆ B` と `B ⊆ A` が成り立つなら、`A = B` が成り立ちます。
+
+### 使用例
+
+集合 A, B と `hab : A ⊆ B`、`hba : B ⊆ A` があるとき、次のように書けます。
+
+```lean
+exact Set.Subset.antisymm hab hba
+```
+
+ゴール `A = B` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Set.Subset.antisymm as "互いに含まれる集合は等しい（Set.Subset.antisymm）"
 
 World "EquivalenceSets"
 Level 7

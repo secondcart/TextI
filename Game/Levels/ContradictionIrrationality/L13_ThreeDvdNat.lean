@@ -1,17 +1,89 @@
 import Game.Doc.ContradictionIrrationality
 
 
-/-- `Nat.mod_eq_zero_of_dvd h` は `h : a ∣ b` から `b % a = 0` を示します。 -/
-TheoremDoc Nat.mod_eq_zero_of_dvd as "割り切れるなら余りが0"
+/--
+**Leanでの定理名：** `Nat.mod_eq_zero_of_dvd`
 
-/-- `Nat.dvd_of_mod_eq_zero h` は `h : b % a = 0` から `a ∣ b` を示します。 -/
-TheoremDoc Nat.dvd_of_mod_eq_zero as "余りが0なら割り切れる"
+### 数学的な意味
 
-/-- `Nat.pow_mod` は `n ^ k % d` を `(n % d) ^ k % d` に書き換えます。 -/
-TheoremDoc Nat.pow_mod as "べき乗の余りを元の数の余りで計算する"
+`Nat.mod_eq_zero_of_dvd h` は `h : a ∣ b` から `b % a = 0` を示します。
 
-/-- 自然数の平方が3の倍数なら、元の数も3の倍数です。 -/
-TheoremDoc three_dvd_nat as "自然数の平方が3の倍数なら元も3の倍数"
+### 使用例
+
+自然数 a, b と `h : a ∣ b` があるとき、次のように書けます。
+
+```lean
+exact Nat.mod_eq_zero_of_dvd h
+```
+
+ゴール `b % a = 0` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Nat.mod_eq_zero_of_dvd as "割り切れるなら余りが0（Nat.mod_eq_zero_of_dvd）"
+
+/--
+**Leanでの定理名：** `Nat.dvd_of_mod_eq_zero`
+
+### 数学的な意味
+
+`Nat.dvd_of_mod_eq_zero h` は `h : b % a = 0` から `a ∣ b` を示します。
+
+### 使用例
+
+自然数 a, b と `h : b % a = 0` があるとき、次のように書けます。
+
+```lean
+exact Nat.dvd_of_mod_eq_zero h
+```
+
+ゴール `a ∣ b` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Nat.dvd_of_mod_eq_zero as "余りが0なら割り切れる（Nat.dvd_of_mod_eq_zero）"
+
+/--
+**Leanでの定理名：** `Nat.pow_mod`
+
+### 数学的な意味
+
+`Nat.pow_mod` は `n ^ k % d` を `(n % d) ^ k % d` に書き換えます。
+
+### 使用例
+
+自然数についてゴールに `n ^ k % d` があるとき、次のように書けます。
+
+```lean
+rw [Nat.pow_mod]
+```
+
+`(n % d) ^ k % d` に書き換えます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Nat.pow_mod as "べき乗の余りを元の数の余りで計算する（Nat.pow_mod）"
+
+/--
+**Leanでの定理名：** `three_dvd_nat`
+
+### 数学的な意味
+
+自然数の平方が3の倍数なら、元の数も3の倍数です。
+
+### 使用例
+
+自然数 n に対しゴールが `3 ∣ n` のとき、次のように書けます。
+
+```lean
+apply three_dvd_nat
+```
+
+`3 ∣ n ^ 2` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc three_dvd_nat as "自然数の平方が3の倍数なら元も3の倍数（three_dvd_nat）"
 
 World "ContradictionIrrationality"
 Level 12

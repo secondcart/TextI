@@ -2,8 +2,26 @@ import Game.Doc.Induction
 
 set_option tactic.hygienic true
 
-/-- 2以上の自然数 `n` が素数でなければ、`n` を割り切る `m` が `2 ≤ m < n` の範囲にあります。 -/
-TheoremDoc Nat.exists_dvd_of_not_prime2 as "合成数には2以上で元より小さい約数がある"
+/--
+**Leanでの定理名：** `Nat.exists_dvd_of_not_prime2`
+
+### 数学的な意味
+
+2以上の自然数 `n` が素数でなければ、`n` を割り切る `m` が `2 ≤ m < n` の範囲にあります。
+
+### 使用例
+
+自然数 n と `hn : 2 ≤ n`、`hp : ¬ Nat.Prime n` があるとき、次のように書けます。
+
+```lean
+rcases Nat.exists_dvd_of_not_prime2 hn hp with ⟨m, hd, hm, hlt⟩
+```
+
+自然数 m と `hd : m ∣ n`、`hm : 2 ≤ m`、`hlt : m < n` を得ます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Nat.exists_dvd_of_not_prime2 as "合成数には2以上で元より小さい約数がある（Nat.exists_dvd_of_not_prime2）"
 
 World "Induction"
 Level 9

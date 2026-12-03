@@ -12,8 +12,26 @@ Introduction "
 `x` と `y` はどちらも正なので、`x + y` も正です。和が0だという場合はこの性質と矛盾します。差が0だという場合からは `x = y` が得られます。
 "
 
-/-- 正の実数の2乗が等しければ、元の数は等しくなります。 -/
-TheoremDoc positive_square_unique_custom as "正の平方根は一意"
+/--
+**Leanでの定理名：** `positive_square_unique_custom`
+
+### 数学的な意味
+
+正の実数の2乗が等しければ、元の数は等しくなります。
+
+### 使用例
+
+実数 a, x, y と `hx : 0 < x`、`hy : 0 < y`、`hxa : x ^ 2 = a`、`hya : y ^ 2 = a` があるとき、次のように書けます。
+
+```lean
+exact positive_square_unique_custom a x y hx hy hxa hya
+```
+
+ゴール `x = y` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc positive_square_unique_custom as "正の平方根は一意（positive_square_unique_custom）"
 
 /-- 2乗が同じ値になる二つの正の実数 `x` と `y` が等しいことを示してください。 -/
 Statement positive_square_unique_custom (a x y : ℝ)

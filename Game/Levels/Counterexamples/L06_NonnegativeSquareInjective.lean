@@ -1,8 +1,26 @@
 import Game.Doc.Counterexamples
 
 
-/-- 2乗が等しい二つの非負の実数は等しいです。 -/
-TheoremDoc nonneg_eq_of_sq_eq_custom as "2乗が等しい非負の実数は等しい"
+/--
+**Leanでの定理名：** `nonneg_eq_of_sq_eq_custom`
+
+### 数学的な意味
+
+2乗が等しい二つの非負の実数は等しいです。
+
+### 使用例
+
+実数 x, y に対しゴールが `x = y` のとき、次のように書けます。
+
+```lean
+apply nonneg_eq_of_sq_eq_custom
+```
+
+`0 ≤ x`、`0 ≤ y`、`x ^ 2 = y ^ 2` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc nonneg_eq_of_sq_eq_custom as "2乗が等しい非負の実数は等しい（nonneg_eq_of_sq_eq_custom）"
 
 World "Counterexamples"
 Level 6

@@ -4,11 +4,47 @@ import Game.Topics.Multiples
 def MultipleOfFour (n : ℤ) : Prop :=
   MultipleOf 4 n
 
-/-- `MultipleOfFour n` は、整数 `n` をある整数の4倍として書けるという命題です。 -/
-DefinitionDoc MultipleOfFour as "4の倍数の定義"
+/--
+**Leanでの定義名：** `MultipleOfFour`
 
-/-- 4の倍数は偶数です。 -/
-TheoremDoc four_multiple_even as "4の倍数は偶数"
+### 数学的な意味
+
+`MultipleOfFour n` は、整数 `n` をある整数の4倍として書けるという命題です。
+
+### 使用例
+
+整数 n に対しゴールが `MultipleOfFour n` のとき、次のように書けます。
+
+```lean
+unfold MultipleOfFour
+```
+
+`MultipleOf 4 n` に変わります。さらに `unfold MultipleOf` で存在命題に展開できます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+DefinitionDoc MultipleOfFour as "4の倍数の定義（MultipleOfFour）"
+
+/--
+**Leanでの定理名：** `four_multiple_even`
+
+### 数学的な意味
+
+4の倍数は偶数です。
+
+### 使用例
+
+整数 n に対しゴールが `IsEven n` のとき、次のように書けます。
+
+```lean
+apply four_multiple_even
+```
+
+`MultipleOfFour n` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc four_multiple_even as "4の倍数は偶数（four_multiple_even）"
 
 World "ContrapositionParity"
 Level 7

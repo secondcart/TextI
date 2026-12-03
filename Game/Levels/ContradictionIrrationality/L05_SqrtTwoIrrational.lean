@@ -2,17 +2,89 @@ import Game.Levels.ContradictionIrrationality.L04_CoprimeSquareNe
 import Game.Levels.ContradictionIrrationality.L12_SqrtFractionSquare
 
 
-/-- `Irrational x` は、実数 `x` が有理数として表せないという命題です。 -/
-DefinitionDoc Irrational as "無理数であること"
+/--
+**Leanでの定義名：** `Irrational`
 
-/-- `exists_rat_of_not_irrational h` は、無理数でない実数 `x` を表す有理数 `r` と、`x = (r : ℝ)` という等式を返します。 -/
-TheoremDoc exists_rat_of_not_irrational as "無理数でなければ有理数で表せる"
+### 数学的な意味
 
-/-- `Irrational.ne_rat hx r` は、無理数 `x` が有理数 `r` に等しくないことを示します。 -/
-TheoremDoc Irrational.ne_rat as "無理数は有理数と等しくない"
+`Irrational x` は、実数 `x` が有理数として表せないという命題です。
 
-/-- 非負の有理数は、互いに素な自然数の分子・分母を用いた分数で表せます。分母は0以外です。 -/
-TheoremDoc nonnegative_rational_as_coprime_fraction as "非負の有理数を既約分数で表す"
+### 式の書き方（タクティクではありません）
+
+実数 x が無理数であるという命題を書くとき、次のように書けます。
+
+```lean
+Irrational x
+```
+
+命題を表す式です。仮定やゴールに書き、無理数性を証明します。単独のタクティクではありません。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+DefinitionDoc Irrational as "無理数であること（Irrational）"
+
+/--
+**Leanでの定理名：** `exists_rat_of_not_irrational`
+
+### 数学的な意味
+
+無理数ではない実数 `x` は、ある有理数 `q` に対して `x = (q : ℝ)` と表せます。
+
+### 使用例
+
+`h : ¬ Irrational x` があるとき、次のように書けます。
+
+```lean
+rcases exists_rat_of_not_irrational h with ⟨q, hq⟩
+```
+
+有理数 `q : ℚ` と `hq : x = (q : ℝ)` を得ます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc exists_rat_of_not_irrational as "無理数でない数の有理数表示（exists_rat_of_not_irrational）"
+
+/--
+**Leanでの定理名：** `Irrational.ne_rat`
+
+### 数学的な意味
+
+`Irrational.ne_rat hx r` は、無理数 `x` が有理数 `r` に等しくないことを示します。
+
+### 使用例
+
+実数 x、有理数 r と `hx : Irrational x` があるとき、次のように書けます。
+
+```lean
+exact Irrational.ne_rat hx r
+```
+
+ゴール `x ≠ (r : ℝ)` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Irrational.ne_rat as "無理数は有理数と等しくない（Irrational.ne_rat）"
+
+/--
+**Leanでの定理名：** `nonnegative_rational_as_coprime_fraction`
+
+### 数学的な意味
+
+非負の有理数は、互いに素な自然数の分子・分母を用いた分数で表せます。分母は0以外です。
+
+### 使用例
+
+実数 x と `hx : 0 ≤ x`、`hr : ¬ Irrational x` があるとき、次のように書けます。
+
+```lean
+rcases nonnegative_rational_as_coprime_fraction hx hr with ⟨p, q, hq, hcop, heq⟩
+```
+
+自然数 p, q、分母の非零性、互いに素であること、分数表示の等式を得ます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc nonnegative_rational_as_coprime_fraction as "非負の有理数を既約分数で表す（nonnegative_rational_as_coprime_fraction）"
 
 theorem nonnegative_rational_as_coprime_fraction {x : ℝ} (hx : 0 ≤ x) (hr : ¬ Irrational x) :
     ∃ p q : ℕ, q ≠ 0 ∧ Nat.Coprime p q ∧ x = (p : ℝ) / (q : ℝ) := by
@@ -25,8 +97,26 @@ theorem nonnegative_rational_as_coprime_fraction {x : ℝ} (hx : 0 ≤ x) (hr : 
   have hnR : (r.num.natAbs : ℝ) = (r.num : ℝ) := by rw [← Int.cast_natCast, hn]
   exact ⟨r.num.natAbs, r.den, r.den_ne_zero, r.reduced, by rw [heq, hnR, Rat.cast_def]⟩
 
-/-- 互いに素な自然数 `p, q` に対し `p ^ 2 = d * q ^ 2` が不可能なら、`√d` は無理数です。 -/
-TheoremDoc irrational_sqrt_of_coprime_square_ne as "既約分数の矛盾から平方根の無理数性を示す"
+/--
+**Leanでの定理名：** `irrational_sqrt_of_coprime_square_ne`
+
+### 数学的な意味
+
+互いに素な自然数 `p, q` に対し `p ^ 2 = d * q ^ 2` が不可能なら、`√d` は無理数です。
+
+### 使用例
+
+自然数 d に対しゴールが `Irrational (Real.sqrt (d : ℝ))` のとき、次のように書けます。
+
+```lean
+apply irrational_sqrt_of_coprime_square_ne
+```
+
+`∀ p q : ℕ, Nat.Coprime p q → p ^ 2 ≠ d * q ^ 2` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc irrational_sqrt_of_coprime_square_ne as "既約分数の矛盾から平方根の無理数性を示す（irrational_sqrt_of_coprime_square_ne）"
 
 theorem irrational_sqrt_of_coprime_square_ne (d : ℕ)
     (h : ∀ p q : ℕ, Nat.Coprime p q → p ^ 2 ≠ d * q ^ 2) :
@@ -35,8 +125,26 @@ theorem irrational_sqrt_of_coprime_square_ne (d : ℕ)
   rcases nonnegative_rational_as_coprime_fraction (Real.sqrt_nonneg _) hr with ⟨p, q, hq, hcop, hx⟩
   exact h p q hcop (nat_square_of_sqrt_eq_div d p q hq hx)
 
-/-- 2の平方根は無理数です。既約分数で表せると仮定し、分子と分母の偶奇から矛盾を導きます。 -/
-TheoremDoc irrational_sqrt_two_custom as "2の平方根は無理数"
+/--
+**Leanでの定理名：** `irrational_sqrt_two_custom`
+
+### 数学的な意味
+
+2の平方根は無理数です。既約分数で表せると仮定し、分子と分母の偶奇から矛盾を導きます。
+
+### 使用例
+
+ゴールが `Irrational (Real.sqrt 2)` のとき、次のように書けます。
+
+```lean
+exact irrational_sqrt_two_custom
+```
+
+ゴールが閉じます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc irrational_sqrt_two_custom as "2の平方根は無理数（irrational_sqrt_two_custom）"
 
 World "ContradictionIrrationality"
 Level 9

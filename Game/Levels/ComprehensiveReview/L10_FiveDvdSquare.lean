@@ -2,8 +2,26 @@ import Game.Doc.ProofPlanning
 import Game.Mathlib.ContradictionIrrationality
 
 
-/-- 自然数の平方が5で割り切れるなら、もとの数も5で割り切れます。 -/
-TheoremDoc five_dvd_of_square_nat as "平方が5の倍数なら元の自然数も5の倍数"
+/--
+**Leanでの定理名：** `five_dvd_of_square_nat`
+
+### 数学的な意味
+
+自然数の平方が5で割り切れるなら、もとの数も5で割り切れます。
+
+### 使用例
+
+自然数 n に対しゴールが `5 ∣ n` のとき、次のように書けます。
+
+```lean
+apply five_dvd_of_square_nat
+```
+
+`5 ∣ n ^ 2` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc five_dvd_of_square_nat as "平方が5の倍数なら元の自然数も5の倍数（five_dvd_of_square_nat）"
 
 World "ComprehensiveReview"
 Level 10

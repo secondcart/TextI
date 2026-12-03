@@ -1,7 +1,25 @@
 import Game.Doc.ContradictionIrrationality
 
-/-- 整数が偶数であることと、2で割り切れることは同値です。 -/
-TheoremDoc isEven_iff_two_dvd as "整数の偶数と2による整除"
+/--
+**Leanでの定理名：** `isEven_iff_two_dvd`
+
+### 数学的な意味
+
+整数が偶数であることと、2で割り切れることは同値です。
+
+### 使用例
+
+整数 n と `h : IsEven n` があるとき、次のように書けます。
+
+```lean
+exact (isEven_iff_two_dvd n).mp h
+```
+
+ゴール `(2 : ℤ) ∣ n` を示します。逆方向は `.mpr` です。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc isEven_iff_two_dvd as "整数の偶数と2による整除（isEven_iff_two_dvd）"
 
 World "ContradictionIrrationality"
 Level 5

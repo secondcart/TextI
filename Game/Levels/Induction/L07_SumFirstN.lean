@@ -4,8 +4,26 @@ open scoped BigOperators
 
 set_option tactic.hygienic true
 
-/-- 0から `n` までの自然数の和は `n * (n + 1) / 2` です。 -/
-TheoremDoc sum_first_n as "0からnまでの自然数の和"
+/--
+**Leanでの定理名：** `sum_first_n`
+
+### 数学的な意味
+
+0から `n` までの自然数の和は `n * (n + 1) / 2` です。
+
+### 使用例
+
+自然数 n に対しゴールが `(∑ i ∈ Finset.range (n + 1), i) = n * (n + 1) / 2` のとき、次のように書けます。
+
+```lean
+exact sum_first_n n
+```
+
+和の公式を適用します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc sum_first_n as "0からnまでの自然数の和（sum_first_n）"
 
 World "Induction"
 Level 7

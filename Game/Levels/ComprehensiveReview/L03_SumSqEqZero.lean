@@ -1,8 +1,26 @@
 import Game.Doc.ProofPlanning
 
 
-/-- 二つの実数の平方の和が0なら、元の実数もそれぞれ0です。 -/
-TheoremDoc sum_sq_eq_zero as "平方の和が0なら両方の数が0"
+/--
+**Leanでの定理名：** `sum_sq_eq_zero`
+
+### 数学的な意味
+
+二つの実数の平方の和が0なら、元の実数もそれぞれ0です。
+
+### 使用例
+
+実数 x, y と `h : x ^ 2 + y ^ 2 = 0` があるとき、次のように書けます。
+
+```lean
+rcases sum_sq_eq_zero x y h with ⟨hx, hy⟩
+```
+
+`hx : x = 0` と `hy : y = 0` を得ます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc sum_sq_eq_zero as "平方の和が0なら両方の数が0（sum_sq_eq_zero）"
 
 World "ComprehensiveReview"
 Level 3

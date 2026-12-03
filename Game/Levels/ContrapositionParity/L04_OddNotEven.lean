@@ -1,7 +1,25 @@
 import Game.Doc.ContrapositionParity
 
-/-- 奇数は偶数ではありません。 -/
-TheoremDoc odd_not_even_custom as "奇数は偶数ではない"
+/--
+**Leanでの定理名：** `odd_not_even_custom`
+
+### 数学的な意味
+
+奇数は偶数ではありません。
+
+### 使用例
+
+整数 n に対しゴールが `¬ IsEven n` のとき、次のように書けます。
+
+```lean
+apply odd_not_even_custom
+```
+
+`IsOdd n` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc odd_not_even_custom as "奇数は偶数ではない（odd_not_even_custom）"
 
 World "ContrapositionParity"
 Level 4

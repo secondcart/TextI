@@ -1,7 +1,25 @@
 import Game.Doc.ContrapositionParity
 
-/-- 奇数を2乗すると、結果も奇数です。 -/
-TheoremDoc odd_square_custom as "奇数の2乗は奇数"
+/--
+**Leanでの定理名：** `odd_square_custom`
+
+### 数学的な意味
+
+奇数を2乗すると、結果も奇数です。
+
+### 使用例
+
+整数 n に対しゴールが `IsOdd (n ^ 2)` のとき、次のように書けます。
+
+```lean
+apply odd_square_custom
+```
+
+`IsOdd n` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc odd_square_custom as "奇数の2乗は奇数（odd_square_custom）"
 
 World "ContrapositionParity"
 Level 2

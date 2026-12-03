@@ -4,8 +4,26 @@ import Game.Levels.ContrapositionParity.L04_OddNotEven
 import Game.Levels.Even
 
 
-/-- 整数の2乗が奇数なら、元の整数も奇数です。 -/
-TheoremDoc odd_of_odd_square_custom as "2乗が奇数なら元の整数も奇数"
+/--
+**Leanでの定理名：** `odd_of_odd_square_custom`
+
+### 数学的な意味
+
+整数の2乗が奇数なら、元の整数も奇数です。
+
+### 使用例
+
+整数 n に対しゴールが `IsOdd n` のとき、次のように書けます。
+
+```lean
+apply odd_of_odd_square_custom
+```
+
+`IsOdd (n ^ 2)` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc odd_of_odd_square_custom as "2乗が奇数なら元の整数も奇数（odd_of_odd_square_custom）"
 
 World "ContrapositionParity"
 Level 10

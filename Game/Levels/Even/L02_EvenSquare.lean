@@ -24,8 +24,26 @@ Introduction "
 `k` の具体的な値は分かりません。どんな偶数 `n` に対しても、そのような整数があることを仮定が保証しています。証明中の `k` と `hk` は、取り出した対象に付ける名前です。`k : ℤ` は数、`hk : n = 2 * k` はその等式の証明です。`hn : IsEven n` も命題の証明であり、整数そのものではありません。
 "
 
-/-- 偶数 `n` の2乗も偶数であることを示してください。 -/
-TheoremDoc even_square as "偶数の2乗は偶数"
+/--
+**Leanでの定理名：** `even_square`
+
+### 数学的な意味
+
+整数 `n` が偶数なら、その2乗 `n ^ 2` も偶数です。
+
+### 使用例
+
+整数 n に対しゴールが `IsEven (n ^ 2)` のとき、次のように書けます。
+
+```lean
+apply even_square
+```
+
+ゴールが `IsEven n` に変わります。仮定 `hn : IsEven n` があれば `exact hn` で閉じられます。最初から `exact even_square n hn` と書くこともできます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc even_square as "偶数の2乗は偶数（even_square）"
 
 /-- `n` が偶数であるという仮定から、`n ^ 2` も偶数であることを示してください。 -/
 Statement even_square (n : ℤ) (hn : IsEven n) : IsEven (n ^ 2) := by

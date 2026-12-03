@@ -11,6 +11,10 @@ TacticDoc contrapose
 TacticDoc «contrapose!» insert "contrapose! +distrib"
 
 /--
+**Leanでの定理名：** `pow_two`
+
+### 数学的な意味
+
 `pow_two` は、2乗を同じ数どうしの掛け算で表す定理です。
 
 整数 `n` なら `n ^ 2 = n * n` が成り立ちます。
@@ -19,8 +23,38 @@ TacticDoc «contrapose!» insert "contrapose! +distrib"
 - `rw [pow_two]` と書くと、ゴール中の `n ^ 2` を `n * n` に書き換えられます。
 
 例えば、ゴール `IsEven (n ^ 2)` を `IsEven (n * n)` に書き換えることで、偶数と整数の積についての定理 `even_mul` を使える形になります。
--/
-TheoremDoc pow_two as "2乗は同じ数どうしの積"
 
-/-- `mul_comm a b` は、整数などの掛け算で `a * b = b * a` が成り立つことを表します。 -/
-TheoremDoc mul_comm as "掛け算の順序を入れ替える"
+### 使用例
+
+ゴールに `n ^ 2` があるとき、次のように書けます。
+
+```lean
+rw [pow_two]
+```
+
+2乗を `n * n` に展開します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc pow_two as "2乗は同じ数どうしの積（pow_two）"
+
+/--
+**Leanでの定理名：** `mul_comm`
+
+### 数学的な意味
+
+`mul_comm a b` は、整数などの掛け算で `a * b = b * a` が成り立つことを表します。
+
+### 使用例
+
+ゴールに `a * b` があるとき、次のように書けます。
+
+```lean
+rw [mul_comm a b]
+```
+
+指定した積を `b * a` に書き換えます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc mul_comm as "掛け算の順序を入れ替える（mul_comm）"

@@ -2,8 +2,26 @@ import Game.Doc.ProofPlanning
 import Game.Mathlib.RealSqrt
 
 
-/-- `Real.sqrt_one` は、実数の1の平方根が1であることを示します。 -/
-TheoremDoc Real.sqrt_one as "1の平方根"
+/--
+**Leanでの定理名：** `Real.sqrt_one`
+
+### 数学的な意味
+
+`Real.sqrt_one` は、実数の1の平方根が1であることを示します。
+
+### 使用例
+
+ゴールが `Real.sqrt 1 = 1` のとき、次のように書けます。
+
+```lean
+exact Real.sqrt_one
+```
+
+ゴールが閉じます。式の中なら `rw [Real.sqrt_one]` も使えます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Real.sqrt_one as "1の平方根（Real.sqrt_one）"
 
 World "ReadingMathematics"
 Level 3

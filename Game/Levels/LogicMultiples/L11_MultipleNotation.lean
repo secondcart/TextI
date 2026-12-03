@@ -1,7 +1,25 @@
 import Game.Topics.Multiples
 
-/-- `MultipleOf m n` と `m ∣ n` は、整数 `n` が `m` の倍数であるという同じ条件を表します。 -/
-TheoremDoc multiple_of_iff_dvd as "倍数の定義と整除の記号"
+/--
+**Leanでの定理名：** `multiple_of_iff_dvd`
+
+### 数学的な意味
+
+`MultipleOf m n` と `m ∣ n` は、整数 `n` が `m` の倍数であるという同じ条件を表します。
+
+### 使用例
+
+整数 m, n と `h : MultipleOf m n` があるとき、次のように書けます。
+
+```lean
+exact (multiple_of_iff_dvd m n).mp h
+```
+
+ゴール `m ∣ n` を示します。逆方向は `.mpr` です。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc multiple_of_iff_dvd as "倍数の定義と整除の記号（multiple_of_iff_dvd）"
 
 World "LogicMultiples"
 Level 11

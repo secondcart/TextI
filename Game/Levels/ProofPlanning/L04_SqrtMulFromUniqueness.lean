@@ -2,17 +2,89 @@ import Game.Doc.ProofPlanning
 import Game.Mathlib.RealSqrt
 import Game.Levels.Counterexamples
 
-/-- `Real.sqrt_nonneg x` は、Lean の平方根が0以上であることを示します。 -/
-TheoremDoc Real.sqrt_nonneg as "実数の平方根は非負"
+/--
+**Leanでの定理名：** `Real.sqrt_nonneg`
 
-/-- `mul_nonneg ha hb` は、二つの非負な実数の積が非負であることを示します。 -/
-TheoremDoc mul_nonneg as "非負な数の積は非負"
+### 数学的な意味
 
-/-- `mul_pow` で積のべき乗を、それぞれのべき乗の積に書き換えられます。 -/
-TheoremDoc mul_pow as "積のべき乗"
+`Real.sqrt x` は、どの実数 `x` に対しても0以上です。
 
-/-- `a` と `b` が非負なら、積の平方根は平方根の積に等しくなります。 -/
-TheoremDoc sqrt_mul_of_nonneg_custom as "非負の実数の積の平方根"
+### 使用例
+
+実数 x に対しゴールが `0 ≤ Real.sqrt x` のとき、次のように書けます。
+
+```lean
+exact Real.sqrt_nonneg x
+```
+
+平方根の非負性を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Real.sqrt_nonneg as "平方根は非負（Real.sqrt_nonneg）"
+
+/--
+**Leanでの定理名：** `mul_nonneg`
+
+### 数学的な意味
+
+`mul_nonneg ha hb` は、二つの非負な実数の積が非負であることを示します。
+
+### 使用例
+
+実数 a, b に対しゴールが `0 ≤ a * b` のとき、次のように書けます。
+
+```lean
+apply mul_nonneg
+```
+
+`0 ≤ a` と `0 ≤ b` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc mul_nonneg as "非負な数の積は非負（mul_nonneg）"
+
+/--
+**Leanでの定理名：** `mul_pow`
+
+### 数学的な意味
+
+`mul_pow` で積のべき乗を、それぞれのべき乗の積に書き換えられます。
+
+### 使用例
+
+ゴールに `(a * b) ^ n` があるとき（例えば実数 a, b と自然数 n）、次のように書けます。
+
+```lean
+rw [mul_pow]
+```
+
+`a ^ n * b ^ n` に書き換えます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc mul_pow as "積のべき乗（mul_pow）"
+
+/--
+**Leanでの定理名：** `sqrt_mul_of_nonneg_custom`
+
+### 数学的な意味
+
+`a` と `b` が非負なら、積の平方根は平方根の積に等しくなります。
+
+### 使用例
+
+実数 a, b に対しゴールが `Real.sqrt (a * b) = Real.sqrt a * Real.sqrt b` のとき、次のように書けます。
+
+```lean
+apply sqrt_mul_of_nonneg_custom
+```
+
+`0 ≤ a` と `0 ≤ b` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc sqrt_mul_of_nonneg_custom as "非負の実数の積の平方根（sqrt_mul_of_nonneg_custom）"
 
 World "ProofPlanning"
 Level 4

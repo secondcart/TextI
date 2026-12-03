@@ -1,10 +1,46 @@
 import Game.Doc.EquivalenceSets
 
-/-- `Or.inl hp` は、左の命題 `P` の証明 `hp` から `P ∨ Q` を示します。 -/
-DefinitionDoc Or.inl as "またはの左側から証明を作る"
+/--
+**Leanでの定義・構成子名：** `Or.inl`
 
-/-- `Or.inr hq` は、右の命題 `Q` の証明 `hq` から `P ∨ Q` を示します。 -/
-DefinitionDoc Or.inr as "またはの右側から証明を作る"
+### 数学的な意味
+
+`Or.inl hp` は、左の命題 `P` の証明 `hp` から `P ∨ Q` を示します。
+
+### 使用例
+
+`hp : P` があり、ゴールが `P ∨ Q` のとき、次のように書けます。
+
+```lean
+exact Or.inl hp
+```
+
+左側の証明から選言を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+DefinitionDoc Or.inl as "またはの左側から証明を作る（Or.inl）"
+
+/--
+**Leanでの定義・構成子名：** `Or.inr`
+
+### 数学的な意味
+
+`Or.inr hq` は、右の命題 `Q` の証明 `hq` から `P ∨ Q` を示します。
+
+### 使用例
+
+`hq : Q` があり、ゴールが `P ∨ Q` のとき、次のように書けます。
+
+```lean
+exact Or.inr hq
+```
+
+右側の証明から選言を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+DefinitionDoc Or.inr as "またはの右側から証明を作る（Or.inr）"
 
 World "EquivalenceSets"
 Level 6

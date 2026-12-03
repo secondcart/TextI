@@ -2,8 +2,26 @@ import Game.Doc.Counterexamples
 import Game.Mathlib.ContradictionIrrationality
 
 
-/-- `Nat.not_prime_mul ha hb` は、二つの自然数がどちらも1と異なるとき、その積が素数でないことを示します。 -/
-TheoremDoc Nat.not_prime_mul as "1でない二因子の積は素数でない"
+/--
+**Leanでの定理名：** `Nat.not_prime_mul`
+
+### 数学的な意味
+
+`Nat.not_prime_mul ha hb` は、二つの自然数がどちらも1と異なるとき、その積が素数でないことを示します。
+
+### 使用例
+
+自然数 a, b に対しゴールが `¬ Nat.Prime (a * b)` のとき、次のように書けます。
+
+```lean
+apply Nat.not_prime_mul
+```
+
+`a ≠ 1` と `b ≠ 1` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Nat.not_prime_mul as "1でない二因子の積は素数でない（Nat.not_prime_mul）"
 
 World "Counterexamples"
 Level 5

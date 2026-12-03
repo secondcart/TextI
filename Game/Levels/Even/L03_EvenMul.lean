@@ -1,7 +1,25 @@
 import Game.Topics.Even
 
-/-- 偶数 `a` と任意の整数 `b` の積 `a * b` は偶数です。 -/
-TheoremDoc even_mul as "偶数と整数の積"
+/--
+**Leanでの定理名：** `even_mul`
+
+### 数学的な意味
+
+偶数 `a` と任意の整数 `b` の積 `a * b` は偶数です。
+
+### 使用例
+
+整数 a, b に対しゴールが `IsEven (a * b)` のとき、次のように書けます。
+
+```lean
+apply even_mul
+```
+
+`IsEven a` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc even_mul as "偶数と整数の積（even_mul）"
 
 World "even"
 Level 3

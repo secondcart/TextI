@@ -4,8 +4,26 @@ open scoped BigOperators
 
 set_option tactic.hygienic true
 
-/-- `lt_of_lt_of_le` は `a < b` と `b ≤ c` から `a < c` を示します。`refine lt_of_lt_of_le (b := t) ?_ ?_` で中間の値 `t` を指定できます。 -/
-TheoremDoc lt_of_lt_of_le as "厳密な不等式と等号を含む不等式をつなぐ"
+/--
+**Leanでの定理名：** `lt_of_lt_of_le`
+
+### 数学的な意味
+
+`lt_of_lt_of_le` は `a < b` と `b ≤ c` から `a < c` を示します。`refine lt_of_lt_of_le (b := t) ?_ ?_` で中間の値 `t` を指定できます。
+
+### 使用例
+
+`hab : a < b` と `hbc : b ≤ c` があるとき、次のように書けます。
+
+```lean
+exact lt_of_lt_of_le hab hbc
+```
+
+ゴール `a < c` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc lt_of_lt_of_le as "厳密な不等式と等号を含む不等式をつなぐ（lt_of_lt_of_le）"
 
 World "ComprehensiveReview"
 Level 6

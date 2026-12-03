@@ -1,8 +1,26 @@
 import Game.Levels.ComprehensiveReview.L01_SquareAddSelfEven
 
 
-/-- どの整数 `n` についても、`n ^ 3 - n` は6の倍数です。 -/
-TheoremDoc six_dvd_cube_sub_self as "整数の立方から元の数を引くと6の倍数"
+/--
+**Leanでの定理名：** `six_dvd_cube_sub_self`
+
+### 数学的な意味
+
+どの整数 `n` についても、`n ^ 3 - n` は6の倍数です。
+
+### 使用例
+
+整数 n に対しゴールが `(6 : ℤ) ∣ n ^ 3 - n` のとき、次のように書けます。
+
+```lean
+exact six_dvd_cube_sub_self n
+```
+
+ゴールが閉じます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc six_dvd_cube_sub_self as "整数の立方から元の数を引くと6の倍数（six_dvd_cube_sub_self）"
 
 World "ComprehensiveReview"
 Level 15

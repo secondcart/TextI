@@ -1,8 +1,26 @@
 import Game.Doc.EquivalenceSets
 
 
-/-- `a ≠ 0` のとき、実数の方程式 `a * x + b = 0` の解はただ一つです。 -/
-TheoremDoc linear_exists_unique as "一次方程式の解の存在と一意性"
+/--
+**Leanでの定理名：** `linear_exists_unique`
+
+### 数学的な意味
+
+`a ≠ 0` のとき、実数の方程式 `a * x + b = 0` の解はただ一つです。
+
+### 使用例
+
+実数 a, b に対しゴールが `∃! x : ℝ, a * x + b = 0` のとき、次のように書けます。
+
+```lean
+apply linear_exists_unique
+```
+
+`a ≠ 0` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc linear_exists_unique as "一次方程式の解の存在と一意性（linear_exists_unique）"
 
 World "ExistenceUniqueness"
 Level 5

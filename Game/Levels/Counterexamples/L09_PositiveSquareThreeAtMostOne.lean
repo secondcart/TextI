@@ -1,7 +1,25 @@
 import Game.Levels.Counterexamples.L06_NonnegativeSquareInjective
 
-/-- 2乗すると3になる正の実数が二つあれば、その二つは等しくなります。 -/
-TheoremDoc positive_square_three_at_most_one as "2乗が3になる正の実数は高々一つ"
+/--
+**Leanでの定理名：** `positive_square_three_at_most_one`
+
+### 数学的な意味
+
+2乗すると3になる正の実数が二つあれば、その二つは等しくなります。
+
+### 使用例
+
+実数 x, y に対しゴールが `x = y` のとき、次のように書けます。
+
+```lean
+apply positive_square_three_at_most_one
+```
+
+`0 < x ∧ x ^ 2 = 3` と `0 < y ∧ y ^ 2 = 3` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc positive_square_three_at_most_one as "2乗が3になる正の実数は高々一つ（positive_square_three_at_most_one）"
 
 World "Counterexamples"
 Level 9

@@ -2,38 +2,236 @@ import Game.Doc.ContradictionIrrationality
 import Mathlib.Data.Nat.Factorial.Basic
 
 
-/-- `Nat.Prime n` は、自然数 `n` が素数であることを表します。素数は2以上で、正の約数が1と自身だけです。 -/
-DefinitionDoc Nat.Prime as "素数の定義"
+/--
+**Leanでの定義名：** `Nat.Prime`
 
-/-- `n.factorial` は `1` から `n` までの自然数の積です。`0.factorial = 1` です。 -/
-DefinitionDoc Nat.factorial as "自然数の階乗"
+### 数学的な意味
 
-/-- `n.minFac` は `n ≥ 2` のとき、`n` を割るもっとも小さい素数です。 -/
-DefinitionDoc Nat.minFac as "最小の素因数"
+`Nat.Prime n` は、自然数 `n` が素数であることを表します。素数は2以上で、正の約数が1と自身だけです。
 
-/-- `Nat.factorial_pos n` は、`n.factorial > 0` を示します。 -/
-TheoremDoc Nat.factorial_pos as "階乗は正"
+### 式の書き方（タクティクではありません）
 
-/-- `Nat.dvd_factorial hm hmn` は、`0 < m` と `m ≤ n` から `m ∣ n.factorial` を示します。 -/
-TheoremDoc Nat.dvd_factorial as "1からnまでの自然数はnの階乗を割る"
+自然数 n が素数であるという命題を書くとき、次のように書けます。
 
-/-- `Nat.minFac_prime h` は `h : n ≠ 1` から、最小の素因数 `n.minFac` が素数であると示します。 -/
-TheoremDoc Nat.minFac_prime as "最小の素因数は素数"
+```lean
+Nat.Prime n
+```
 
-/-- `Nat.minFac_dvd n` は `n.minFac ∣ n` を示します。 -/
-TheoremDoc Nat.minFac_dvd as "最小の素因数は元の数を割る"
+命題を表す式です。例えば `Nat.Prime 2` がゴールなら `exact Nat.prime_two` が使えます（解放後）。
 
-/-- `Nat.Prime.pos hp` は素数が正であることを示します。 -/
-TheoremDoc Nat.Prime.pos as "素数は正"
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+DefinitionDoc Nat.Prime as "素数の定義（Nat.Prime）"
 
-/-- `Nat.Prime.one_lt hp` は素数が1より大きいことを示します。 -/
-TheoremDoc Nat.Prime.one_lt as "素数は1より大きい"
+/--
+**Leanでの定義名：** `Nat.factorial`
 
-/-- `Nat.dvd_add_right h` は `h : a ∣ b` のもとで `a ∣ b + c ↔ a ∣ c` を示します。 -/
-TheoremDoc Nat.dvd_add_right as "共通の倍数を足し引きして整除を調べる"
+### 数学的な意味
 
-/-- `Nat.dvd_one` は自然数について `p ∣ 1 ↔ p = 1` を示します。 -/
-TheoremDoc Nat.dvd_one as "1を割り切る自然数は1"
+`n.factorial` は `1` から `n` までの自然数の積です。`0.factorial = 1` です。
+
+### 式の書き方（タクティクではありません）
+
+自然数 n の階乗を式に書くとき、次のように書けます。
+
+```lean
+Nat.factorial n
+```
+
+`n.factorial` と同じ自然数を表す式です。単独のタクティクではありません。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+DefinitionDoc Nat.factorial as "自然数の階乗（Nat.factorial）"
+
+/--
+**Leanでの定義名：** `Nat.minFac`
+
+### 数学的な意味
+
+`n.minFac` は `n ≥ 2` のとき、`n` を割るもっとも小さい素数です。
+
+### 式の書き方（タクティクではありません）
+
+自然数 n の最小素因数を式に書くとき（n ≥ 2）、次のように書けます。
+
+```lean
+Nat.minFac n
+```
+
+自然数を表す式です。単独のタクティクではありません。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+DefinitionDoc Nat.minFac as "最小の素因数（Nat.minFac）"
+
+/--
+**Leanでの定理名：** `Nat.factorial_pos`
+
+### 数学的な意味
+
+`Nat.factorial_pos n` は、`n.factorial > 0` を示します。
+
+### 使用例
+
+自然数 n に対しゴールが `0 < n.factorial` のとき、次のように書けます。
+
+```lean
+exact Nat.factorial_pos n
+```
+
+階乗の正値性を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Nat.factorial_pos as "階乗は正（Nat.factorial_pos）"
+
+/--
+**Leanでの定理名：** `Nat.dvd_factorial`
+
+### 数学的な意味
+
+`Nat.dvd_factorial hm hmn` は、`0 < m` と `m ≤ n` から `m ∣ n.factorial` を示します。
+
+### 使用例
+
+自然数 m, n に対しゴールが `m ∣ n.factorial` のとき、次のように書けます。
+
+```lean
+apply Nat.dvd_factorial
+```
+
+`0 < m` と `m ≤ n` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Nat.dvd_factorial as "1からnまでの自然数はnの階乗を割る（Nat.dvd_factorial）"
+
+/--
+**Leanでの定理名：** `Nat.minFac_prime`
+
+### 数学的な意味
+
+`Nat.minFac_prime h` は `h : n ≠ 1` から、最小の素因数 `n.minFac` が素数であると示します。
+
+### 使用例
+
+自然数 n に対しゴールが `Nat.Prime n.minFac` のとき、次のように書けます。
+
+```lean
+apply Nat.minFac_prime
+```
+
+`n ≠ 1` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Nat.minFac_prime as "最小の素因数は素数（Nat.minFac_prime）"
+
+/--
+**Leanでの定理名：** `Nat.minFac_dvd`
+
+### 数学的な意味
+
+`Nat.minFac_dvd n` は `n.minFac ∣ n` を示します。
+
+### 使用例
+
+自然数 n に対しゴールが `n.minFac ∣ n` のとき、次のように書けます。
+
+```lean
+exact Nat.minFac_dvd n
+```
+
+最小素因数の整除を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Nat.minFac_dvd as "最小の素因数は元の数を割る（Nat.minFac_dvd）"
+
+/--
+**Leanでの定理名：** `Nat.Prime.pos`
+
+### 数学的な意味
+
+`Nat.Prime.pos hp` は素数が正であることを示します。
+
+### 使用例
+
+`hp : Nat.Prime p` があるとき、次のように書けます。
+
+```lean
+exact Nat.Prime.pos hp
+```
+
+ゴール `0 < p` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Nat.Prime.pos as "素数は正（Nat.Prime.pos）"
+
+/--
+**Leanでの定理名：** `Nat.Prime.one_lt`
+
+### 数学的な意味
+
+`Nat.Prime.one_lt hp` は素数が1より大きいことを示します。
+
+### 使用例
+
+`hp : Nat.Prime p` があるとき、次のように書けます。
+
+```lean
+exact Nat.Prime.one_lt hp
+```
+
+ゴール `1 < p` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Nat.Prime.one_lt as "素数は1より大きい（Nat.Prime.one_lt）"
+
+/--
+**Leanでの定理名：** `Nat.dvd_add_right`
+
+### 数学的な意味
+
+`Nat.dvd_add_right h` は `h : a ∣ b` のもとで `a ∣ b + c ↔ a ∣ c` を示します。
+
+### 使用例
+
+自然数 a, b, c と `h : a ∣ b`、`hs : a ∣ b + c` があるとき、次のように書けます。
+
+```lean
+exact (Nat.dvd_add_right h).mp hs
+```
+
+ゴール `a ∣ c` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Nat.dvd_add_right as "共通の倍数を足し引きして整除を調べる（Nat.dvd_add_right）"
+
+/--
+**Leanでの定理名：** `Nat.dvd_one`
+
+### 数学的な意味
+
+`Nat.dvd_one` は自然数について `p ∣ 1 ↔ p = 1` を示します。
+
+### 使用例
+
+自然数 p と `h : p ∣ 1` があるとき、次のように書けます。
+
+```lean
+exact Nat.dvd_one.mp h
+```
+
+ゴール `p = 1` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Nat.dvd_one as "1を割り切る自然数は1（Nat.dvd_one）"
 
 /-- `refine ⟨値, 証明, ?_⟩` のように、分かっている部分を渡して `?_` の部分を新しいゴールに残せます。 -/
 TacticDoc refine

@@ -1,8 +1,26 @@
 import Game.Doc.ContrapositionParity
 
 
-/-- 実数の2乗が4未満なら、その実数は `-2` と `2` の間にあります。 -/
-TheoremDoc square_lt_four as "2乗が4未満なら−2と2の間"
+/--
+**Leanでの定理名：** `square_lt_four`
+
+### 数学的な意味
+
+実数の2乗が4未満なら、その実数は `-2` と `2` の間にあります。
+
+### 使用例
+
+実数 x と `h : x ^ 2 < 4` があるとき、次のように書けます。
+
+```lean
+rcases square_lt_four x h with ⟨hl, hr⟩
+```
+
+`hl : -2 < x` と `hr : x < 2` を得ます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc square_lt_four as "2乗が4未満なら−2と2の間（square_lt_four）"
 
 World "ContrapositionParity"
 Level 6

@@ -10,11 +10,47 @@ TacticDoc by_cases
 /-- `push_cast` は、型を変える記号 `↑` を、足し算や引き算などの内側に移します。例えば有理数の差を実数に変える式を、実数に変えた二つの数の差に書き換えます。 -/
 TacticDoc push_cast
 
-/-- `mul_left_cancel₀ ha h` は、`ha : a ≠ 0` と `h : a * y = a * z` から `y = z` を示します。 -/
-TheoremDoc mul_left_cancel₀ as "0でない左の因子を消す"
+/--
+**Leanでの定理名：** `mul_left_cancel₀`
 
-/-- 実数の積 `u * v` が0になることは、`u = 0` または `v = 0` であることと同値です。積が0だという証明に `mul_eq_zero.mp` を使うと、この二つの場合を取り出せます。 -/
-TheoremDoc mul_eq_zero as "積が0なら少なくとも片方が0"
+### 数学的な意味
+
+`mul_left_cancel₀ ha h` は、`ha : a ≠ 0` と `h : a * y = a * z` から `y = z` を示します。
+
+### 使用例
+
+`ha : a ≠ 0`、`h : a * y = a * z` があり、ゴールが `y = z` のとき、次のように書けます。
+
+```lean
+exact mul_left_cancel₀ ha h
+```
+
+共通の左因子を消去します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc mul_left_cancel₀ as "0でない左の因子を消す（mul_left_cancel₀）"
+
+/--
+**Leanでの定理名：** `mul_eq_zero`
+
+### 数学的な意味
+
+実数の積 `u * v` が0になることは、`u = 0` または `v = 0` であることと同値です。積が0だという証明に `mul_eq_zero.mp` を使うと、この二つの場合を取り出せます。
+
+### 使用例
+
+実数 u, v に対し `h : u * v = 0` があるとき、次のように書けます。
+
+```lean
+rcases mul_eq_zero.mp h with hu | hv
+```
+
+`hu : u = 0` と `hv : v = 0` の二つの場合に分けます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc mul_eq_zero as "積が0なら少なくとも片方が0（mul_eq_zero）"
 
 /-- `refine ⟨x, hx, ?_⟩` は、存在と一意性のゴールなどで、既に分かっている部分を渡し、`?_` の箇所だけを新しいゴールとして残します。 -/
 TacticDoc refine
@@ -22,5 +58,23 @@ TacticDoc refine
 /-- `field_simp [ha]` は、分母が0ではないことを示す `ha` を使って分数のある等式の分母を払い、通常の多項式の計算に帰着させます。 -/
 TacticDoc field_simp
 
-/-- `exists_rat_of_not_irrational` は、無理数ではない実数 `t` が、ある有理数 `q` に対して `t = (q : ℝ)` と表せることを保証します。 -/
-TheoremDoc exists_rat_of_not_irrational as "無理数でない数の有理数表示"
+/--
+**Leanでの定理名：** `exists_rat_of_not_irrational`
+
+### 数学的な意味
+
+無理数ではない実数 `x` は、ある有理数 `q` に対して `x = (q : ℝ)` と表せます。
+
+### 使用例
+
+`h : ¬ Irrational x` があるとき、次のように書けます。
+
+```lean
+rcases exists_rat_of_not_irrational h with ⟨q, hq⟩
+```
+
+有理数 `q : ℚ` と `hq : x = (q : ℝ)` を得ます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc exists_rat_of_not_irrational as "無理数でない数の有理数表示（exists_rat_of_not_irrational）"

@@ -2,14 +2,68 @@ import Game.Doc.ContradictionIrrationality
 import Game.Levels.ContradictionIrrationality.L03_EvenOfEvenSquareNat
 
 
-/-- `Nat.gcd p q` は自然数 `p` と `q` の最大公約数です。Lean では `Nat.gcd 0 0` は `0` です。 -/
-DefinitionDoc Nat.gcd as "最大公約数"
+/--
+**Leanでの定義名：** `Nat.gcd`
 
-/-- `Nat.Coprime p q` は、`p` と `q` の最大公約数が `1` であることを表します。 -/
-DefinitionDoc Nat.Coprime as "互いに素であること"
+### 数学的な意味
 
-/-- 互いに素な自然数 `p` と `q` は `p ^ 2 = 2 * q ^ 2` を満たしません。 -/
-TheoremDoc coprime_square_ne as "互いに素な自然数の2乗の関係"
+`Nat.gcd p q` は自然数 `p` と `q` の最大公約数です。Lean では `Nat.gcd 0 0` は `0` です。
+
+### 式の書き方（タクティクではありません）
+
+自然数 p, q の最大公約数を書くとき、次のように書けます。
+
+```lean
+Nat.gcd p q
+```
+
+自然数を表す式です。単独のタクティクではありません。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+DefinitionDoc Nat.gcd as "最大公約数（Nat.gcd）"
+
+/--
+**Leanでの定義名：** `Nat.Coprime`
+
+### 数学的な意味
+
+`Nat.Coprime p q` は、`p` と `q` の最大公約数が `1` であることを表します。
+
+### 使用例
+
+自然数 p, q に対しゴールが `Nat.Coprime p q` のとき、次のように書けます。
+
+```lean
+unfold Nat.Coprime
+```
+
+互いに素であることを最大公約数が1という等式に展開します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+DefinitionDoc Nat.Coprime as "互いに素であること（Nat.Coprime）"
+
+/--
+**Leanでの定理名：** `coprime_square_ne`
+
+### 数学的な意味
+
+互いに素な自然数 `p` と `q` は `p ^ 2 = 2 * q ^ 2` を満たしません。
+
+### 使用例
+
+自然数 p, q に対しゴールが `p ^ 2 ≠ 2 * q ^ 2` のとき、次のように書けます。
+
+```lean
+apply coprime_square_ne
+```
+
+`Nat.Coprime p q` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc coprime_square_ne as "互いに素な自然数の2乗の関係（coprime_square_ne）"
 
 World "ContradictionIrrationality"
 Level 7

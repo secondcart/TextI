@@ -2,8 +2,26 @@ import Game.Doc.Induction
 
 set_option tactic.hygienic true
 
-/-- `le_trans` は `a ≤ b` と `b ≤ c` から `a ≤ c` を示します。`refine le_trans (b := t) ?_ ?_` は途中の値を `t` に指定し、二つの不等式を順に証明する方法です。 -/
-TheoremDoc le_trans as "不等式を中間の値でつなぐ"
+/--
+**Leanでの定理名：** `le_trans`
+
+### 数学的な意味
+
+`le_trans` は `a ≤ b` と `b ≤ c` から `a ≤ c` を示します。`refine le_trans (b := t) ?_ ?_` は途中の値を `t` に指定し、二つの不等式を順に証明する方法です。
+
+### 使用例
+
+`hab : a ≤ b` と `hbc : b ≤ c` があるとき、次のように書けます。
+
+```lean
+exact le_trans hab hbc
+```
+
+ゴール `a ≤ c` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc le_trans as "不等式を中間の値でつなぐ（le_trans）"
 
 World "Induction"
 Level 11

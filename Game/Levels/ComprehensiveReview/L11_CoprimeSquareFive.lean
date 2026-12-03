@@ -1,8 +1,26 @@
 import Game.Levels.ComprehensiveReview.L10_FiveDvdSquare
 
 
-/-- 互いに素な自然数 `p` と `q` は `p ^ 2 = 5 * q ^ 2` を満たせません。 -/
-TheoremDoc coprime_square_five_ne as "互いに素な二数について平方の比は5にならない"
+/--
+**Leanでの定理名：** `coprime_square_five_ne`
+
+### 数学的な意味
+
+互いに素な自然数 `p` と `q` は `p ^ 2 = 5 * q ^ 2` を満たせません。
+
+### 使用例
+
+自然数 p, q に対しゴールが `p ^ 2 ≠ 5 * q ^ 2` のとき、次のように書けます。
+
+```lean
+apply coprime_square_five_ne
+```
+
+`Nat.Coprime p q` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc coprime_square_five_ne as "互いに素な二数について平方の比は5にならない（coprime_square_five_ne）"
 
 World "ComprehensiveReview"
 Level 11

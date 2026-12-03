@@ -1,7 +1,25 @@
 import Game.Doc.ReadableProofs
 
-/-- 二つの整数がどちらも3の倍数なら、その積は9の倍数です。 -/
-TheoremDoc product_of_multiples_three as "二つの3の倍数の積は9の倍数"
+/--
+**Leanでの定理名：** `product_of_multiples_three`
+
+### 数学的な意味
+
+二つの整数がどちらも3の倍数なら、その積は9の倍数です。
+
+### 使用例
+
+整数 a, b に対しゴールが `∃ m : ℤ, a * b = 9 * m` のとき、次のように書けます。
+
+```lean
+apply product_of_multiples_three
+```
+
+a と b がそれぞれ整数の3倍であることを存在命題として示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc product_of_multiples_three as "二つの3の倍数の積は9の倍数（product_of_multiples_three）"
 
 World "ReadableProofs"
 Level 5

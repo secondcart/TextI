@@ -1,7 +1,25 @@
 import Game.Doc.ParityInequalitiesSets
 
-/-- 連続する二つの整数の積は偶数です。 -/
-TheoremDoc consecutive_product_even as "連続する整数の積は偶数"
+/--
+**Leanでの定理名：** `consecutive_product_even`
+
+### 数学的な意味
+
+連続する二つの整数の積は偶数です。
+
+### 使用例
+
+整数 n に対しゴールが `IsEven (n * (n + 1))` のとき、次のように書けます。
+
+```lean
+exact consecutive_product_even n
+```
+
+ゴールが閉じます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc consecutive_product_even as "連続する整数の積は偶数（consecutive_product_even）"
 
 World "ParityInequalitiesSets"
 Level 3

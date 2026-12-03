@@ -4,8 +4,26 @@ import Game.Levels.ContrapositionParity.L04_OddNotEven
 import Game.Levels.Even
 
 
-/-- 二つの整数の積が奇数なら、両方の因子も奇数です。 -/
-TheoremDoc odd_of_odd_mul_custom as "奇数の積の因子はどちらも奇数"
+/--
+**Leanでの定理名：** `odd_of_odd_mul_custom`
+
+### 数学的な意味
+
+二つの整数の積が奇数なら、両方の因子も奇数です。
+
+### 使用例
+
+整数 a, b と `h : IsOdd (a * b)` があるとき、次のように書けます。
+
+```lean
+rcases odd_of_odd_mul_custom a b h with ⟨ha, hb⟩
+```
+
+`ha : IsOdd a` と `hb : IsOdd b` を得ます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc odd_of_odd_mul_custom as "奇数の積の因子はどちらも奇数（odd_of_odd_mul_custom）"
 
 World "ContrapositionParity"
 Level 11

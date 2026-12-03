@@ -3,8 +3,26 @@ import Game.Levels.ContradictionIrrationality.L11_IsEvenIffDvd
 import Game.Levels.ContrapositionParity
 
 
-/-- 自然数の2乗が2で割り切れるなら、もとの自然数も2で割り切れます。 -/
-TheoremDoc even_of_even_square_nat as "2乗が偶数ならもとの自然数も偶数"
+/--
+**Leanでの定理名：** `even_of_even_square_nat`
+
+### 数学的な意味
+
+自然数の2乗が2で割り切れるなら、もとの自然数も2で割り切れます。
+
+### 使用例
+
+自然数 n に対しゴールが `2 ∣ n` のとき、次のように書けます。
+
+```lean
+apply even_of_even_square_nat
+```
+
+`2 ∣ n ^ 2` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc even_of_even_square_nat as "2乗が偶数ならもとの自然数も偶数（even_of_even_square_nat）"
 
 World "ContradictionIrrationality"
 Level 6

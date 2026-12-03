@@ -2,8 +2,26 @@ import Game.Doc.EquivalenceSets
 import Game.Levels.Even
 import Game.Levels.ContrapositionParity
 
-/-- 整数 `n` が偶数であることと、その2乗が偶数であることは同値です。 -/
-TheoremDoc even_iff_even_square as "整数とその2乗の偶数性は同値"
+/--
+**Leanでの定理名：** `even_iff_even_square`
+
+### 数学的な意味
+
+整数 `n` が偶数であることと、その2乗が偶数であることは同値です。
+
+### 使用例
+
+整数 n と `hn : IsEven n` があるとき、次のように書けます。
+
+```lean
+exact (even_iff_even_square n).mp hn
+```
+
+ゴール `IsEven (n ^ 2)` を示します。逆方向は `.mpr` です。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc even_iff_even_square as "整数とその2乗の偶数性は同値（even_iff_even_square）"
 
 World "EquivalenceSets"
 Level 4

@@ -2,8 +2,26 @@ import Game.Doc.Induction
 
 set_option tactic.hygienic true
 
-/-- どの自然数 `n` についても、`2 ^ n` は `n + 1` 以上です。 -/
-TheoremDoc pow_two_ge_succ as "2の累乗は自然数に1を足した数以上"
+/--
+**Leanでの定理名：** `pow_two_ge_succ`
+
+### 数学的な意味
+
+どの自然数 `n` についても、`2 ^ n` は `n + 1` 以上です。
+
+### 使用例
+
+自然数 n に対しゴールが `n + 1 ≤ 2 ^ n` のとき、次のように書けます。
+
+```lean
+exact pow_two_ge_succ n
+```
+
+ゴールが閉じます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc pow_two_ge_succ as "2の累乗は自然数に1を足した数以上（pow_two_ge_succ）"
 
 World "Induction"
 Level 6

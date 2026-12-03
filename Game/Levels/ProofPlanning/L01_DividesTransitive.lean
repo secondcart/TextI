@@ -1,7 +1,25 @@
 import Game.Doc.ProofPlanning
 
-/-- 整数 `a` が `b` を割り切り、`b` が `c` を割り切るとき、`a` は `c` も割り切ります。 -/
-TheoremDoc divides_transitive as "整数の整除関係の推移性"
+/--
+**Leanでの定理名：** `divides_transitive`
+
+### 数学的な意味
+
+整数 `a` が `b` を割り切り、`b` が `c` を割り切るとき、`a` は `c` も割り切ります。
+
+### 使用例
+
+整数 a, b, c と `hab : a ∣ b`、`hbc : b ∣ c` があるとき、次のように書けます。
+
+```lean
+exact divides_transitive a b c hab hbc
+```
+
+ゴール `a ∣ c` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc divides_transitive as "整数の整除関係の推移性（divides_transitive）"
 
 World "ProofPlanning"
 Level 1

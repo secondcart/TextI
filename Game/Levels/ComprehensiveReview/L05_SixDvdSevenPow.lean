@@ -2,11 +2,47 @@ import Game.Doc.ProofPlanning
 
 set_option tactic.hygienic true
 
-/-- 任意の自然数 `n` について、整数 `7 ^ n - 1` は6の倍数です。 -/
-TheoremDoc six_dvd_seven_pow_sub_one as "7の累乗から1を引くと6の倍数"
+/--
+**Leanでの定理名：** `six_dvd_seven_pow_sub_one`
 
-/-- `Eq.trans` は `a = b` と `b = c` をつないで `a = c` を示します。`refine Eq.trans (b := t) ?_ ?_` で途中式を指定できます。 -/
-TheoremDoc Eq.trans as "二つの等式をつなぐ"
+### 数学的な意味
+
+任意の自然数 `n` について、整数 `7 ^ n - 1` は6の倍数です。
+
+### 使用例
+
+自然数 n に対しゴールが `(6 : ℤ) ∣ (7 : ℤ) ^ n - 1` のとき、次のように書けます。
+
+```lean
+exact six_dvd_seven_pow_sub_one n
+```
+
+ゴールが閉じます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc six_dvd_seven_pow_sub_one as "7の累乗から1を引くと6の倍数（six_dvd_seven_pow_sub_one）"
+
+/--
+**Leanでの定理名：** `Eq.trans`
+
+### 数学的な意味
+
+`Eq.trans` は `a = b` と `b = c` をつないで `a = c` を示します。`refine Eq.trans (b := t) ?_ ?_` で途中式を指定できます。
+
+### 使用例
+
+`hab : a = b` と `hbc : b = c` があるとき、次のように書けます。
+
+```lean
+exact Eq.trans hab hbc
+```
+
+ゴール `a = c` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc Eq.trans as "二つの等式をつなぐ（Eq.trans）"
 
 World "ComprehensiveReview"
 Level 5

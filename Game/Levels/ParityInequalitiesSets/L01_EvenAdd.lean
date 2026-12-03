@@ -1,7 +1,25 @@
 import Game.Doc.ParityInequalitiesSets
 
-/-- 二つの偶数の和は偶数です。 -/
-TheoremDoc even_add as "偶数どうしの和は偶数"
+/--
+**Leanでの定理名：** `even_add`
+
+### 数学的な意味
+
+二つの偶数の和は偶数です。
+
+### 使用例
+
+整数 a, b に対しゴールが `IsEven (a + b)` のとき、次のように書けます。
+
+```lean
+apply even_add
+```
+
+`IsEven a` と `IsEven b` を示します。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc even_add as "偶数どうしの和は偶数（even_add）"
 
 World "ParityInequalitiesSets"
 Level 1

@@ -1,8 +1,26 @@
 import Game.Doc.ParityInequalitiesSets
 
 
-/-- 二つの実数の和の2乗は、それぞれの2乗の和の2倍以下です。 -/
-TheoremDoc square_sum_ineq as "和の2乗と2乗の和の不等式"
+/--
+**Leanでの定理名：** `square_sum_ineq`
+
+### 数学的な意味
+
+二つの実数の和の2乗は、それぞれの2乗の和の2倍以下です。
+
+### 使用例
+
+実数 x, y に対しゴールが `(x + y) ^ 2 ≤ 2 * (x ^ 2 + y ^ 2)` のとき、次のように書けます。
+
+```lean
+exact square_sum_ineq x y
+```
+
+ゴールが閉じます。
+
+変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
+-/
+TheoremDoc square_sum_ineq as "和の2乗と2乗の和の不等式（square_sum_ineq）"
 
 World "ParityInequalitiesSets"
 Level 2
