@@ -85,7 +85,7 @@ Statement coprime_square_ne
   intro hsq
   Hint (strict := true) "`{hsq}` は `{p} ^ 2 = 2 * {q} ^ 2` です。補助命題は証明と一緒に入力します。`have hp : 2 ∣ {p} ^ 2 := by exact ⟨{q} ^ 2, {hsq}⟩` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have hp : 2 ∣ p ^ 2 := by exact ⟨q ^ 2, hsq⟩
-  Hint "`{hp} : 2 ∣ {p} ^ 2` に、前問の定理 `even_of_even_square_nat` を適用しましょう。これまでの `apply 定理名` はゴールを変えましたが、`apply 定理名 at 仮定名` はその仮定に定理を適用します。`apply even_of_even_square_nat at {hp}` とすると `{hp}` が `2 ∣ {p}` になります。"
+  Hint "前問で証明した `even_of_even_square_nat` を利用しましょう。`apply even_of_even_square_nat at {hp}` と入力すると、`{hp} : 2 ∣ {p} ^ 2` が `{hp} : 2 ∣ {p}` に変わります。"
   apply even_of_even_square_nat at hp
   Hint "`{hp} : 2 ∣ {p}` は、ある自然数 `k` が存在して `{p} = 2 * k` となることです。これまでに使った `rcases` で、この証人と等式を取り出しましょう。`rcases {hp} with ⟨k, hk⟩` と書くと、`k : ℕ` と `hk : {p} = 2 * k` が得られます。"
   rcases hp with ⟨k, hk⟩
