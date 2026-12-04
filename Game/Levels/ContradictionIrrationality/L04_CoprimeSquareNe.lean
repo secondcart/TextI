@@ -113,6 +113,4 @@ Conclusion "
 
 `apply even_of_even_square_nat at hp` は、既に証明した `2 ∣ p ^ 2` に定理を適用し、同じ名前 `hp` で `2 ∣ p` を得ます。`rcases hp with ⟨k, hk⟩` で証人 `k` と等式 `hk : p = 2 * k` を取り出し、`rw [hk] at hsq` で元の等式に代入します。さらに `⟨k, hk⟩` を使って `2 ∣ p` を示し、`Nat.dvd_gcd` によって最大公約数も2で割り切れることを導きます。
 
-### 別の書き方：`obtain`
-今回の `rcases hp with ⟨k, hk⟩` は、`obtain ⟨k, hk⟩ := hp` と書いても同じように証人と等式を取り出せます。今回は既習の `rcases` を使えば十分です。`obtain` は別の書き方として知っておきましょう。
 "

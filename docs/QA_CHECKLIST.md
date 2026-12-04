@@ -30,7 +30,7 @@ python3 scripts/check_curriculum.py --export /tmp/texti-model-solutions.md
 | 全160問 | 模範解答の受理 | クリア表示 | 未実施 |
 | 第1回4・5・6問 | `intro`, `exact`, `constructor`, 複数ゴール | 正しい解放順とヒント、両方向を解く | 未実施 |
 | 第2回5問 | `rcases` → `apply` → `exact` を各枝で実行 | P / Q のゴールの変化が表示される | 未実施 |
-| 第2回10問 | `obtain h5 : MultipleOf 5 5` から補助ゴールを証明 | 元のゴールへ戻り h5 が使える | 未実施 |
+| 第2回10問 | `have h5 : MultipleOf 5 5 := by unfold MultipleOf; use 1; norm_num` と次の have を入力 | h5・h10 が使え、警告なしでクリア | 未実施 |
 | 第3回6問 | `apply hy` と `linarith` | `y+1 ≤ y` から矛盾 | 未実施 |
 | 第4回4・5問 | 共通部分の包含 | 要素・所属の仮定が表示される | 未実施 |
 | 第7回5・6問 | `ext`, `constructor` | 所属同値と連言の枝が正しく表示される | 未実施 |
@@ -57,14 +57,14 @@ python3 scripts/check_curriculum.py --export /tmp/texti-model-solutions.md
 
 ## 4. 画面と教材の確認
 
-Typewriter で複数ゴール、`obtain h : P` の補助ゴール、`rw` と `ring` の途中式を一手ずつ確認します。ヒント、定理名表示、エラー、Conclusion、クリア判定を確認します。Raw code の入れ子内部の表示は本教材の対応範囲外です。第10・11・13回の紙の課題は自動採点に含まれていません。新規UIは実装していません。
+Typewriter で複数ゴール、`have h : P := by ...` の補助命題、`rw` と `ring` の途中式を一手ずつ確認します。ヒント、定理名表示、エラー、Conclusion、クリア判定を確認します。Raw code の入れ子内部の表示は本教材の対応範囲外です。第10・11・13回の紙の課題は自動採点に含まれていません。新規UIは実装していません。
 
 ## 5. 進捗
 
 第1・4・7回の番号変更は `REVIEW_CHANGES.md` を参照。古い保存コードはバックアップし、旧ゲームと新ゲームの両方を確認してから公開します。
 
-### Flat Proof の obtain 警告とクリア判定
+### Flat Proof の補助命題・存在命題とクリア判定
 
-第2回10問で `intro h`、`obtain h5 : MultipleOf 5 5`、`unfold MultipleOf`、`use 1`、`norm_num`、`obtain h10 : MultipleOf 10 5`、`apply h`、`exact h5`、`rcases h10 with ⟨k, hk⟩`、`omega` を順に入力する。`Please remove stream-of-consciousness obtain syntax` が出ず、`Level completed!` または同等の正式クリア表示が出ることを確認する。`no goals left` だけでは合格としない。別の仮定名（例 `intro n` / `apply n`）でもヒントとクリアを確認する。他の警告・エラー・使用制限を無効化していないことも確認する。
+第2回10問で `intro h`、`have h5 : MultipleOf 5 5 := by unfold MultipleOf; use 1; norm_num`、`have h10 : MultipleOf 10 5 := by exact h 5 h5`、`rcases h10 with ⟨k, hk⟩`、`omega` を順に入力する。警告がなく、正式クリア表示が出ることを確認する。`no goals left` だけでは合格としない。別の仮定名でもヒントとクリアを確認する。
 
-同じ形式の obtain を含む全対象レベルについても模範解答を入力し、正式クリアを確認する。実機確認は未実施。
+第2回10問の Tactics に obtain が解放済みとして表示されないこと、第6回13問と第14回11問で `rcases hp with ⟨k, hk⟩` と `rw [hk] at ...` を順に実行できることを確認する。実機確認は未実施。

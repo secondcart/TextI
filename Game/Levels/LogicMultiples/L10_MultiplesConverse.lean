@@ -73,7 +73,7 @@ Statement : ¬ (∀ n : ℤ, MultipleOf 5 n → MultipleOf 10 n) := by
   Hint (hidden := true) "等式の仮定 `{hk}` は `5 = 10 * {k}` という内容です。しかし、この等式を満たす整数は存在しません。`omega` で矛盾を示しましょう。"
   omega
 
-NewTactic «have» obtain omega
+NewTactic «have» omega
 
 Conclusion "
 ### 紙に書く証明
