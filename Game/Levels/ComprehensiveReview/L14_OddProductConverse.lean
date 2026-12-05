@@ -20,7 +20,7 @@ Statement (a b : ℤ) : IsOdd (a * b) → IsOdd a ∧ IsOdd b := by
   rcases hab with ⟨k, hk⟩
   constructor
   rcases Int.even_or_odd' a with ⟨m, hm | hm⟩
-  Hint (hidden := true) (strict := true) "a が偶数なら積も2の倍数です。積を2と整数の積に表し、奇数という仮定と矛盾させましょう。補助命題は証明と一緒に入力します。`have he : {a} * {b} = 2 * ({m} * {b}) := by rw [{hm}]; ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "a が偶数なら積も2の倍数です。積を2と整数の積に表し、奇数という仮定と矛盾させましょう。`have he : {a} * {b} = 2 * ({m} * {b}) := by rw [{hm}]; ring` と書きましょう。"
   have he : a * b = 2 * (m * b) := by rw [hm]; ring
   Hint (hidden := true) (strict := true) "仮定から矛盾を示せばこの場合は閉じられます。`exfalso` でゴールを `False` に変えましょう。"
   exfalso

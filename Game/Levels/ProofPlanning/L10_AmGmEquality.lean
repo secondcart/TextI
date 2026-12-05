@@ -27,7 +27,7 @@ Statement (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
   Hint (hidden := true) (strict := true) "現在のゴールに含まれる二つの条件を、`constructor` で分けて示しましょう。"
   constructor
   intro hmean
-  Hint (hidden := true) (strict := true) "平均が等しいことから、(√a−√b)²=a+b−2√(ab)=a+b−2((a+b)/2)=0 です。`nlinarith only` に平方根の平方、積の等式、平均の等号を渡すとこの計算を示せます。平方を同じ数どうしの積と見て、積が0になる条件を使いましょう。補助命題は証明と一緒に入力します。`have hzero : (Real.sqrt {a} - Real.sqrt {b}) ^ 2 = 0 := by nlinarith only [{hsa}, {hsb}, {hmul}, {hmean}]` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "平均が等しいことから、(√a−√b)²=a+b−2√(ab)=a+b−2((a+b)/2)=0 です。`nlinarith only` に平方根の平方、積の等式、平均の等号を渡すとこの計算を示せます。平方を同じ数どうしの積と見て、積が0になる条件を使いましょう。`have hzero : (Real.sqrt {a} - Real.sqrt {b}) ^ 2 = 0 := by nlinarith only [{hsa}, {hsb}, {hmul}, {hmean}]` と書きましょう。"
   have hzero : (Real.sqrt a - Real.sqrt b) ^ 2 = 0 := by nlinarith only [hsa, hsb, hmul, hmean]
   Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hprod : (Real.sqrt {a} - Real.sqrt {b}) * (Real.sqrt {a} - Real.sqrt {b}) = 0 := by rw [← pow_two]; exact {hzero}` と入力しましょう。名前は自由に付けられます。"
   have hprod : (Real.sqrt a - Real.sqrt b) * (Real.sqrt a - Real.sqrt b) = 0 := by rw [← pow_two]; exact hzero

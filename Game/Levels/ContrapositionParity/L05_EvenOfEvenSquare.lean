@@ -43,9 +43,9 @@ Statement even_of_even_square_custom (n : ℤ) :
   contrapose
   Hint "`intro hn` で、`n` が偶数でないという仮定 `hn` を受け取りましょう。"
   intro hn
-  Hint (strict := true) "第3問の `not_even_is_odd` を使い、`{n}` が奇数であるという補助命題を証明しましょう。補助命題は証明と一緒に入力します。`have hodd : IsOdd {n} := by apply not_even_is_odd; exact {hn}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "第3問の `not_even_is_odd` を使い、`{n}` が奇数であるという補助命題を証明しましょう。`have hodd : IsOdd {n} := by apply not_even_is_odd; exact {hn}` と書きましょう。"
   have hodd : IsOdd n := by apply not_even_is_odd; exact hn
-  Hint (strict := true) "第2問の `odd_square_custom` で、`{n} ^ 2` が奇数だと示しましょう。補助命題は証明と一緒に入力します。`have hodd_sq : IsOdd ({n} ^ 2) := by apply odd_square_custom; exact {hodd}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "第2問の `odd_square_custom` で、`{n} ^ 2` が奇数だと示しましょう。`have hodd_sq : IsOdd ({n} ^ 2) := by apply odd_square_custom; exact {hodd}` と書きましょう。"
   have hodd_sq : IsOdd (n ^ 2) := by apply odd_square_custom; exact hodd
   Hint "最後は第4問の `odd_not_even_custom` を適用します。`n ^ 2` が奇数であるという仮定は、すでに `{hodd_sq}` で証明されています。"
   apply odd_not_even_custom

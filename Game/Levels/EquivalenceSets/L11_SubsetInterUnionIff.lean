@@ -50,7 +50,7 @@ Statement {α : Type*} (A B : Set α) :
   exact hx
   intro h
   intro x hx
-  Hint (hidden := true) (strict := true) "`{x}` は `{A}` の要素です。和集合の要素でもあることを示し、和集合と `{B}` の等号を使いましょう。補助命題は証明と一緒に入力します。`have hu : {x} ∈ {A} ∪ {B} := by left; exact {hx}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "`{x}` は `{A}` の要素です。和集合の要素でもあることを示し、和集合と `{B}` の等号を使いましょう。`have hu : {x} ∈ {A} ∪ {B} := by left; exact {hx}` と書きましょう。"
   have hu : x ∈ A ∪ B := by left; exact hx
   Hint (hidden := true) (strict := true) "手元の等式や定理を使って書き換えましょう。`rw [{h}] at {hu}` と入力します。"
   rw [h] at hu

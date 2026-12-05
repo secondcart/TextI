@@ -66,7 +66,7 @@ Statement : ¬ (∀ n : ℤ, MultipleOf 5 n → MultipleOf 10 n) := by
   intro h
   Hint (strict := true) "反例は整数5です。定義を開き、証人1を指定して等式を確かめます。`have h5 : MultipleOf 5 5 := by unfold MultipleOf; use 1; norm_num` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
   have h5 : MultipleOf 5 5 := by unfold MultipleOf; use 1; norm_num
-  Hint (strict := true) "全称命題の仮定 `{h}` と5が5の倍数であることの証明 `{h5}` がそろいました。`{h} 5` に前提の証明 `{h5}` を渡すと、5が10の倍数であるという証明になります。`have h10 : MultipleOf 10 5 := by exact {h} 5 {h5}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "全称命題の仮定 `{h}` と5が5の倍数であることの証明 `{h5}` がそろいました。`{h} 5` に前提の証明 `{h5}` を渡すと、5が10の倍数であるという証明になります。`have h10 : MultipleOf 10 5 := by exact {h} 5 {h5}` と書きましょう。"
   have h10 : MultipleOf 10 5 := by exact h 5 h5
   Hint (hidden := true) "仮定 `{h10}` は『5は10の倍数』という証明です。`rcases {h10} with ⟨k, hk⟩` で、倍数の定義に含まれる整数と等式を取り出しましょう。k と hk は新たに付ける名前です。"
   rcases h10 with ⟨k, hk⟩

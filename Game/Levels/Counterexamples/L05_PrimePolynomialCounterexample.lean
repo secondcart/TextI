@@ -38,13 +38,13 @@ Introduction "
 Statement : ¬ (∀ n : ℕ, Nat.Prime (n ^ 2 + n + 41)) := by
   Hint "`intro h` で、どの自然数を代入しても値が素数だと仮定します。"
   intro h
-  Hint (strict := true) "補助命題は証明と一緒に入力します。`have hp : Nat.Prime ((40 : ℕ) ^ 2 + 40 + 41) := by apply {h}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "`have hp : Nat.Prime ((40 : ℕ) ^ 2 + 40 + 41) := by apply {h}` と書きましょう。"
   have hp : Nat.Prime ((40 : ℕ) ^ 2 + 40 + 41) := by apply h
-  Hint (strict := true) "補助命題は証明と一緒に入力します。`have hf : (40 : ℕ) ^ 2 + 40 + 41 = 41 * 41 := by norm_num` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "`have hf : (40 : ℕ) ^ 2 + 40 + 41 = 41 * 41 := by norm_num` と書きましょう。"
   have hf : (40 : ℕ) ^ 2 + 40 + 41 = 41 * 41 := by norm_num
   Hint "`rw [{hf}] at {hp}` で、素数だと主張している数を積の形に変えます。"
   rw [hf] at hp
-  Hint (strict := true) "`Nat.not_prime_mul` は、両因子が1でない積が素数ではないと示す定理です。補助命題は証明と一緒に入力します。`have hn : ¬ Nat.Prime (41 * 41) := by apply Nat.not_prime_mul; norm_num; norm_num` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "`Nat.not_prime_mul` は、両因子が1でない積が素数ではないと示す定理です。`have hn : ¬ Nat.Prime (41 * 41) := by apply Nat.not_prime_mul; norm_num; norm_num` と書きましょう。"
   have hn : ¬ Nat.Prime (41 * 41) := by apply Nat.not_prime_mul; norm_num; norm_num
   Hint (hidden := true) (strict := true) "今のゴールを示すために、使える仮定や定理を適用します。`apply {hn}` と入力しましょう。"
   apply hn

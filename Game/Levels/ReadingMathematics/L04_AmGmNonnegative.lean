@@ -26,9 +26,9 @@ Statement (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) :
   have hmul : Real.sqrt (a * b) = Real.sqrt a * Real.sqrt b := sqrt_mul_of_nonneg_custom a b ha hb
   Hint (strict := true) "実数の平方は0以上です。`have hsq : 0 ≤ (Real.sqrt {a} - Real.sqrt {b}) ^ 2 := sq_nonneg _` で、平方根の差を2乗した式が0以上であることを示しましょう。"
   have hsq : 0 ≤ (Real.sqrt a - Real.sqrt b) ^ 2 := sq_nonneg _
-  Hint (hidden := true) (strict := true) "平方根の差の平方を展開すると、二つの平方と積が現れます。既に得た三つの等式を使って、`{a} + {b} - 2 * Real.sqrt ({a} * {b})` の形を目指しましょう。補助命題は証明と一緒に入力します。`have hexpand : (Real.sqrt {a} - Real.sqrt {b}) ^ 2 = (Real.sqrt {a}) ^ 2 + (Real.sqrt {b}) ^ 2 - 2 * (Real.sqrt {a} * Real.sqrt {b}) := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "平方根の差の平方を展開すると、二つの平方と積が現れます。既に得た三つの等式を使って、`{a} + {b} - 2 * Real.sqrt ({a} * {b})` の形を目指しましょう。`have hexpand : (Real.sqrt {a} - Real.sqrt {b}) ^ 2 = (Real.sqrt {a}) ^ 2 + (Real.sqrt {b}) ^ 2 - 2 * (Real.sqrt {a} * Real.sqrt {b}) := by ring` と書きましょう。"
   have hexpand : (Real.sqrt a - Real.sqrt b) ^ 2 = (Real.sqrt a) ^ 2 + (Real.sqrt b) ^ 2 - 2 * (Real.sqrt a * Real.sqrt b) := by ring
-  Hint (hidden := true) (strict := true) "補助命題は証明と一緒に入力します。`have hid : (Real.sqrt {a} - Real.sqrt {b}) ^ 2 = {a} + {b} - 2 * Real.sqrt ({a} * {b}) := by rw [{hexpand}]; rw [{hsa}, {hsb}, ← {hmul}]` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "`have hid : (Real.sqrt {a} - Real.sqrt {b}) ^ 2 = {a} + {b} - 2 * Real.sqrt ({a} * {b}) := by rw [{hexpand}]; rw [{hsa}, {hsb}, ← {hmul}]` と書きましょう。"
   have hid : (Real.sqrt a - Real.sqrt b) ^ 2 = a + b - 2 * Real.sqrt (a * b) := by rw [hexpand]; rw [hsa, hsb, ← hmul]
   Hint "差の符号を `linarith only [{hsq}, {hid}]` で求め、不等式を示しましょう。"
   linarith only [hsq, hid]

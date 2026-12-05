@@ -36,9 +36,9 @@ Introduction "
 /-- 2乗が等しい二つの非負の実数 `x` と `y` が等しいことを示してください。 -/
 Statement nonneg_eq_of_sq_eq_custom (x y : ℝ)
     (hx : 0 ≤ x) (hy : 0 ≤ y) (hsq : x ^ 2 = y ^ 2) : x = y := by
-  Hint (strict := true) "補助命題は証明と一緒に入力します。`have hprod : ({x} - {y}) * ({x} + {y}) = 0 := by nlinarith [{hsq}]` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "`have hprod : ({x} - {y}) * ({x} + {y}) = 0 := by nlinarith [{hsq}]` と書きましょう。"
   have hprod : (x - y) * (x + y) = 0 := by nlinarith [hsq]
-  Hint (strict := true) "`mul_eq_zero.mp` は、積が0であるという等式から、どちらかの因数が0であることを取り出します。補助命題は証明と一緒に入力します。`have hsplit : {x} - {y} = 0 ∨ {x} + {y} = 0 := by apply mul_eq_zero.mp; exact {hprod}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "`mul_eq_zero.mp` は、積が0であるという等式から、どちらかの因数が0であることを取り出します。`have hsplit : {x} - {y} = 0 ∨ {x} + {y} = 0 := by apply mul_eq_zero.mp; exact {hprod}` と書きましょう。"
   have hsplit : x - y = 0 ∨ x + y = 0 := by apply mul_eq_zero.mp; exact hprod
   Hint (hidden := true) (strict := true) "仮定や定理から必要な情報を取り出します。例えば `rcases {hsplit} with hdiff | hsum` と入力しましょう。新しく付ける名前は自由です。"
   rcases hsplit with hdiff | hsum

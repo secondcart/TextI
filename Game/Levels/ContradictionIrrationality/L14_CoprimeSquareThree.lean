@@ -47,7 +47,7 @@ Statement coprime_square_three_ne (p q : ℕ) (hcop : Nat.Coprime p q) :
   rcases hp with ⟨k, hk⟩
   Hint (hidden := true) (strict := true) "`rw [{hk}] at {hsq}` で平方の等式に `{p} = 3 * {k}` を代入しましょう。`{hcop}` はそのまま残します。"
   rw [hk] at hsq
-  Hint (hidden := true) (strict := true) "`(3 * {k}) ^ 2 = 9 * {k} ^ 2` と展開すると、もとの等式を整理して `{q} ^ 2` が3の倍数だと分かります。第7問で使った、平方から元の数へ進む手順を繰り返しましょう。補助命題は証明と一緒に入力します。`have hscaled : (3 * {k}) ^ 2 = 9 * {k} ^ 2 := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "`(3 * {k}) ^ 2 = 9 * {k} ^ 2` と展開すると、もとの等式を整理して `{q} ^ 2` が3の倍数だと分かります。第7問で使った、平方から元の数へ進む手順を繰り返しましょう。`have hscaled : (3 * {k}) ^ 2 = 9 * {k} ^ 2 := by ring` と書きましょう。"
   have hscaled : (3 * k) ^ 2 = 9 * k ^ 2 := by ring
   Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hqeq : {q} ^ 2 = 3 * {k} ^ 2 := by linarith only [{hscaled}, {hsq}]` と入力しましょう。名前は自由に付けられます。"
   have hqeq : q ^ 2 = 3 * k ^ 2 := by linarith only [hscaled, hsq]
@@ -55,7 +55,7 @@ Statement coprime_square_three_ne (p q : ℕ) (hcop : Nat.Coprime p q) :
   have hq2 : 3 ∣ q ^ 2 := by exact ⟨k ^ 2, hqeq⟩
   Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hq : 3 ∣ {q} := by apply three_dvd_nat; exact {hq2}` と入力しましょう。名前は自由に付けられます。"
   have hq : 3 ∣ q := by apply three_dvd_nat; exact hq2
-  Hint (hidden := true) (strict := true) "`3` が `{p}` と `{q}` の両方を割るので、`Nat.dvd_gcd` を使いましょう。`⟨{k}, {hk}⟩` は `3 ∣ {p}` の証明です。補助命題は証明と一緒に入力します。`have hgcd : 3 ∣ Nat.gcd {p} {q} := by apply Nat.dvd_gcd; exact ⟨{k}, {hk}⟩; exact {hq}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "`3` が `{p}` と `{q}` の両方を割るので、`Nat.dvd_gcd` を使いましょう。`⟨{k}, {hk}⟩` は `3 ∣ {p}` の証明です。`have hgcd : 3 ∣ Nat.gcd {p} {q} := by apply Nat.dvd_gcd; exact ⟨{k}, {hk}⟩; exact {hq}` と書きましょう。"
   have hgcd : 3 ∣ Nat.gcd p q := by apply Nat.dvd_gcd; exact ⟨k, hk⟩; exact hq
   Hint (hidden := true) (strict := true) "手元の等式や定理を使って書き換えましょう。`rw [{hcop}] at {hgcd}` と入力します。"
   rw [hcop] at hgcd

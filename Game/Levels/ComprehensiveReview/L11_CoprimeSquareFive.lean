@@ -43,7 +43,7 @@ Statement coprime_square_five_ne (p q : ℕ) (hcop : Nat.Coprime p q) :
   rcases hp with ⟨k, hk⟩
   Hint (hidden := true) (strict := true) "`rw [{hk}] at {h}` で平方の等式に `{p} = 5 * {k}` を代入しましょう。"
   rw [hk] at h
-  Hint (hidden := true) (strict := true) "補助命題は証明と一緒に入力します。`have hid : (5 * {k}) ^ 2 = 5 * (5 * {k} ^ 2) := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "`have hid : (5 * {k}) ^ 2 = 5 * (5 * {k} ^ 2) := by ring` と書きましょう。"
   have hid : (5 * k) ^ 2 = 5 * (5 * k ^ 2) := by ring
   Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hqeq : {q} ^ 2 = 5 * {k} ^ 2 := by linarith only [{h}, {hid}]` と入力しましょう。名前は自由に付けられます。"
   have hqeq : q ^ 2 = 5 * k ^ 2 := by linarith only [h, hid]

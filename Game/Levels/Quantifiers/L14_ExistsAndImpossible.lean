@@ -18,7 +18,7 @@ Statement : ¬ (∃ y : ℝ, y > 0 ∧ y ^ 2 = -1) := by
   Hint (hidden := true) "存在を仮定し、その実数と二つの条件を取り出しましょう。平方は0以上です。"
   intro h
   rcases h with ⟨y, hy, hs⟩
-  Hint (hidden := true) (strict := true) "第1問で使った定理 `sq_nonneg {y}` から `0 ≤ {y} ^ 2` を得られます。補助命題 `hsq` として証明しましょう。補助命題は証明と一緒に入力します。`have hsq : 0 ≤ {y} ^ 2 := by exact sq_nonneg {y}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "第1問で使った定理 `sq_nonneg {y}` から `0 ≤ {y} ^ 2` を得られます。補助命題 `hsq` として証明しましょう。`have hsq : 0 ≤ {y} ^ 2 := by exact sq_nonneg {y}` と書きましょう。"
   have hsq : 0 ≤ y ^ 2 := by exact sq_nonneg y
   Hint (hidden := true) "`{hsq} : 0 ≤ {y} ^ 2` と `{hs} : {y} ^ 2 = -1` は両立しません。`linarith` で矛盾を示しましょう。"
   linarith

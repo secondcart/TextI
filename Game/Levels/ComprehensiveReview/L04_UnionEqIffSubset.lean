@@ -40,7 +40,7 @@ Statement union_eq_iff_subset {α : Type*} (A B : Set α) :
   constructor
   intro h
   intro x hx
-  Hint (hidden := true) (strict := true) "Aの任意の要素は和集合にも属します。所属を表す論理和の左側を `left` で示しましょう。補助命題は証明と一緒に入力します。`have hu : {x} ∈ {A} ∪ {B} := by left; exact {hx}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "Aの任意の要素は和集合にも属します。所属を表す論理和の左側を `left` で示しましょう。`have hu : {x} ∈ {A} ∪ {B} := by left; exact {hx}` と書きましょう。"
   have hu : x ∈ A ∪ B := by left; exact hx
   Hint (hidden := true) "和集合を仮定の等号でBに置き換えると、欲しい所属が得られます。"
   rw [h] at hu

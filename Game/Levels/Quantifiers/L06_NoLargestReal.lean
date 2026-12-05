@@ -22,7 +22,7 @@ Statement : ¬ (∃ y : ℝ, ∀ x : ℝ, x ≤ y) := by
   intro h
   Hint "存在を表す仮定 `{h}` から、`rcases {h} with ⟨y, hy⟩` で実数 `y` と、その性質 `hy` を取り出しましょう。"
   rcases h with ⟨y, hy⟩
-  Hint (strict := true) "`{hy}` はすべての実数に対する主張です。補助命題は証明と一緒に入力します。`have hbad : {y} + 1 ≤ {y} := by apply {hy}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "`{hy}` はすべての実数に対する主張です。`have hbad : {y} + 1 ≤ {y} := by apply {hy}` と書きましょう。"
   have hbad : y + 1 ≤ y := by apply hy
   Hint "仮定 `{hbad}` では、`{y}` に1を足した数が、もとの数以下であることになっています。`linarith` で矛盾を示しましょう。"
   linarith

@@ -263,22 +263,22 @@ Statement : ∀ N : ℕ, ∃ p : ℕ, Nat.Prime p ∧ N < p := by
   Hint "`{h}` は『素数をすべて上から抑える自然数が存在する』という意味になりました。`rcases {h} with ⟨N, hN⟩` で、その自然数 `N` と性質 `hN` を取り出します。"
   rcases h with ⟨N, hN⟩
 
-  Hint (hidden := true) (strict := true) "次は `{N}.factorial + 1` の最小素因数を考えます。`Nat.factorial_pos` から `{N}.factorial > 0` を示せます。すると `{N}.factorial + 1 ≠ 1` となり、`Nat.minFac_prime` が使えます。補助命題は証明と一緒に入力します。`have hpos : 0 < {N}.factorial := by apply Nat.factorial_pos` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "次は `{N}.factorial + 1` の最小素因数を考えます。`Nat.factorial_pos` から `{N}.factorial > 0` を示せます。すると `{N}.factorial + 1 ≠ 1` となり、`Nat.minFac_prime` が使えます。`have hpos : 0 < {N}.factorial := by apply Nat.factorial_pos` と書きましょう。"
   have hpos : 0 < N.factorial := by apply Nat.factorial_pos
   Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hM : {N}.factorial + 1 ≠ 1 := by omega` と入力しましょう。名前は自由に付けられます。"
   have hM : N.factorial + 1 ≠ 1 := by omega
   Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hp : Nat.Prime ({N}.factorial + 1).minFac := by apply Nat.minFac_prime; exact {hM}` と入力しましょう。名前は自由に付けられます。"
   have hp : Nat.Prime (N.factorial + 1).minFac := by apply Nat.minFac_prime; exact hM
 
-  Hint (hidden := true) (strict := true) "`{hp}` は、選んだ最小素因数が素数だという事実です。すべての素数が `{N}` 以下という仮定 `{hN}` に `apply {hN}`、`exact {hp}` で当てはめましょう。補助命題は証明と一緒に入力します。`have hle : ({N}.factorial + 1).minFac ≤ {N} := by apply {hN}; exact {hp}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "`{hp}` は、選んだ最小素因数が素数だという事実です。すべての素数が `{N}` 以下という仮定 `{hN}` に `apply {hN}`、`exact {hp}` で当てはめましょう。`have hle : ({N}.factorial + 1).minFac ≤ {N} := by apply {hN}; exact {hp}` と書きましょう。"
   have hle : (N.factorial + 1).minFac ≤ N := by apply hN; exact hp
 
-  Hint (hidden := true) (strict := true) "素数 `p` が正で `p ≤ {N}` なら、`Nat.dvd_factorial` により `p ∣ {N}.factorial` です。また `Nat.minFac_dvd` により、選んだ素因数は `{N}.factorial + 1` を割ります。補助命題は証明と一緒に入力します。`have h1 : ({N}.factorial + 1).minFac ∣ {N}.factorial := by apply Nat.dvd_factorial; apply Nat.Prime.pos; exact {hp}; exact {hle}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "素数 `p` が正で `p ≤ {N}` なら、`Nat.dvd_factorial` により `p ∣ {N}.factorial` です。また `Nat.minFac_dvd` により、選んだ素因数は `{N}.factorial + 1` を割ります。`have h1 : ({N}.factorial + 1).minFac ∣ {N}.factorial := by apply Nat.dvd_factorial; apply Nat.Prime.pos; exact {hp}; exact {hle}` と書きましょう。"
   have h1 : (N.factorial + 1).minFac ∣ N.factorial := by apply Nat.dvd_factorial; apply Nat.Prime.pos; exact hp; exact hle
   Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have h2 : ({N}.factorial + 1).minFac ∣ {N}.factorial + 1 := by apply Nat.minFac_dvd` と入力しましょう。名前は自由に付けられます。"
   have h2 : (N.factorial + 1).minFac ∣ N.factorial + 1 := by apply Nat.minFac_dvd
 
-  Hint (hidden := true) (strict := true) "同じ数が `{N}.factorial` と `{N}.factorial + 1` を割るなら、差の1も割ります。`Nat.dvd_add_right` の同値を使って `h3` を示し、その後 `Nat.dvd_one` と素数の性質を合わせて矛盾を導きましょう。補助命題は証明と一緒に入力します。`have h3 : ({N}.factorial + 1).minFac ∣ 1 := by apply (Nat.dvd_add_right {h1}).mp; exact {h2}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "同じ数が `{N}.factorial` と `{N}.factorial + 1` を割るなら、差の1も割ります。`Nat.dvd_add_right` の同値を使って `h3` を示し、その後 `Nat.dvd_one` と素数の性質を合わせて矛盾を導きましょう。`have h3 : ({N}.factorial + 1).minFac ∣ 1 := by apply (Nat.dvd_add_right {h1}).mp; exact {h2}` と書きましょう。"
   have h3 : (N.factorial + 1).minFac ∣ 1 := by apply (Nat.dvd_add_right h1).mp; exact h2
   Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hone : ({N}.factorial + 1).minFac = 1 := by apply Nat.dvd_one.mp; exact {h3}` と入力しましょう。名前は自由に付けられます。"
   have hone : (N.factorial + 1).minFac = 1 := by apply Nat.dvd_one.mp; exact h3

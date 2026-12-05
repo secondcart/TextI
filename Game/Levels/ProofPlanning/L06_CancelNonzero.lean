@@ -17,9 +17,9 @@ Statement (a b c : ℝ)
     (ha : a ≠ 0)
     (h : a * b = a * c) :
     b = c := by
-  Hint (hidden := true) (strict := true) "補助命題は証明と一緒に入力します。`have hexpand : {a} * ({b} - {c}) = {a} * {b} - {a} * {c} := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "`have hexpand : {a} * ({b} - {c}) = {a} * {b} - {a} * {c} := by ring` と書きましょう。"
   have hexpand : a * (b - c) = a * b - a * c := by ring
-  Hint (hidden := true) (strict := true) "補助命題は証明と一緒に入力します。`have hprod : {a} * ({b} - {c}) = 0 := by rw [{hexpand}]; exact sub_eq_zero.mpr {h}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "`have hprod : {a} * ({b} - {c}) = 0 := by rw [{hexpand}]; exact sub_eq_zero.mpr {h}` と書きましょう。"
   have hprod : a * (b - c) = 0 := by rw [hexpand]; exact sub_eq_zero.mpr h
   Hint (hidden := true) (strict := true) "`rcases mul_eq_zero.mp {hprod} with hzero | hdiff` で、積のどちらの因子が0かを場合分けしましょう。"
   rcases mul_eq_zero.mp hprod with hzero | hdiff

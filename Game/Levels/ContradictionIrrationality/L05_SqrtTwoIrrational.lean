@@ -171,15 +171,15 @@ Introduction "
 Statement irrational_sqrt_two_custom : Irrational (Real.sqrt 2) := by
   Hint "`by_contra h` で、`√2` が無理数でないと仮定しましょう。"
   by_contra h
-  Hint (strict := true) "`Real.sqrt_nonneg` を使い、`√2 ≥ 0` を補助命題 `hnonneg` として示します。補助命題は証明と一緒に入力します。`have hnonneg : 0 ≤ Real.sqrt 2 := by apply Real.sqrt_nonneg` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "`Real.sqrt_nonneg` を使い、`√2 ≥ 0` を補助命題 `hnonneg` として示します。`have hnonneg : 0 ≤ Real.sqrt 2 := by apply Real.sqrt_nonneg` と書きましょう。"
   have hnonneg : 0 ≤ Real.sqrt 2 := by apply Real.sqrt_nonneg
-  Hint (strict := true) "Introductionで紹介した `nonnegative_rational_as_coprime_fraction` を使います。この定理に必要なのは、`√2` が0以上であること（`{hnonneg}`）と、無理数ではないこと（`{h}`）です。補助命題は証明と一緒に入力します。`have hfrac : ∃ p q : ℕ, q ≠ 0 ∧ Nat.Coprime p q ∧ Real.sqrt 2 = (p : ℝ) / (q : ℝ) := by apply nonnegative_rational_as_coprime_fraction; exact {hnonneg}; exact {h}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "Introductionで紹介した `nonnegative_rational_as_coprime_fraction` を使います。この定理に必要なのは、`√2` が0以上であること（`{hnonneg}`）と、無理数ではないこと（`{h}`）です。`have hfrac : ∃ p q : ℕ, q ≠ 0 ∧ Nat.Coprime p q ∧ Real.sqrt 2 = (p : ℝ) / (q : ℝ) := by apply nonnegative_rational_as_coprime_fraction; exact {hnonneg}; exact {h}` と書きましょう。"
   have hfrac : ∃ p q : ℕ, q ≠ 0 ∧ Nat.Coprime p q ∧ Real.sqrt 2 = (p : ℝ) / (q : ℝ) := by apply nonnegative_rational_as_coprime_fraction; exact hnonneg; exact h
   Hint "`rcases {hfrac} with ⟨p, q, hq, hcop, heq⟩` で、分子・分母と3つの条件を取り出します。"
   rcases hfrac with ⟨p, q, hq, hcop, heq⟩
-  Hint (strict := true) "第8問の定理で平方根を含む等式を自然数の等式に変えます。補助命題は証明と一緒に入力します。`have hsq : {p} ^ 2 = 2 * {q} ^ 2 := by apply nat_square_of_sqrt_eq_div; exact {hq}; exact {heq}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "第8問の定理で平方根を含む等式を自然数の等式に変えます。`have hsq : {p} ^ 2 = 2 * {q} ^ 2 := by apply nat_square_of_sqrt_eq_div; exact {hq}; exact {heq}` と書きましょう。"
   have hsq : p ^ 2 = 2 * q ^ 2 := by apply nat_square_of_sqrt_eq_div; exact hq; exact heq
-  Hint (strict := true) "第7問は、互いに素な `{p}`、`{q}` がこの等式を満たすことはないと示しました。補助命題は証明と一緒に入力します。`have hbad : {p} ^ 2 ≠ 2 * {q} ^ 2 := by apply coprime_square_ne; exact {hcop}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "第7問は、互いに素な `{p}`、`{q}` がこの等式を満たすことはないと示しました。`have hbad : {p} ^ 2 ≠ 2 * {q} ^ 2 := by apply coprime_square_ne; exact {hcop}` と書きましょう。"
   have hbad : p ^ 2 ≠ 2 * q ^ 2 := by apply coprime_square_ne; exact hcop
   Hint (hidden := true) (strict := true) "今のゴールを示すために、使える仮定や定理を適用します。`apply {hbad}` と入力しましょう。"
   apply hbad

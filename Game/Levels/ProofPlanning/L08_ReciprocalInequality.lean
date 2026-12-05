@@ -39,9 +39,9 @@ Introduction "
 /-- 逆数との和は2以上であり、等号が成り立つのは `x = 1` の場合であると示してください。 -/
 Statement (x : ℝ) (hx : 0 < x) :
     2 ≤ x + 1 / x ∧ (x + 1 / x = 2 ↔ x = 1) := by
-  Hint (hidden := true) (strict := true) "分母をそろえて2を引くと、分子が平方の形になります。分母を払うには、正の数が0でないことを使いましょう。補助命題は証明と一緒に入力します。`have hx0 : {x} ≠ 0 := by linarith only [{hx}]` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "分母をそろえて2を引くと、分子が平方の形になります。分母を払うには、正の数が0でないことを使いましょう。`have hx0 : {x} ≠ 0 := by linarith only [{hx}]` と書きましょう。"
   have hx0 : x ≠ 0 := by linarith only [hx]
-  Hint (hidden := true) (strict := true) "紙では x+1/x−2=(x²−2x+1)/x=(x−1)²/x と変形できます。したがって元の和は 2+(x−1)²/x です。この等式に名前を付けて、`field_simp` に分母が0でない証明 `{hx0}` を渡し、`ring` で整理しましょう。補助命題は証明と一緒に入力します。`have hid : {x} + 1 / {x} = 2 + ({x} - 1) ^ 2 / {x} := by field_simp [{hx0}]; ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "紙では x+1/x−2=(x²−2x+1)/x=(x−1)²/x と変形できます。したがって元の和は 2+(x−1)²/x です。この等式に名前を付けて、`field_simp` に分母が0でない証明 `{hx0}` を渡し、`ring` で整理しましょう。`have hid : {x} + 1 / {x} = 2 + ({x} - 1) ^ 2 / {x} := by field_simp [{hx0}]; ring` と書きましょう。"
   have hid : x + 1 / x = 2 + (x - 1) ^ 2 / x := by field_simp [hx0]; ring
   Hint (hidden := true) "`rw [{hid}]` で、論理積の不等式側と等号成立条件側の両方に現れる元の和を同じ式に置き換えます。"
   rw [hid]
@@ -52,9 +52,9 @@ Statement (x : ℝ) (hx : 0 < x) :
   linarith only [hn]
   constructor
   intro heq
-  Hint (hidden := true) (strict := true) "和が2なら、余分に足した項は0です。分母を払うと、平方が0になります。補助命題は証明と一緒に入力します。`have hd : ({x} - 1) ^ 2 / {x} = 0 := by linarith only [{heq}]` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "和が2なら、余分に足した項は0です。分母を払うと、平方が0になります。`have hd : ({x} - 1) ^ 2 / {x} = 0 := by linarith only [{heq}]` と書きましょう。"
   have hd : (x - 1) ^ 2 / x = 0 := by linarith only [heq]
-  Hint (hidden := true) (strict := true) "分母が0でないので、商が0なら分子が0です。`field_simp` で商が0という仮定 `{hd}` の分母を払い、必要なら `simpa using` で得られた式を使います。補助命題は証明と一緒に入力します。`have hs : ({x} - 1) ^ 2 = 0 := by field_simp [{hx0}] at {hd}; simpa using {hd}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "分母が0でないので、商が0なら分子が0です。`field_simp` で商が0という仮定 `{hd}` の分母を払い、必要なら `simpa using` で得られた式を使います。`have hs : ({x} - 1) ^ 2 = 0 := by field_simp [{hx0}] at {hd}; simpa using {hd}` と書きましょう。"
   have hs : (x - 1) ^ 2 = 0 := by field_simp [hx0] at hd; simpa using hd
   Hint (hidden := true) (strict := true) "手元の等式や定理を使って書き換えましょう。`rw [pow_two] at {hs}` と入力します。"
   rw [pow_two] at hs

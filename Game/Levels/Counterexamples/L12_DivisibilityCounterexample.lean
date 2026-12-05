@@ -16,7 +16,7 @@ Introduction "
 Statement :
     ¬ (∀ a b c : ℕ, a ∣ b * c → a ∣ b ∨ a ∣ c) := by
   intro h
-  Hint (hidden := true) (strict := true) "小さい合成数を二つの因子の積に分けてみましょう。各因子が積より小さいとき、その積で各因子を割り切れるでしょうか。補助命題は証明と一緒に入力します。`have hbc : 6 ∣ (2 : ℕ) * 3 := by norm_num` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "小さい合成数を二つの因子の積に分けてみましょう。各因子が積より小さいとき、その積で各因子を割り切れるでしょうか。`have hbc : 6 ∣ (2 : ℕ) * 3 := by norm_num` と書きましょう。"
   have hbc : 6 ∣ (2 : ℕ) * 3 := by norm_num
   Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hbad : (6 : ℕ) ∣ 2 ∨ (6 : ℕ) ∣ 3 := by apply {h}; exact {hbc}` と入力しましょう。名前は自由に付けられます。"
   have hbad : (6 : ℕ) ∣ 2 ∨ (6 : ℕ) ∣ 3 := by apply h; exact hbc

@@ -18,7 +18,7 @@ Statement :
     ¬ (∀ p : ℕ, Nat.Prime p → Odd p) := by
   Hint "`intro h` で、すべての素数が奇数だと仮定しましょう。ゴールは `False` になります。"
   intro h
-  Hint (strict := true) "補助命題は証明と一緒に入力します。`have hodd : Odd (2 : ℕ) := by apply {h}; exact Nat.prime_two` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "`have hodd : Odd (2 : ℕ) := by apply {h}; exact Nat.prime_two` と書きましょう。"
   have hodd : Odd (2 : ℕ) := by apply h; exact Nat.prime_two
   Hint "`rcases {hodd} with ⟨k, hk⟩` で、奇数の定義から自然数 `k` と等式 `hk` を取り出します。"
   rcases hodd with ⟨k, hk⟩

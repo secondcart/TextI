@@ -39,7 +39,7 @@ Statement not_even_is_odd (n : ℤ)
   rcases Int.even_or_odd' n with ⟨k, hk⟩
   Hint "`rcases {hk} with heven | hodd` で、二つの式の場合に分けましょう。"
   rcases hk with heven | hodd
-  Hint (strict := true) "最初は `{heven}` により `{n} = 2 * {k}` が分かる場合です。補助命題は証明と一緒に入力します。`have he : IsEven {n} := by unfold IsEven; use {k}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "最初は `{heven}` により `{n} = 2 * {k}` が分かる場合です。`have he : IsEven {n} := by unfold IsEven; use {k}` と書きましょう。"
   have he : IsEven n := by unfold IsEven; use k
   Hint "いま `{he} : IsEven {n}` と `{hn} : ¬ IsEven n` がそろいました。`contradiction` で矛盾を確認しましょう。"
   contradiction

@@ -45,7 +45,7 @@ Introduction "
 Statement odd_of_odd_mul_custom (a b : ℤ) :
     IsOdd (a * b) → (IsOdd a ∧ IsOdd b) := by
   intro hab
-  Hint (hidden := true) (strict := true) "補助命題は証明と一緒に入力します。`have hnot : ¬ IsEven ({a} * {b}) := by apply odd_not_even_custom; exact {hab}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (hidden := true) (strict := true) "`have hnot : ¬ IsEven ({a} * {b}) := by apply odd_not_even_custom; exact {hab}` と書きましょう。"
   have hnot : ¬ IsEven (a * b) := by apply odd_not_even_custom; exact hab
   Hint (hidden := true) "ゴールは `IsOdd a ∧ IsOdd b` です。`constructor` で、`a` と `b` の奇数性を別々に示しましょう。"
   constructor

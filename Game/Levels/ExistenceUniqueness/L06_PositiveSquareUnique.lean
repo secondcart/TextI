@@ -40,13 +40,13 @@ Statement positive_square_unique_custom (a x y : ℝ)
     (hxa : x ^ 2 = a)
     (hya : y ^ 2 = a) :
     x = y := by
-  Hint (strict := true) "`{hx}` と `{hy}` から、二つの正の実数の和も正だと示します。補助命題は証明と一緒に入力します。`have hsum : 0 < {x} + {y} := by linarith` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "`{hx}` と `{hy}` から、二つの正の実数の和も正だと示します。`have hsum : 0 < {x} + {y} := by linarith` と書きましょう。"
   have hsum : 0 < x + y := by linarith
-  Hint (strict := true) "まず積と平方の差の関係だけを計算しましょう。`ring` は両辺の多項式を展開して同じ形に整理します。補助命題は証明と一緒に入力します。`have hid : ({x} - {y}) * ({x} + {y}) = {x} ^ 2 - {y} ^ 2 := by ring` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "まず積と平方の差の関係だけを計算しましょう。`ring` は両辺の多項式を展開して同じ形に整理します。`have hid : ({x} - {y}) * ({x} + {y}) = {x} ^ 2 - {y} ^ 2 := by ring` と書きましょう。"
   have hid : (x - y) * (x + y) = x ^ 2 - y ^ 2 := by ring
-  Hint (strict := true) "`{hxa}` と `{hya}` の右辺はともに `{a}` です。その差は0になるので、`{hid}` と合わせて積が0だと示しましょう。補助命題は証明と一緒に入力します。`have hprod : ({x} - {y}) * ({x} + {y}) = 0 := by linarith only [{hid}, {hxa}, {hya}]` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "`{hxa}` と `{hya}` の右辺はともに `{a}` です。その差は0になるので、`{hid}` と合わせて積が0だと示しましょう。`have hprod : ({x} - {y}) * ({x} + {y}) = 0 := by linarith only [{hid}, {hxa}, {hya}]` と書きましょう。"
   have hprod : (x - y) * (x + y) = 0 := by linarith only [hid, hxa, hya]
-  Hint (strict := true) "`mul_eq_zero` は「積が0 ↔ 少なくとも一方の因子が0」という同値です。`.mp` はその左から右の向きを使います。まず `apply mul_eq_zero.mp` と `exact {hprod}` で選言を得て、`rcases` で場合分けしましょう。補助命題は証明と一緒に入力します。`have hor : {x} - {y} = 0 ∨ {x} + {y} = 0 := by apply mul_eq_zero.mp; exact {hprod}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "`mul_eq_zero` は「積が0 ↔ 少なくとも一方の因子が0」という同値です。`.mp` はその左から右の向きを使います。まず `apply mul_eq_zero.mp` と `exact {hprod}` で選言を得て、`rcases` で場合分けしましょう。`have hor : {x} - {y} = 0 ∨ {x} + {y} = 0 := by apply mul_eq_zero.mp; exact {hprod}` と書きましょう。"
   have hor : x - y = 0 ∨ x + y = 0 := by apply mul_eq_zero.mp; exact hprod
   Hint (hidden := true) (strict := true) "仮定や定理から必要な情報を取り出します。例えば `rcases {hor} with hdiff | hzero` と入力しましょう。新しく付ける名前は自由です。"
   rcases hor with hdiff | hzero
