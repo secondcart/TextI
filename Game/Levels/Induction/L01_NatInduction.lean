@@ -14,7 +14,12 @@ Introduction "
 
 この導入練習では自動計算タクティクを制限し、帰納法の手順を追います。後の演習では目的に応じて自動化を使えます。
 
-Lean の `induction n` は、この二つを別々のゴールにします。帰納段階では `rename_i k ih` と書くと、対象の自然数を `k`、`P k` という帰納法の仮定を `ih` と名付けられます。`Nat.succ k` は `k + 1` と同じ意味です。
+Lean の `induction n` は、この二つを別々のゴールにします。`Nat.succ k` は `k + 1` と同じ意味です。
+
+### 帰納段階の変数と仮定に名前を付ける
+`induction n` を実行すると、Lean が帰納段階で使う自然数と帰納法の仮定に自動的に名前を付けます。例えば `n✝` や `n_ih✝` のように、末尾に `✝` が付いた名前が表示されることがあります。このような名前は、表示された名前をそのまま証明コードに書いて参照することができません。
+
+`rename_i k ih` と入力すると、帰納段階の自然数を `k`、帰納法の仮定を `ih` という自分で参照できる名前に変更できます。`ih` は induction hypothesis（帰納法の仮定）の略です。変わるのは名前だけで、仮定やゴールの数学的な内容は変わりません。既に参照できる名前を付けている場合、この操作は不要です。
 
 ### 今回の等式
 自然数の足し算は、右の数について順に定義できます。`a + 0 = a`、`a + (k + 1) = (a + k) + 1` です。この後者を表す定理 `Nat.add_succ` を使い、`ih : 0 + k = k` から `0 + (k + 1) = k + 1` を示しましょう。
@@ -26,13 +31,13 @@ Statement (n : ℕ) : 0 + n = n := by
   induction n
   Hint "基底は `n = 0` の場合です。`0 + 0 = 0` を `rfl` で確かめましょう。"
   rfl
-  Hint "帰納段階の変数や仮定が自動名のままなら、`rename_i k ih` で名前を付けましょう。既に名前を付けた場合はこの操作は不要です。以下の名前は実際に付けた名前に合わせてください。今のゴールは `0 + (k + 1) = k + 1`、帰納法の仮定 `ih` は `0 + k = k` です。`rw [Nat.add_succ, ih]` で左辺を順に書き換えましょう。"
+  Hint "帰納段階の変数や仮定には Lean が自動的に名前を付けています。`✝` の付いた名前などを証明中で参照できるように、`rename_i k ih` と入力しましょう。`k` は自然数、`ih` は帰納法の仮定の名前です。既に参照できる名前を付けている場合、この操作は不要です。以下の名前は実際に付けた名前に合わせてください。今のゴールは `0 + (k + 1) = k + 1`、帰納法の仮定 `ih` は `0 + k = k` です。`rw [Nat.add_succ, ih]` で左辺を順に書き換えましょう。"
   rename_i k ih
   rw [Nat.add_succ, ih]
 
 NewTactic induction rename_i
 DisabledTactic omega linarith nlinarith ring norm_num
-NewTheorem Nat.add_succ congrArg
+NewTheorem Nat.add_succ
 NewDefinition Nat.succ
 
 Conclusion "
