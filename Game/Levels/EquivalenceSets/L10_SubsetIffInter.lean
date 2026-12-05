@@ -34,7 +34,6 @@ Statement {α : Type*} (A B : Set α) :
   exact hx
   Hint "`{x} ∈ {B}` を示すには、包含の仮定 `{hAB}` を使いましょう。"
   apply hAB
-  Hint "残った `{x} ∈ {A}` は仮定 `{hx}` で示せます。"
   exact hx
   Hint "逆向きでは、`intro h` で共通部分と `{A}` の等号を受け取ります。"
   intro h

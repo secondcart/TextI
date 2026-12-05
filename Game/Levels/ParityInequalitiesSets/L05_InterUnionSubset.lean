@@ -24,19 +24,15 @@ Statement {α : Type*} (A B C : Set α) :
   rcases hbc with hb | hc
   Hint "この場合は `{x}` が `{B}` にも入っています。`left` で右側の和集合のうち、左の `{A} ∩ {B}` に入ることを示しましょう。"
   left
-  Hint "選んだ共通部分に入るには、`{A}` と `{B}` の両方に入ることが必要です。`constructor` で二つのゴールに分けましょう。"
+  Hint "選んだ共通部分に入るには、両方の集合に入ることが必要です。`constructor` で二つのゴールに分けましょう。"
   constructor
-  Hint "最初は `{x} ∈ {A}` です。仮定 `{ha}` を使いましょう。"
+  Hint "今の所属条件 `{x} ∈ {A}` は仮定 `{ha}` が示しています。`exact {ha}` で使いましょう。"
   exact ha
-  Hint "次は `{x} ∈ {B}` です。仮定 `{hb}` を使いましょう。"
   exact hb
   Hint "この場合は `{x}` が `{C}` にも入っています。`right` で `{A} ∩ {C}` の方を選びましょう。"
   right
-  Hint "こちらも共通部分なので、`constructor` で `{A}` と `{C}` の二つの条件に分けましょう。"
   constructor
-  Hint "`{x} ∈ {A}` は、両方の場合に共通する仮定 `{ha}` で示せます。"
   exact ha
-  Hint "`{x} ∈ {C}` は、仮定 `{hc}` で示せます。"
   exact hc
 
 Conclusion "左側の和集合について `rcases` で場合分けし、右側の和集合について `left` または `right` で入る側を選びました。選んだ側は共通部分なので、`constructor` で『両方に入る』という二つの条件を示しました。"

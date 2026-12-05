@@ -76,7 +76,6 @@ Statement {α : Type*} (A B C : Set α) :
   exact ⟨ha, hb⟩
   Hint (hidden := true) "`{x}` は `{C}` に入っているので、`right` で `{A} ∩ {C}` の側を選びましょう。"
   right
-  Hint (hidden := true) "この場合も、`exact ⟨{ha}, {hc}⟩` で二つの証明を組にしましょう。"
   exact ⟨ha, hc⟩
   Hint "次は右から左です。`intro hx` で、`{x}` が右の和集合に入るという仮定を受け取りましょう。"
   intro hx
@@ -86,11 +85,10 @@ Statement {α : Type*} (A B C : Set α) :
   rcases hab with ⟨ha, hb⟩
   Hint "ゴールは `{x} ∈ {A} ∩ ({B} ∪ {C})` です。まず `constructor` で、二つの所属に分けましょう。"
   constructor
-  Hint "`{x} ∈ {A}` は仮定 `{ha}` で示せます。`exact {ha}` と入力しましょう。"
+  Hint "今の所属条件 `{x} ∈ {A}` は仮定 `{ha}` が示しています。`exact {ha}` で使いましょう。"
   exact ha
   Hint "`{x} ∈ {B} ∪ {C}` では `left` で `{B}` の側を選びます。"
   left
-  Hint "`{x} ∈ {B}` は仮定 `{hb}` で示せます。"
   exact hb
   Hint "`rcases {hac} with ⟨ha, hc⟩` で、`{x}` が `{A}` と `{C}` に入ることを取り出します。"
   rcases hac with ⟨ha, hc⟩
@@ -99,7 +97,6 @@ Statement {α : Type*} (A B C : Set α) :
   exact ha
   Hint "`{x} ∈ {B} ∪ {C}` では `right` で `{C}` の側を選びます。"
   right
-  Hint "`{x} ∈ {C}` は仮定 `{hc}` で示せます。"
   exact hc
 
 NewDefinition Or.inl Or.inr
