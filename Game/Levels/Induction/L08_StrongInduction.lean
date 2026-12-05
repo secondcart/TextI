@@ -19,14 +19,14 @@ Introduction "
 Statement (P : ℕ → Prop)
     (step : ∀ n, (∀ m, m < n → P m) → P n) :
     ∀ n, P n := by
-  Hint "まず `intro n` で、任意の自然数 `n` を受け取りましょう。"
+  Hint (strict := true) "まず `intro n` で、任意の自然数 `n` を受け取りましょう。"
   intro n
-  Hint "`induction {n} using Nat.strong_induction_on` で、強い帰納法の定理を使って帰納段階に進みましょう。"
+  Hint (strict := true) "`induction n using Nat.strong_induction_on` で、強い帰納法を適用しましょう。変数に別の名前を付けた場合は、その名前を使ってください。"
   induction n using Nat.strong_induction_on
-  Hint "帰納段階の変数や仮定に `✝` が付くなど、そのまま参照できない場合は `rename_i k ih` で名前を付けましょう。既に名前を付けた場合は不要です。以下の名前は実際に付けた名前に合わせてください。いまのゴールは `P k` です。`apply {step}` すると、`k` より小さい任意の数について `P` が成立することが新しいゴールになります。"
+  Hint (strict := true) "強い帰納法を適用しました。帰納段階の変数や帰納法の仮定に `✝` が付いていて参照できない場合は、`rename_i k ih` で名前を付けましょう。既に名前を付けている場合は不要です。`apply step` で、現在の数より小さいすべての自然数について `P` が成り立つことを示すゴールに変えましょう。"
   rename_i k ih
   apply step
-  Hint "このゴールは、そのまま帰納法の仮定 `{ih}` です。"
+  Hint (strict := true) "現在のゴールは帰納法の仮定と一致しています。`exact ih` で証明を完了しましょう。別の名前を付けた場合は、実際の帰納法の仮定の名前を使ってください。"
   exact ih
 
 NewTheorem Nat.strong_induction_on
