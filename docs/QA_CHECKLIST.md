@@ -17,7 +17,7 @@ lake build GameServer
 
 `lake build` が通っても、実際のゲームの制限付き証明処理、ヒント、クリア表示が正しいとは限りません。
 
-## 2. 全160問の実機確認
+## 2. 全154問の実機確認
 
 ```bash
 python3 scripts/check_curriculum.py --export /tmp/texti-model-solutions.md
@@ -27,7 +27,7 @@ python3 scripts/check_curriculum.py --export /tmp/texti-model-solutions.md
 
 | 対象 | 確認内容 | 期待結果 | 実測 |
 |---|---|---|---|
-| 全160問 | 模範解答の受理 | クリア表示 | 未実施 |
+| 全154問 | 模範解答の受理 | クリア表示 | 未実施 |
 | 第1回4・5・6問 | `intro`, `exact`, `constructor`, 複数ゴール | 正しい解放順とヒント、両方向を解く | 未実施 |
 | 第2回5問 | `rcases` → `apply` → `exact` を各枝で実行 | P / Q のゴールの変化が表示される | 未実施 |
 | 第2回10問 | `have h5 : MultipleOf 5 5 := by unfold MultipleOf; use 1; norm_num` と次の have を入力 | h5・h10 が使え、警告なしでクリア | 未実施 |
@@ -39,7 +39,9 @@ python3 scripts/check_curriculum.py --export /tmp/texti-model-solutions.md
 | 第9回2問以降 | `norm_num`, `omega`, `ring` 等 | 後続で制限が残らない | 未実施 |
 | 第9回11問 | `rename_i`, `nlinarith [hmul, hk]`, `omega` | 帰納段階が閉じる | 未実施 |
 | 第10回1問 | `Nat.prime_two` | 定理が利用できる | 未実施 |
-| 第11回3問 | `show` → `rw` → `ring` と正しい短い別解 | 両方を受理。記述課題は自己確認 | 未実施 |
+| 第11回1問 | `rintro`、`omega` と `intro`・`rcases` の別解 | 両方を受理。証人を区別する理由を説明できる | 未実施 |
+| 第11回2問 | `show` → `rw` → `ring` と正しい短い別解 | 両方を受理。記述課題は自己確認 | 未実施 |
+| 第11回3問 | `have` による途中式、`rw`、`linarith` | 補助命題のヒントとクリア表示 | 未実施 |
 | 第14回14・15問 | `exfalso` | 未解放エラーがなく矛盾を処理できる | 未実施 |
 | 第14回16問 | `refine`, 組の型と `rw` | 存在・一意性の両方のゴールが閉じる | 未実施 |
 
@@ -61,7 +63,7 @@ Typewriter で複数ゴール、`have h : P := by ...` の補助命題、`rw` �
 
 ## 5. 進捗
 
-第1・4・7回の番号変更は `REVIEW_CHANGES.md` を参照。古い保存コードはバックアップし、旧ゲームと新ゲームの両方を確認してから公開します。
+第1・4・7回の過去の番号変更は `REVIEW_CHANGES.md`、第11回の今回の番号変更は `READABLE_PROOFS_REDUCTION.md` を参照。古い保存コードはバックアップし、旧ゲームと新ゲームの両方を確認してから公開します。
 
 ### Flat Proof の補助命題・存在命題とクリア判定
 

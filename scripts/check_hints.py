@@ -67,7 +67,7 @@ def main():
     print('TOTAL:', dict(total))
     if args.baseline:
         print('BASELINE:', dict(old_total))
-        print(f'OK 160 statements/model proofs and post-proof sections preserved; {changed} changed level files')
+        print(f'OK {sum(count for _, _, count in WORLDS)} statements/model proofs and post-proof sections preserved; {changed} changed level files')
     print('NOT checked: Lean elaboration, goal/context matching, alternate proofs, variable-name rendering, Next hint UI')
 
 if __name__ == '__main__':

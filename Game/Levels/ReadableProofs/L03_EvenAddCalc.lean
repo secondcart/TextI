@@ -22,7 +22,7 @@ a と b がそれぞれ整数の2倍であることを存在命題として示�
 TheoremDoc even_add_readable as "偶数の和の途中式を示す（even_add_readable）"
 
 World "ReadableProofs"
-Level 3
+Level 2
 Title "偶数の和の途中式を一手ずつ示す"
 
 Introduction "

@@ -2,8 +2,8 @@ import Game.Doc.ReadableProofs
 
 
 World "ReadableProofs"
-Level 4
-Title "等号と不等号をつないで示す"
+Level 3
+Title "補助命題を使って等号と不等号をつなぐ"
 
 Introduction "
 ### 補助的な事実から結論へ進む
