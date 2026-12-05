@@ -46,7 +46,7 @@ Statement (x : ℝ) (hx : 0 < x) :
   Hint (hidden := true) "`rw [{hid}]` で、論理積の不等式側と等号成立条件側の両方に現れる元の和を同じ式に置き換えます。"
   rw [hid]
   Hint (hidden := true) (strict := true) "ゴールは `2 ≤ 2 + ({x} - 1) ^ 2 / {x} ∧ (2 + ({x} - 1) ^ 2 / {x} = 2 ↔ {x} = 1)` という形です（変数名は画面に合わせます）。平方は非負で、分母は正です。`div_nonneg` に分子と分母の非負性を渡し、余分に足した項が非負であることを示します。"
-  have hn : 0 ≤ (x - 1) ^ 2 / x := div_nonneg (sq_nonneg (x - 1)) (le_of_lt hx)
+  have hn : 0 ≤ (x - 1) ^ 2 / x := by exact div_nonneg (sq_nonneg (x - 1)) (le_of_lt hx)
   Hint (hidden := true) "準備した商の非負性 `{hn}` を使って不等式を示し、次に等号成立条件を二方向に分けます。`constructor` で論理積を分けましょう。"
   constructor
   linarith only [hn]

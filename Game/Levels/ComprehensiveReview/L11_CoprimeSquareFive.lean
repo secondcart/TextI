@@ -35,10 +35,10 @@ Statement coprime_square_five_ne (p q : ℕ) (hcop : Nat.Coprime p q) :
     p ^ 2 ≠ 5 * q ^ 2 := by
   Hint (hidden := true) "等式の右辺は5の倍数です。前問を使うと、`p` 自身も5の倍数に書けます。"
   intro h
-  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hp2 : 5 ∣ {p} ^ 2 := ⟨{q} ^ 2, {h}⟩` と入力しましょう。名前は自由に付けられます。"
-  have hp2 : 5 ∣ p ^ 2 := ⟨q ^ 2, h⟩
-  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hp : 5 ∣ {p} := five_dvd_of_square_nat {p} {hp2}` と入力しましょう。名前は自由に付けられます。"
-  have hp : 5 ∣ p := five_dvd_of_square_nat p hp2
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hp2 : 5 ∣ {p} ^ 2 := by exact ⟨{q} ^ 2, {h}⟩` と入力しましょう。名前は自由に付けられます。"
+  have hp2 : 5 ∣ p ^ 2 := by exact ⟨q ^ 2, h⟩
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hp : 5 ∣ {p} := by exact five_dvd_of_square_nat {p} {hp2}` と入力しましょう。名前は自由に付けられます。"
+  have hp : 5 ∣ p := by exact five_dvd_of_square_nat p hp2
   Hint (hidden := true) (strict := true) "`rcases {hp} with ⟨k, hk⟩` で証人と等式を取り出しましょう。"
   rcases hp with ⟨k, hk⟩
   Hint (hidden := true) (strict := true) "`rw [{hk}] at {h}` で平方の等式に `{p} = 5 * {k}` を代入しましょう。"
@@ -47,12 +47,12 @@ Statement coprime_square_five_ne (p q : ℕ) (hcop : Nat.Coprime p q) :
   have hid : (5 * k) ^ 2 = 5 * (5 * k ^ 2) := by ring
   Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hqeq : {q} ^ 2 = 5 * {k} ^ 2 := by linarith only [{h}, {hid}]` と入力しましょう。名前は自由に付けられます。"
   have hqeq : q ^ 2 = 5 * k ^ 2 := by linarith only [h, hid]
-  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hq2 : 5 ∣ {q} ^ 2 := ⟨{k} ^ 2, {hqeq}⟩` と入力しましょう。名前は自由に付けられます。"
-  have hq2 : 5 ∣ q ^ 2 := ⟨k ^ 2, hqeq⟩
-  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hq : 5 ∣ {q} := five_dvd_of_square_nat {q} {hq2}` と入力しましょう。名前は自由に付けられます。"
-  have hq : 5 ∣ q := five_dvd_of_square_nat q hq2
-  Hint (hidden := true) (strict := true) "5は両方の数を割り切ります。`⟨{k}, {hk}⟩` と `{hq}` を `Nat.dvd_gcd` に渡し、`have hgcd : 5 ∣ Nat.gcd {p} {q} := Nat.dvd_gcd ⟨{k}, {hk}⟩ {hq}` と書きましょう。"
-  have hgcd : 5 ∣ Nat.gcd p q := Nat.dvd_gcd ⟨k, hk⟩ hq
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hq2 : 5 ∣ {q} ^ 2 := by exact ⟨{k} ^ 2, {hqeq}⟩` と入力しましょう。名前は自由に付けられます。"
+  have hq2 : 5 ∣ q ^ 2 := by exact ⟨k ^ 2, hqeq⟩
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hq : 5 ∣ {q} := by exact five_dvd_of_square_nat {q} {hq2}` と入力しましょう。名前は自由に付けられます。"
+  have hq : 5 ∣ q := by exact five_dvd_of_square_nat q hq2
+  Hint (hidden := true) (strict := true) "5は両方の数を割り切ります。`⟨{k}, {hk}⟩` と `{hq}` を `Nat.dvd_gcd` に渡し、`have hgcd : 5 ∣ Nat.gcd {p} {q} := by exact Nat.dvd_gcd ⟨{k}, {hk}⟩ {hq}` と書きましょう。"
+  have hgcd : 5 ∣ Nat.gcd p q := by exact Nat.dvd_gcd ⟨k, hk⟩ hq
   Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hgcd_one : Nat.gcd {p} {q} = 1 := by exact {hcop}` と入力しましょう。名前は自由に付けられます。"
   have hgcd_one : Nat.gcd p q = 1 := by exact hcop
   Hint (hidden := true) (strict := true) "手元の等式や定理を使って書き換えましょう。`rw [{hgcd_one}] at {hgcd}` と入力します。"

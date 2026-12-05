@@ -21,8 +21,8 @@ Statement : ¬ (∀ a b c : ℕ, 1 < a → 1 < b → a ∣ c → b ∣ c → (a 
   have h4 : 1 < (4 : ℕ) := by norm_num
   Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have h6 : 1 < (6 : ℕ) := by norm_num` と入力しましょう。名前は自由に付けられます。"
   have h6 : 1 < (6 : ℕ) := by norm_num
-  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hbad := {h} 4 6 12 {h4} {h6} {ha} {hb}` と入力しましょう。名前は自由に付けられます。"
-  have hbad := h 4 6 12 h4 h6 ha hb
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hbad : (4 * 6 : ℕ) ∣ 12 := by exact {h} 4 6 12 {h4} {h6} {ha} {hb}` と入力しましょう。名前は自由に付けられます。"
+  have hbad : (4 * 6 : ℕ) ∣ 12 := by exact h 4 6 12 h4 h6 ha hb
   Hint (hidden := true) (strict := true) "現在のゴールと仮定を確認し、`norm_num at {hbad}` で示しましょう。"
   norm_num at hbad
 

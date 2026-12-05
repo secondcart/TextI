@@ -45,8 +45,8 @@ Statement (n : ℕ) (hn : 4 ≤ n) : n ^ 2 ≤ 2 ^ n := by
   Hint (hidden := true) "帰納段階の自然数、下限、帰納法の仮定に名前をつけると使いやすくなります。右辺の指数が一つ増えた式を2倍の形に書くと、帰納法の仮定と結びつきます。"
   rename_i k hk ih
   rw [pow_succ (2 : ℕ) k]
-  Hint (hidden := true) (strict := true) "`{hk} : 4 ≤ {k}` の両辺に `{k}` を掛けると `{k} * 4 ≤ {k} * {k}` です。`Nat.mul_le_mul_left {k} {hk}` がこの不等式の証明です。`have hmul : {k} * 4 ≤ {k} * {k} := Nat.mul_le_mul_left {k} {hk}` で名前を付けましょう。"
-  have hmul : k * 4 ≤ k * k := Nat.mul_le_mul_left k hk
+  Hint (hidden := true) (strict := true) "`{hk} : 4 ≤ {k}` の両辺に `{k}` を掛けると `{k} * 4 ≤ {k} * {k}` です。`Nat.mul_le_mul_left {k} {hk}` がこの不等式の証明です。`have hmul : {k} * 4 ≤ {k} * {k} := by exact Nat.mul_le_mul_left {k} {hk}` で名前を付けましょう。"
+  have hmul : k * 4 ≤ k * k := by exact Nat.mul_le_mul_left k hk
   Hint (hidden := true) "中間の値を `2 * {k} ^ 2` に選びます。`refine le_trans (b := 2 * {k} ^ 2) ?_ ?_` で二つのゴールに分けましょう。`?_` はこれから証明する箇所を表します。"
   refine le_trans (b := 2 * k ^ 2) ?_ ?_
   Hint (hidden := true) "第一のゴールは `(k + 1) ^ 2 ≤ 2 * k ^ 2` です。`{hmul}` と `{hk}` を使い、`nlinarith [{hmul}, {hk}]` で示しましょう。"

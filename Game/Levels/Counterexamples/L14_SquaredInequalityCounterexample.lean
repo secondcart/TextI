@@ -17,7 +17,7 @@ Statement :
   Hint (hidden := true) "すべての実数について成り立つと仮定するか、否定を内側に移して反例を選びましょう。"
   intro h
   Hint (hidden := true) (strict := true) "`x` が0より小さいとき、`-x` はどのような符号になるでしょうか。そのとき二つの数を比べてみましょう。"
-  have hbad := h (-1)
+  have hbad : (-1 : ℝ) ≥ -(-1 : ℝ) := by exact h (-1)
   Hint (hidden := true) "仮定 `{hbad}` に現れる左右の値を計算し、その不等式を確かめましょう。"
   norm_num at hbad
 

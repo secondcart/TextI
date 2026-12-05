@@ -93,7 +93,7 @@ theorem nonnegative_rational_as_coprime_fraction {x : ℝ} (hx : 0 ≤ x) (hr : 
     rw [← heq]
     exact hx
   have hrQ : 0 ≤ r := by exact_mod_cast hrR
-  have hn : (r.num.natAbs : ℤ) = r.num := Int.natAbs_of_nonneg (Rat.num_nonneg.mpr hrQ)
+  have hn : (r.num.natAbs : ℤ) = r.num := by exact Int.natAbs_of_nonneg (Rat.num_nonneg.mpr hrQ)
   have hnR : (r.num.natAbs : ℝ) = (r.num : ℝ) := by rw [← Int.cast_natCast, hn]
   exact ⟨r.num.natAbs, r.den, r.den_ne_zero, r.reduced, by rw [heq, hnR, Rat.cast_def]⟩
 

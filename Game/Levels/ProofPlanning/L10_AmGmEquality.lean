@@ -19,11 +19,11 @@ Introduction "
 Statement (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
     (a + b) / 2 = Real.sqrt (a * b) ↔ a = b := by
   Hint (hidden := true) (strict := true) "第5問で使った平方根の2乗と積の関係を整理しましょう。平均が等しいという仮定を加えると、平方根の差の2乗はどんな値になりますか。"
-  have hsa : (Real.sqrt a) ^ 2 = a := Real.sq_sqrt (le_of_lt ha)
-  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hsb : (Real.sqrt {b}) ^ 2 = {b} := Real.sq_sqrt (le_of_lt {hb})` と入力しましょう。名前は自由に付けられます。"
-  have hsb : (Real.sqrt b) ^ 2 = b := Real.sq_sqrt (le_of_lt hb)
-  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hmul : Real.sqrt ({a} * {b}) = Real.sqrt {a} * Real.sqrt {b} := sqrt_mul_of_nonneg_custom {a} {b} (le_of_lt {ha}) (le_of_lt {hb})` と入力しましょう。名前は自由に付けられます。"
-  have hmul : Real.sqrt (a * b) = Real.sqrt a * Real.sqrt b := sqrt_mul_of_nonneg_custom a b (le_of_lt ha) (le_of_lt hb)
+  have hsa : (Real.sqrt a) ^ 2 = a := by exact Real.sq_sqrt (le_of_lt ha)
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hsb : (Real.sqrt {b}) ^ 2 = {b} := by exact Real.sq_sqrt (le_of_lt {hb})` と入力しましょう。名前は自由に付けられます。"
+  have hsb : (Real.sqrt b) ^ 2 = b := by exact Real.sq_sqrt (le_of_lt hb)
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hmul : Real.sqrt ({a} * {b}) = Real.sqrt {a} * Real.sqrt {b} := by exact sqrt_mul_of_nonneg_custom {a} {b} (le_of_lt {ha}) (le_of_lt {hb})` と入力しましょう。名前は自由に付けられます。"
+  have hmul : Real.sqrt (a * b) = Real.sqrt a * Real.sqrt b := by exact sqrt_mul_of_nonneg_custom a b (le_of_lt ha) (le_of_lt hb)
   Hint (hidden := true) (strict := true) "現在のゴールに含まれる二つの条件を、`constructor` で分けて示しましょう。"
   constructor
   intro hmean
@@ -33,8 +33,8 @@ Statement (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
   have hprod : (Real.sqrt a - Real.sqrt b) * (Real.sqrt a - Real.sqrt b) = 0 := by rw [← pow_two]; exact hzero
   Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hdiff : Real.sqrt {a} - Real.sqrt {b} = 0 := by rcases mul_eq_zero.mp {hprod} with hleft | hright; exact hleft; exact hright` と入力しましょう。名前は自由に付けられます。"
   have hdiff : Real.sqrt a - Real.sqrt b = 0 := by rcases mul_eq_zero.mp hprod with hleft | hright; exact hleft; exact hright
-  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hsqrt : Real.sqrt {a} = Real.sqrt {b} := sub_eq_zero.mp {hdiff}` と入力しましょう。名前は自由に付けられます。"
-  have hsqrt : Real.sqrt a = Real.sqrt b := sub_eq_zero.mp hdiff
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hsqrt : Real.sqrt {a} = Real.sqrt {b} := by exact sub_eq_zero.mp {hdiff}` と入力しましょう。名前は自由に付けられます。"
+  have hsqrt : Real.sqrt a = Real.sqrt b := by exact sub_eq_zero.mp hdiff
   Hint (hidden := true) (strict := true) "手元の等式や定理を使って書き換えましょう。`rw [{hsqrt}] at {hsa}` と入力します。"
   rw [hsqrt] at hsa
   linarith only [hsa, hsb]

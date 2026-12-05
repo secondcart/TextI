@@ -17,8 +17,8 @@ Statement : ¬ (∀ a b c : ℕ, a ∣ b + c → a ∣ b ∨ a ∣ c) := by
   intro h
   Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hsum : (2 : ℕ) ∣ 1 + 1 := by norm_num` と入力しましょう。名前は自由に付けられます。"
   have hsum : (2 : ℕ) ∣ 1 + 1 := by norm_num
-  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hbad := {h} 2 1 1 {hsum}` と入力しましょう。名前は自由に付けられます。"
-  have hbad := h 2 1 1 hsum
+  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hbad : (2 : ℕ) ∣ 1 ∨ (2 : ℕ) ∣ 1 := by exact {h} 2 1 1 {hsum}` と入力しましょう。名前は自由に付けられます。"
+  have hbad : (2 : ℕ) ∣ 1 ∨ (2 : ℕ) ∣ 1 := by exact h 2 1 1 hsum
   Hint (hidden := true) (strict := true) "現在のゴールと仮定を確認し、`norm_num at {hbad}` で示しましょう。"
   norm_num at hbad
 
