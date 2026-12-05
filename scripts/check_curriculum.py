@@ -25,6 +25,26 @@ def solution(text):
     stop = re.search(r'^(?:New(?:Hidden)?(?:Tactic|Theorem|Definition)|DisabledTactic|OnlyTactic|Conclusion|TacticDoc|TheoremDoc|DefinitionDoc|/--|--|Template)\b', mask, re.M)
     proof = tail[:stop.start()] if stop else tail
     proof = HINT.sub(lambda a: a[1] if '·' in a[1] else '', proof)
+    # GameServer's Branch is author-only: it registers alternative-path hints
+    # and restores the original proof state. Exclude its indented body from
+    # the exported player proof; check_hints still audits every Hint in it.
+    kept = []
+    branch_indent = None
+    for line in proof.splitlines(keepends=True):
+        if not line.strip():
+            if branch_indent is None:
+                kept.append(line)
+            continue
+        indent = len(line) - len(line.lstrip(' '))
+        if branch_indent is not None:
+            if indent > branch_indent:
+                continue
+            branch_indent = None
+        if line.strip() == 'Branch':
+            branch_indent = indent
+            continue
+        kept.append(line)
+    proof = ''.join(kept)
     # If a Hint follows a branch marker, keep the marker and the following tactic.
     proof = re.sub(r'^( +)·[ \t]*\n\s*\n', r'\1·\n', proof, flags=re.M)
     lines = [line[2:] if line.startswith('  ') else line for line in proof.strip('\n').splitlines()]
@@ -75,6 +95,10 @@ def main():
     assert set(ROOT.glob('Game/Levels/*/*.lean'))==registered
     print(f'OK {len(records)} registered levels; Statement/Introduction/Conclusion; no explicit sorry/admit in extracted model proofs')
     print('OK model proofs: flat top-level steps; inline have proofs allowed; no obsolete obtain')
+    # This curriculum uses rcases instead of obtain; check all authored Lean files, including hints and registrations.
+    for p in (ROOT / "Game").rglob("*.lean"):
+        assert not re.search(r"\bobtain\b", p.read_text(encoding="utf-8")), (p, "obtain remains in curriculum")
+    print("OK obtain absent from authored Game Lean sources (proofs, hints, unlocks, docs)")
     assert not re.search(r'`(?:weak\.)?linter\.oldObtain\b', (ROOT/'lakefile.lean').read_text()), 'obsolete package-level linter workaround'
     print('OK no oldObtain linter workaround in package or levels')
     print('NOT checked: Lean elaboration, theorem whitelist, runtime difficulty restrictions, clear status, UI')

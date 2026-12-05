@@ -24,12 +24,21 @@ Introduction "
 
 例えば、`x - Real.sqrt 2` は実数の式です。この式が有理数 `q` と等しいことを表すには、`x - Real.sqrt 2 = (q : ℝ)` と書きます。同じように、有理数 `p` に対して `x + Real.sqrt 2 = (p : ℝ)` と書けます。
 
-この問題では `exists_rat_of_not_irrational` を使います。「実数 `t` が無理数でなければ、ある有理数 `p` を使って `t = (p : ℝ)` と表せる」という定理です。さらに `Irrational.ne_rat` は「無理数はどの有理数とも等しくない」ことを表します。
+この問題では `exists_rat_of_not_irrational` を使います。「実数 `t` が無理数でなければ、ある有理数 `p` を使って `t = (p : ℝ)` と表せる」という定理です。否定の仮定 `hsum` があるなら、既習の `apply exists_rat_of_not_irrational at hsum` でその仮定を有理数の存在に変えられます。`rcases` で有理数と等式を取り出しましょう。`have` で別の仮定を作る方法も使えます。さらに `Irrational.ne_rat` は「無理数はどの有理数とも等しくない」ことを表します。
 
 `push_cast` は、有理数の式 `(p - q) / 2` を実数に直したとき、足し算・引き算・割り算を実数側へ移して計算しやすくします。これらは証明の途中で必要になったらヒントを確認してください。
 
 ### 証人を選ぶ場合分けと、選言を示す場合分け
-前の準備課題では、整数の偶奇に応じて n または n+1 という具体的な偶数を選べました。今回は、どちらが無理数かを必ずしも決定せずに、少なくとも一方が無理数であることを証明します。両方が有理数なら、その差も有理数です。差を計算すると何になりますか。その差が有理数であるなら、√2 について何が従うでしょうか。
+前の問題では、整数の偶奇に応じて n または n+1 という具体的な偶数を選べました。今回は、どちらが無理数かを必ずしも決定せずに、少なくとも一方が無理数であることを証明します。両方が有理数なら、その差も有理数です。差を計算すると何になりますか。その差が有理数であるなら、√2 について何が従うでしょうか。
+
+### 途中でヒントが出ないとき
+証明の手順や仮定の状態によって、途中のヒントが一致しないことがあります。二つの等式 `hp : x + Real.sqrt 2 = (p : ℝ)` と `hq : x - Real.sqrt 2 = (q : ℝ)` が得られたら、次の補助命題を証明することを目指しましょう。
+
+```lean
+have hsqrt : Real.sqrt 2 = (((p - q) / 2 : ℚ) : ℝ) := by push_cast; linarith only [hp, hq]
+```
+
+差は `p + q` ではなく `p - q` です。`(p - q) / 2 : ℚ` で有理数として計算し、外側の `: ℝ` で実数に移します。仮定名が異なるときは読み替えてください。さらに `Irrational.ne_rat` と `irrational_sqrt_two_custom` を使えば、この等式と矛盾する不等式を得られます。
 "
 
 /-- `x + Real.sqrt 2` と `x - Real.sqrt 2` の少なくとも一方が無理数であることを示してください。 -/
@@ -38,25 +47,53 @@ Statement (x : ℝ) :
     Irrational (x - Real.sqrt 2) := by
   Hint (strict := true) "左側が無理数かどうかを `by_cases hsum : Irrational ({x} + Real.sqrt 2)` で場合分けしましょう。"
   by_cases hsum : Irrational (x + Real.sqrt 2)
+  Hint (strict := true) "左側が無理数である場合です。`left` で選言の左側をゴールにしましょう。"
   left
+  Hint "ゴールは仮定 `{hsum}` と同じです。`exact {hsum}` でこの場合を終えましょう。"
   exact hsum
+  Hint (strict := true) "今度は左側が無理数ではない場合です。`apply exists_rat_of_not_irrational at {hsum}` で有理数の存在に変えましょう。先に `right` を使う方法でも構いません。"
+  Branch
+    right
+    Hint (strict := true) "右側を示すために、無理数ではないと仮定して矛盾を導きます。`by_contra hdiff` と入力しましょう。"
+    by_contra hdiff
+    Branch
+      apply exists_rat_of_not_irrational at hsum
+      Hint (strict := true) "右側についても `apply exists_rat_of_not_irrational at {hdiff}` を実行しましょう。二つの有理数の存在が得られます。"
+      apply exists_rat_of_not_irrational at hdiff
+    Hint (strict := true) "二つの数が無理数ではないという仮定があります。`apply exists_rat_of_not_irrational at {hsum}` で左側の有理数表示を得られます。元の仮定を残すなら `have hp_exists : ∃ p : ℚ, {x} + Real.sqrt 2 = (p : ℝ) := by apply exists_rat_of_not_irrational; exact {hsum}` としても構いません。"
+    have hp_exists : ∃ p : ℚ, x + Real.sqrt 2 = (p : ℝ) := by apply exists_rat_of_not_irrational; exact hsum
+    Hint (strict := true) "補助命題 `{hp_exists}` から `rcases {hp_exists} with ⟨p, hp⟩` で有理数と等式を取り出しましょう。"
+    rcases hp_exists with ⟨p, hp⟩
+    Hint (strict := true) "右側も有理数として表せます。`have hq_exists : ∃ q : ℚ, {x} - Real.sqrt 2 = (q : ℝ) := by apply exists_rat_of_not_irrational; exact {hdiff}` と入力しましょう。"
+    have hq_exists : ∃ q : ℚ, x - Real.sqrt 2 = (q : ℝ) := by apply exists_rat_of_not_irrational; exact hdiff
+    Hint (strict := true) "次に `rcases {hq_exists} with ⟨q, hq⟩` で右側の有理数と等式を取り出します。"
+    rcases hq_exists with ⟨q, hq⟩
+    Hint (strict := true) "元の否定の仮定を残したまま、二つの等式を引きます。`have hsqrt : Real.sqrt 2 = ((({p} - {q}) / 2 : ℚ) : ℝ) := by push_cast; linarith only [{hp}, {hq}]` と入力しましょう。"
+    have hsqrt : Real.sqrt 2 = (((p - q) / 2 : ℚ) : ℝ) := by push_cast; linarith only [hp, hq]
+    Hint (strict := true) "√2 の有理数表示 `{hsqrt}` と矛盾する事実を作ります。`have hne : Real.sqrt 2 ≠ ((({p} - {q}) / 2 : ℚ) : ℝ) := by apply Irrational.ne_rat; exact irrational_sqrt_two_custom` と入力しましょう。"
+    have hne : Real.sqrt 2 ≠ (((p - q) / 2 : ℚ) : ℝ) := by apply Irrational.ne_rat; exact irrational_sqrt_two_custom
+    Hint (strict := true) "矛盾を示すため、`apply {hne}` で √2 の有理数表示をゴールにします。"
+    apply hne
+    Hint "既に得た等式 `{hsqrt}` が使えます。`exact {hsqrt}` と入力して矛盾を完成させましょう。"
+    exact hsqrt
+  apply exists_rat_of_not_irrational at hsum
+  Hint (strict := true) "左側は有理数で表せると分かりました。`right` で右側が無理数であることを示すゴールにしましょう。"
   right
-  Hint "右側が無理数でないと仮定して矛盾を示します。`by_contra hdiff` とすると `hdiff : ¬ Irrational ({x} - Real.sqrt 2)` が得られます。"
+  Hint (strict := true) "右側も無理数ではないと仮定します。`by_contra hdiff` と入力し、矛盾を導きましょう。"
   by_contra hdiff
-  Hint (hidden := true) (strict := true) "`exists_rat_of_not_irrational` に `{hsum}` を使い、`{x} + √2` を有理数 `p` で表します。証人は既習の `rcases` で取り出せます。補助命題は証明と一緒に入力します。`have hp_exists : ∃ p : ℚ, {x} + Real.sqrt 2 = (p : ℝ) := by apply exists_rat_of_not_irrational; exact {hsum}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
-  have hp_exists : ∃ p : ℚ, x + Real.sqrt 2 = (p : ℝ) := by apply exists_rat_of_not_irrational; exact hsum
-  Hint (hidden := true) (strict := true) "仮定や定理から必要な情報を取り出します。例えば `rcases {hp_exists} with ⟨p, hp⟩` と入力しましょう。新しく付ける名前は自由です。"
-  rcases hp_exists with ⟨p, hp⟩
-  Hint (hidden := true) (strict := true) "同じ定理を `{hdiff}` にも使い、`{x} - √2` を別の有理数 `q` で表しましょう。補助命題は証明と一緒に入力します。`have hq_exists : ∃ q : ℚ, {x} - Real.sqrt 2 = (q : ℝ) := by apply exists_rat_of_not_irrational; exact {hdiff}` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
-  have hq_exists : ∃ q : ℚ, x - Real.sqrt 2 = (q : ℝ) := by apply exists_rat_of_not_irrational; exact hdiff
-  Hint (hidden := true) (strict := true) "仮定や定理から必要な情報を取り出します。例えば `rcases {hq_exists} with ⟨q, hq⟩` と入力しましょう。新しく付ける名前は自由です。"
-  rcases hq_exists with ⟨q, hq⟩
-  Hint (hidden := true) (strict := true) "二つの等式を引くと `2 * √2 = {p} - {q}` です。`push_cast` で有理数の計算を実数側に移し、`linarith only [{hp}, {hq}]` で `√2 = ({p} - {q}) / 2` を示します。補助命題は証明と一緒に入力します。`have hsqrt : Real.sqrt 2 = ((({p} - {q}) / 2 : ℚ) : ℝ) := by push_cast; linarith only [{hp}, {hq}]` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "`apply exists_rat_of_not_irrational at {hdiff}` で右側の有理数表示を得ましょう。"
+  apply exists_rat_of_not_irrational at hdiff
+  Hint (strict := true) "二つの存在命題があります。まず `rcases {hsum} with ⟨p, hp⟩` で左側の有理数と等式を取り出しましょう。"
+  rcases hsum with ⟨p, hp⟩
+  Hint (strict := true) "続いて `rcases {hdiff} with ⟨q, hq⟩` で右側の有理数と等式を取り出しましょう。"
+  rcases hdiff with ⟨q, hq⟩
+  Hint (strict := true) "二つの等式の差は 2√2 です。有理数の差を2で割ると √2 が得られます。`have hsqrt : Real.sqrt 2 = ((({p} - {q}) / 2 : ℚ) : ℝ) := by push_cast; linarith only [{hp}, {hq}]` と一行で入力しましょう。`push_cast` は型変換を式の内側へ移し、`linarith` は実数の等式を整理します。"
   have hsqrt : Real.sqrt 2 = (((p - q) / 2 : ℚ) : ℝ) := by push_cast; linarith only [hp, hq]
-  Hint (hidden := true) (strict := true) "`irrational_sqrt_two_custom` と `Irrational.ne_rat` から、`√2` はどの有理数とも等しくないと分かります。これを `hne` に取り出して、`hsqrt` と矛盾させましょう。補助命題は証明と一緒に入力します。`have hne : Real.sqrt 2 ≠ ((({p} - {q}) / 2 : ℚ) : ℝ) := by apply Irrational.ne_rat; exact irrational_sqrt_two_custom` と書きましょう。完了すると名前の付いた事実を元のゴールで利用できます。"
+  Hint (strict := true) "第6回で証明した √2 の無理数性を使い、`{hsqrt}` と矛盾する不等式を作ります。`have hne : Real.sqrt 2 ≠ ((({p} - {q}) / 2 : ℚ) : ℝ) := by apply Irrational.ne_rat; exact irrational_sqrt_two_custom` と入力しましょう。"
   have hne : Real.sqrt 2 ≠ (((p - q) / 2 : ℚ) : ℝ) := by apply Irrational.ne_rat; exact irrational_sqrt_two_custom
-  Hint (hidden := true) (strict := true) "今のゴールを示すために、使える仮定や定理を適用します。`apply {hne}` と入力しましょう。"
+  Hint (strict := true) "`apply {hne}` でゴール False を、矛盾する等式を示すゴールに変えましょう。"
   apply hne
+  Hint (strict := true) "その等式は `{hsqrt}` です。`exact {hsqrt}` で証明を終えましょう。"
   exact hsqrt
 
 NewTactic push_cast
@@ -68,5 +105,24 @@ Conclusion "
 
 どちらの場合かを決めず、各場合に少なくとも一方が無理数になることを示しました。
 
-**証明の道具を振り返ると**、`exists_rat_of_not_irrational` で「無理数ではない」を有理数の表示へ変え、`Irrational.ne_rat` で √2 の無理数性と衝突させました。`have` と `rcases` に分けて書けば、長い証明でも一段ずつ追えます。
+**証明の道具を振り返ると**、`exists_rat_of_not_irrational` で「無理数ではない」を有理数の表示へ変え、`Irrational.ne_rat` で √2 の無理数性と衝突させました。`apply ... at` で仮定を有理数の存在に変え、`rcases` で証人と等式を取り出しました。元の仮定を残す `have` の方法でも証明できます。
+
+### 別解：元の仮定を残す方法
+```lean
+by_cases hsum : Irrational (x + Real.sqrt 2)
+left
+exact hsum
+right
+by_contra hdiff
+have hp_exists : ∃ p : ℚ, x + Real.sqrt 2 = (p : ℝ) := by apply exists_rat_of_not_irrational; exact hsum
+rcases hp_exists with ⟨p, hp⟩
+have hq_exists : ∃ q : ℚ, x - Real.sqrt 2 = (q : ℝ) := by apply exists_rat_of_not_irrational; exact hdiff
+rcases hq_exists with ⟨q, hq⟩
+have hsqrt : Real.sqrt 2 = (((p - q) / 2 : ℚ) : ℝ) := by push_cast; linarith only [hp, hq]
+have hne : Real.sqrt 2 ≠ (((p - q) / 2 : ℚ) : ℝ) := by apply Irrational.ne_rat; exact irrational_sqrt_two_custom
+apply hne
+exact hsqrt
+```
+
+どちらも同じ数学的な証明です。`apply ... at` は仮定を書き換え、`have` は元の仮定を残して別の事実を加えます。
 "
