@@ -27,7 +27,7 @@ TheoremDoc sum_first_n as "0からnまでの自然数の和（sum_first_n）"
 
 World "Induction"
 Level 7
-Title "自然数の和の公式を帰納法で示す（応用）"
+Title "自然数の和の公式を帰納法で示す"
 
 Introduction "
 ### これまでの帰納法を和の公式に応用する
