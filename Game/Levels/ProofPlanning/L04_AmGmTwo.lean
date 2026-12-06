@@ -45,8 +45,8 @@ Statement am_gm_two
   have hsb : (Real.sqrt b) ^ 2 = b := by exact Real.sq_sqrt (le_of_lt hb)
   Hint (hidden := true) (strict := true) "前問で証明した `sqrt_mul_of_nonneg_custom` に二つの非負条件を渡します。`have hmul : Real.sqrt ({a} * {b}) = Real.sqrt {a} * Real.sqrt {b} := by exact sqrt_mul_of_nonneg_custom {a} {b} (le_of_lt {ha}) (le_of_lt {hb})` と入力しましょう。"
   have hmul : Real.sqrt (a * b) = Real.sqrt a * Real.sqrt b := by exact sqrt_mul_of_nonneg_custom a b (le_of_lt ha) (le_of_lt hb)
-  Hint (hidden := true) (strict := true) "平方根の差を2乗すると0以上です。`have hsq : 0 ≤ (Real.sqrt {a} - Real.sqrt {b}) ^ 2 := by exact sq_nonneg _` と書きましょう。`_` は、直前に指定した命題の形から Lean が補います。"
-  have hsq : 0 ≤ (Real.sqrt a - Real.sqrt b) ^ 2 := by exact sq_nonneg _
+  Hint (hidden := true) (strict := true) "平方根の差の平方が非負であることを、既習の定理 `sq_nonneg` を使って示しましょう。`have hsq : 0 ≤ (Real.sqrt {a} - Real.sqrt {b}) ^ 2 := by apply sq_nonneg` と書きましょう。"
+  have hsq : 0 ≤ (Real.sqrt a - Real.sqrt b) ^ 2 := by apply sq_nonneg
   Hint (hidden := true) (strict := true) "`have hexpand : (Real.sqrt {a} - Real.sqrt {b}) ^ 2 = (Real.sqrt {a}) ^ 2 + (Real.sqrt {b}) ^ 2 - 2 * (Real.sqrt {a} * Real.sqrt {b}) := by ring` と書きましょう。"
   have hexpand : (Real.sqrt a - Real.sqrt b) ^ 2 = (Real.sqrt a) ^ 2 + (Real.sqrt b) ^ 2 - 2 * (Real.sqrt a * Real.sqrt b) := by ring
   Hint (hidden := true) (strict := true) "`have hidentity : (Real.sqrt {a} - Real.sqrt {b}) ^ 2 = {a} + {b} - 2 * Real.sqrt ({a} * {b}) := by rw [{hexpand}]; rw [{hsa}, {hsb}, ← {hmul}]` と書きましょう。"
