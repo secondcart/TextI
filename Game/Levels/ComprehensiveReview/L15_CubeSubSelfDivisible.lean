@@ -41,7 +41,7 @@ Statement six_dvd_cube_sub_self (n : ℤ) : (6 : ℤ) ∣ n ^ 3 - n := by
   have hfactor : n ^ 3 - n = (n ^ 2 + n) * (n - 1) := by ring
   Hint (hidden := true) (strict := true) "証人は `{k} * ({n} - 1)` です。`have htwo : (2 : ℤ) ∣ {n} ^ 3 - {n} := by use {k} * ({n} - 1); rw [{hfactor}]; rw [{hk}]; ring` と入力します。"
   have htwo : (2 : ℤ) ∣ n ^ 3 - n := by use k * (n - 1); rw [hfactor]; rw [hk]; ring
-  Hint (hidden := true) (strict := true) "3で割った余りを三つの場合に分けるため、`have hcases : ∃ j : ℤ, {n} = 3 * j ∨ {n} = 3 * j + 1 ∨ {n} = 3 * j + 2 := by use {n} / 3; omega` と書きましょう。"
+  Hint (hidden := true) (strict := true) "第2問と同様に、3で割った整数の商 `{n} / 3` を証人に選び、余り0、1、2の三つの場合を `omega` で示します。`have hcases : ∃ j : ℤ, {n} = 3 * j ∨ {n} = 3 * j + 1 ∨ {n} = 3 * j + 2 := by use {n} / 3; omega` と書きましょう。"
   have hcases : ∃ j : ℤ, n = 3 * j ∨ n = 3 * j + 1 ∨ n = 3 * j + 2 := by use n / 3; omega
   Hint (hidden := true) (strict := true) "まず余り0の場合の補助定理を用意します。`have hrem0 : ∀ j : ℤ, {n} = 3 * j → (3 : ℤ) ∣ {n} ^ 3 - {n} := by intro j hj; use j * ({n} ^ 2 - 1); rw [hj]; ring` と書きましょう。"
   have hrem0 : ∀ j : ℤ, n = 3 * j → (3 : ℤ) ∣ n ^ 3 - n := by intro j hj; use j * (n ^ 2 - 1); rw [hj]; ring
