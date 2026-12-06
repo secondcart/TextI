@@ -17,8 +17,8 @@ Statement (a b : ℤ) (ha : IsOdd a) (hb : IsOdd b) : IsOdd (a * b) := by
   rcases ha with ⟨m, hm⟩
   rcases hb with ⟨n, hn⟩
   unfold IsOdd
-  Hint (hidden := true) "仮定から得た二つの式を掛けて展開すると、定数の1を除く各項は2でくくれます。くくったあとに残る式を、存在する整数として選びましょう。"
-  refine ⟨2 * m * n + m + n, ?_⟩
+  Hint (hidden := true) "仮定から得た二つの式を掛けて展開すると、定数の1を除く各項は2でくくれます。くくったあとに残る式を `use` で指定しましょう。"
+  use 2 * m * n + m + n
   rw [hm, hn]
   ring
 

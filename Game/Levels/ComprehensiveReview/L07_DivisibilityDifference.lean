@@ -14,7 +14,8 @@ Statement (a b c : ℤ) (hb : a ∣ b) (hsum : a ∣ b + c) : a ∣ c := by
   Hint (hidden := true) "和から一方の項を引くと、残る項が得られます。二つの仮定で得られる整数をどのように組み合わせればよいでしょうか。"
   rcases hb with ⟨k, hk⟩
   rcases hsum with ⟨l, hl⟩
-  refine ⟨l - k, ?_⟩
+  Hint (hidden := true) "和の証人 `{l}` から一方の項の証人 `{k}` を引きます。`use {l} - {k}` で整数を指定しましょう。"
+  use l - k
   Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hdifference : {c} = ({b} + {c}) - {b} := by ring` と入力しましょう。名前は自由に付けられます。"
   have hdifference : c = (b + c) - b := by ring
   Hint (hidden := true) (strict := true) "手元の等式や定理を使って書き換えましょう。`rw [{hdifference}]` と入力します。"
