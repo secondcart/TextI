@@ -4,26 +4,6 @@ open scoped BigOperators
 
 set_option tactic.hygienic true
 
-/--
-**Leanでの定理名：** `lt_of_lt_of_le`
-
-### 数学的な意味
-
-`lt_of_lt_of_le` は `a < b` と `b ≤ c` から `a < c` を示します。二つの不等式の証明を順に渡すと、共通する中間の値を Lean が推論します。
-
-### 使用例
-
-`hab : a < b` と `hbc : b ≤ c` があるとき、次のように書けます。
-
-```lean
-exact lt_of_lt_of_le hab hbc
-```
-
-ゴール `a < c` を示します。
-
-変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
--/
-TheoremDoc lt_of_lt_of_le as "厳密な不等式と等号を含む不等式をつなぐ（lt_of_lt_of_le）"
 
 World "ComprehensiveReview"
 Level 6
@@ -49,22 +29,8 @@ Statement (n : ℕ) :
   have hleft : (∑ i ∈ Finset.range (k + 1), i) + (k + 1) < (k + 1) ^ 2 + (k + 1) := by omega
   Hint (hidden := true) (strict := true) "次に、中間の値が次の平方以下であることを示します。`have hright : ({k} + 1) ^ 2 + ({k} + 1) ≤ ({k} + 1 + 1) ^ 2 := by nlinarith` と書きましょう。"
   have hright : (k + 1) ^ 2 + (k + 1) ≤ (k + 1 + 1) ^ 2 := by nlinarith
-  Hint (hidden := true) "二つの不等式をつなぐと目的の厳密な不等式になります。`exact lt_of_lt_of_le {hleft} {hright}` と入力しましょう。"
-  exact lt_of_lt_of_le hleft hright
+  Hint (hidden := true) "二つの不等式をつなぐと目的の厳密な不等式になります。`omega` で二つの不等式をつなぎましょう。"
+  omega
 
-NewTheorem lt_of_lt_of_le
 
-Conclusion "
-和に足される項は k+1 です。新しい右辺 `(k+2)²` は、中間の値 `(k+1)²+(k+1)` よりさらに k+2 だけ大きくなります。帰納法の仮定から得られる厳密な不等式 `hleft` は `omega` で、平方の比較 `hright` は `nlinarith` で示し、最後に `lt_of_lt_of_le` でつなぎました。
-
-### 発展的な別解：中間の値を直接指定する
-`rw [Finset.sum_range_succ]` の後の最後の3行は、次の3行でも書けます。
-
-```lean
-refine lt_of_lt_of_le (b := (k + 1) ^ 2 + (k + 1)) ?_ ?_
-omega
-nlinarith
-```
-
-`refine` は `⟨...⟩` の形に限らず、定理を部分的に適用する場合にも使えます。`(b := t)` は名前付き引数で、定理の中間の値 `b` に `t` を指定する記法です。二つの `?_` は、それぞれこれから証明する命題を残します。模範解答のように補助命題を別々に証明する方法でも構いません。
-"
+Conclusion "和に足される項は k+1 です。新しい右辺 (k+2)² は、中間の値 (k+1)²+(k+1) よりさらに k+2 だけ大きくなります。帰納法の仮定を使う不等式と平方を比較する不等式を別々に示し、最後に omega でつなぎました。"

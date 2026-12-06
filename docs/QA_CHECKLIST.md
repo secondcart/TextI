@@ -46,7 +46,8 @@ python3 scripts/check_curriculum.py --export /tmp/texti-model-solutions.md
 | 第12回3〜5問 | 平方根の積、平均の不等式と等号成立条件、`sub_eq_zero` | 定理が必要な時点で利用できる | 未実施 |
 | 第12回6〜8問 | 共通因子の消去と反例、逆数の和、`False.elim` と `div_nonneg` | 新しい順序でクリアできる | 未実施 |
 | 第13回1・2問 | 符号条件を外した反例（`norm_num`）、非負への一般化 | 新しい順序でクリアでき、仮定の役割を説明できる | 未実施 |
-| 第14回14・15問 | `omega` で矛盾する場合を閉じる | 模範解答が `exfalso` なしでクリアでき、任意の別解でも `exfalso` の未解放エラーが出ない | 未実施 |
+| 第14回1〜16問 | 既習事項の応用 | 新規解放なしで模範解答が受理され、非表示ヒントが必要な場合だけ表示される | 未実施 |
+| 第14回2・10・12・14・15問 | 既習定理の再利用 | `Nat.pow_mod`、`square_mod_three_ne_two`、既約分数補題、`odd_of_odd_mul_custom`、`consecutive_product_even` の利用とクリアを確認 | 未実施 |
 | 第14回16問 | `refine`, 組の型と `rw` | 存在・一意性の両方のゴールが閉じる | 未実施 |
 
 ## 3. 誤クリア判定の回帰テスト
@@ -73,4 +74,4 @@ Typewriter で複数ゴール、`have h : P := by ...` の補助命題、`rw` �
 
 第2回10問で `intro h`、`have h5 : MultipleOf 5 5 := by unfold MultipleOf; use 1; norm_num`、`have h10 : MultipleOf 10 5 := by exact h 5 h5`、`rcases h10 with ⟨k, hk⟩`、`omega` を順に入力する。警告がなく、正式クリア表示が出ることを確認する。`no goals left` だけでは合格としない。別の仮定名でもヒントとクリアを確認する。
 
-第2回10問の Tactics に obtain が解放済みとして表示されないこと、第6回13問と第14回11問で `rcases hp with ⟨k, hk⟩` と `rw [hk] at ...` を順に実行できることを確認する。実機確認は未実施。
+第2回10問の Tactics に obtain が解放済みとして表示されないこと、第6回13問と第14回12問で `rcases hp with ⟨k, hk⟩` と `rw [hk] at ...` を順に実行できることを確認する。実機確認は未実施。

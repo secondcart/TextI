@@ -8,11 +8,12 @@ OK EquivalenceSets: 11 levels
 OK ExistenceUniqueness: 9 levels
 OK Induction: 12 levels
 OK Counterexamples: 14 levels
-OK ReadableProofs: 9 levels
-OK ProofPlanning: 11 levels
-OK ReadingMathematics: 7 levels
+OK ReadableProofs: 3 levels
+OK ProofPlanning: 8 levels
+OK ReadingMathematics: 2 levels
 OK ComprehensiveReview: 16 levels
-OK 160 registered levels; Statement/Introduction/Conclusion; no explicit sorry/admit in extracted model proofs
-OK flat model proofs: no nested by/cdot/calc/case/combinators or indented tactic lines
-OK oldObtain: explicit level-scope option and conditional weak package option
+OK 146 registered levels; Statement/Introduction/Conclusion; no explicit sorry/admit in extracted model proofs
+OK model proofs: flat top-level steps; inline have proofs allowed; no obsolete obtain
+OK obtain absent from authored Game Lean sources (proofs, hints, unlocks, docs)
+OK no oldObtain linter workaround in package or levels
 NOT checked: Lean elaboration, theorem whitelist, runtime difficulty restrictions, clear status, UI
