@@ -3,7 +3,7 @@ import Game.Levels.ProofPlanning
 
 
 World "ReadingMathematics"
-Level 4
+Level 2
 Title "正の仮定を非負まで弱める"
 
 Introduction "

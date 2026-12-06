@@ -2,7 +2,7 @@ import Game.Doc.ProofPlanning
 import Game.Mathlib.RealSqrt
 
 World "ReadingMathematics"
-Level 3
+Level 1
 Title "符号の仮定を外したときの反例を確かめる"
 
 Introduction "

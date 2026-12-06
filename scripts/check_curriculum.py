@@ -4,7 +4,7 @@ from pathlib import Path
 import argparse, re, csv, sys
 
 ROOT = Path(__file__).resolve().parents[1]
-WORLDS = [('Even','even',6),('LogicMultiples','LogicMultiples',11),('Quantifiers','Quantifiers',15),('ParityInequalitiesSets','ParityInequalitiesSets',13),('ContrapositionParity','ContrapositionParity',12),('ContradictionIrrationality','ContradictionIrrationality',14),('EquivalenceSets','EquivalenceSets',11),('ExistenceUniqueness','ExistenceUniqueness',9),('Induction','Induction',12),('Counterexamples','Counterexamples',14),('ReadableProofs','ReadableProofs',3),('ProofPlanning','ProofPlanning',8),('ReadingMathematics','ReadingMathematics',7),('ComprehensiveReview','ComprehensiveReview',16)]
+WORLDS = [('Even','even',6),('LogicMultiples','LogicMultiples',11),('Quantifiers','Quantifiers',15),('ParityInequalitiesSets','ParityInequalitiesSets',13),('ContrapositionParity','ContrapositionParity',12),('ContradictionIrrationality','ContradictionIrrationality',14),('EquivalenceSets','EquivalenceSets',11),('ExistenceUniqueness','ExistenceUniqueness',9),('Induction','Induction',12),('Counterexamples','Counterexamples',14),('ReadableProofs','ReadableProofs',3),('ProofPlanning','ProofPlanning',8),('ReadingMathematics','ReadingMathematics',2),('ComprehensiveReview','ComprehensiveReview',16)]
 # String pattern understands escaped quotes and multiline Lean strings.
 STRING = r'"(?:[^"\\]|\\[\s\S])*"'
 HINT = re.compile(r'^([ \t]*(?:·[ \t]*)?)Hint(?:[ \t]*\((?:hidden|strict)[ \t]*:=[ \t]*(?:true|false)\))*[ \t]+' + STRING + r'[ \t]*$', re.M)
@@ -92,7 +92,7 @@ def main():
             if re.search(r'^\s*exfalso\b',sol,re.M): assert 'exfalso' in all_new,(p,'exfalso not unlocked')
             records.append((folder,n,title,p.relative_to(ROOT),sol))
         print(f'OK {world}: {count} levels')
-    assert len(records)==151
+    assert len(records)==146
     assert set(ROOT.glob('Game/Levels/*/*.lean'))==registered
     print(f'OK {len(records)} registered levels; Statement/Introduction/Conclusion; no explicit sorry/admit in extracted model proofs')
     print('OK model proofs: flat top-level steps; inline have proofs allowed; no obsolete obtain')

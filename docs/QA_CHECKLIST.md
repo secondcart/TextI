@@ -17,7 +17,7 @@ lake build GameServer
 
 `lake build` が通っても、実際のゲームの制限付き証明処理、ヒント、クリア表示が正しいとは限りません。
 
-## 2. 全151問の実機確認
+## 2. 全146問の実機確認
 
 ```bash
 python3 scripts/check_curriculum.py --export /tmp/texti-model-solutions.md
@@ -27,7 +27,7 @@ python3 scripts/check_curriculum.py --export /tmp/texti-model-solutions.md
 
 | 対象 | 確認内容 | 期待結果 | 実測 |
 |---|---|---|---|
-| 全151問 | 模範解答の受理 | クリア表示 | 未実施 |
+| 全146問 | 模範解答の受理 | クリア表示 | 未実施 |
 | 第1回4・5・6問 | `intro`, `exact`, `constructor`, 複数ゴール | 正しい解放順とヒント、両方向を解く | 未実施 |
 | 第2回5問 | `rcases` → `apply` → `exact` を各枝で実行 | P / Q のゴールの変化が表示される | 未実施 |
 | 第2回10問 | `have h5 : MultipleOf 5 5 := by unfold MultipleOf; use 1; norm_num` と次の have を入力 | h5・h10 が使え、警告なしでクリア | 未実施 |
@@ -45,6 +45,7 @@ python3 scripts/check_curriculum.py --export /tmp/texti-model-solutions.md
 | 第12回1問 | 定義からの証明と `dvd_trans` の別解 | 両方を受理し、推移性を再利用できる | 未実施 |
 | 第12回3〜5問 | 平方根の積、平均の不等式と等号成立条件、`sub_eq_zero` | 定理が必要な時点で利用できる | 未実施 |
 | 第12回6〜8問 | 共通因子の消去と反例、逆数の和、`False.elim` と `div_nonneg` | 新しい順序でクリアできる | 未実施 |
+| 第13回1・2問 | 符号条件を外した反例（`norm_num`）、非負への一般化 | 新しい順序でクリアでき、仮定の役割を説明できる | 未実施 |
 | 第14回14・15問 | `exfalso` | 未解放エラーがなく矛盾を処理できる | 未実施 |
 | 第14回16問 | `refine`, 組の型と `rw` | 存在・一意性の両方のゴールが閉じる | 未実施 |
 
@@ -62,11 +63,11 @@ python3 scripts/check_curriculum.py --export /tmp/texti-model-solutions.md
 
 ## 4. 画面と教材の確認
 
-Typewriter で複数ゴール、`have h : P := by ...` の補助命題、`rw` と `ring` の途中式を一手ずつ確認します。ヒント、定理名表示、エラー、Conclusion、クリア判定を確認します。Raw code の入れ子内部の表示は本教材の対応範囲外です。第10・11・13回の紙の課題は自動採点に含まれていません。新規UIは実装していません。
+Typewriter で複数ゴール、`have h : P := by ...` の補助命題、`rw` と `ring` の途中式を一手ずつ確認します。ヒント、定理名表示、エラー、Conclusion、クリア判定を確認します。Raw code の入れ子内部の表示は本教材の対応範囲外です。第10・11回の紙の課題は自動採点に含まれていません。新規UIは実装していません。
 
 ## 5. 進捗
 
-第1・4・7回の過去の番号変更は `REVIEW_CHANGES.md`、第11回の番号変更は `READABLE_PROOFS_REDUCTION.md`、第12回の番号変更は `PROOF_PLANNING_REDUCTION.md` を参照。古い保存コードはバックアップし、旧ゲームと新ゲームの両方を確認してから公開します。
+第1・4・7回の過去の番号変更は `REVIEW_CHANGES.md`、第11回の番号変更は `READABLE_PROOFS_REDUCTION.md`、第12回の番号変更は `PROOF_PLANNING_REDUCTION.md`、第13回の番号変更は `READING_MATHEMATICS_REDUCTION.md` を参照。古い保存コードはバックアップし、旧ゲームと新ゲームの両方を確認してから公開します。
 
 ### Flat Proof の補助命題・存在命題とクリア判定
 
