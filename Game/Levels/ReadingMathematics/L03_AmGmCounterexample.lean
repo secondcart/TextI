@@ -1,28 +1,6 @@
 import Game.Doc.ProofPlanning
 import Game.Mathlib.RealSqrt
 
-
-/--
-**Leanでの定理名：** `Real.sqrt_one`
-
-### 数学的な意味
-
-`Real.sqrt_one` は、実数の1の平方根が1であることを示します。
-
-### 使用例
-
-ゴールが `Real.sqrt 1 = 1` のとき、次のように書けます。
-
-```lean
-exact Real.sqrt_one
-```
-
-ゴールが閉じます。式の中なら `rw [Real.sqrt_one]` も使えます。
-
-変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
--/
-TheoremDoc Real.sqrt_one as "1の平方根（Real.sqrt_one）"
-
 World "ReadingMathematics"
 Level 3
 Title "符号の仮定を外したときの反例を確かめる"
@@ -39,14 +17,8 @@ Introduction "
 /-- 二つの値をともに `-1` にすると、相加平均が積の平方根以上になるという主張が成り立たないことを示してください。 -/
 Statement :
     ¬ (((-1 : ℝ) + (-1)) / 2 ≥ Real.sqrt ((-1 : ℝ) * (-1))) := by
-  Hint (strict := true) "平方根の中身を先に計算します。`have hprod : (-1 : ℝ) * (-1) = 1 := by norm_num` と書きましょう。"
-  have hprod : (-1 : ℝ) * (-1) = 1 := by norm_num
-  Hint "`{hprod}` で平方根の中身を `1` に書き換え、`Real.sqrt_one` で平方根を `1` に書き換えます。二つを順に使うには `rw [{hprod}, Real.sqrt_one]` と入力します。"
-  rw [hprod, Real.sqrt_one]
-  Hint "残った不等式の両辺は数値だけで計算できます。`norm_num` で、左辺は `-1` なので `1` 以上にはならないことを確かめましょう。"
+  Hint "相加平均は `-1`、積の平方根は `1` です。具体的な数値だけからなる命題なので、`norm_num` で反例になっていることを確かめましょう。"
   norm_num
-
-NewTheorem Real.sqrt_one
 
 Conclusion "符号に条件を課さない主張が偽になることを、具体的な二つの値で確かめました。これは元の正の実数についての定理が偽だという意味ではありません。
 
