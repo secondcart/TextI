@@ -28,7 +28,7 @@ TheoremDoc six_dvd_seven_pow_sub_one as "7の累乗から1を引くと6の倍数
 
 ### 数学的な意味
 
-`Eq.trans` は `a = b` と `b = c` をつないで `a = c` を示します。`refine Eq.trans (b := t) ?_ ?_` で途中式を指定できます。
+`Eq.trans` は `a = b` と `b = c` をつないで `a = c` を示します。二つの等式の証明を順に渡すと、共通する中間の式を Lean が推論します。
 
 ### 使用例
 
@@ -66,23 +66,28 @@ Statement six_dvd_seven_pow_sub_one (n : ℕ) : (6 : ℤ) ∣ (7 : ℤ) ^ n - 1 
   rcases ih with ⟨k, hk⟩
   Hint (hidden := true) "次の段階では、`7 ^ ({n} + 1) - 1` を前の段階の式の7倍に6を足した形で表せます。`{hk}` を代入して6をくくり、残る整数を `use` で指定しましょう。"
   use 7 * k + 1
-  Hint (hidden := true) "残った等式は `Eq.trans` で途中式を指定し、二つの等式に分けます。第一のゴールでは累乗を展開し、第二のゴールでは帰納法の仮定から得た等式を代入します。各タクティクを1行ずつ入力しましょう。
-
-```lean
-refine Eq.trans (b := 7 * ((7 : ℤ) ^ {n} - 1) + 6) ?_ ?_
-rw [pow_succ]
-ring
-rw [{hk}]
-ring
-```"
-  refine Eq.trans (b := 7 * ((7 : ℤ) ^ n - 1) + 6) ?_ ?_
-  rw [pow_succ]
-  ring
-  rw [hk]
-  ring
+  Hint (hidden := true) (strict := true) "中間の式を `7 * ((7 : ℤ) ^ {n} - 1) + 6` とします。累乗を展開して最初の等式を示しましょう。`have hleft : (7 : ℤ) ^ ({n} + 1) - 1 = 7 * ((7 : ℤ) ^ {n} - 1) + 6 := by rw [pow_succ]; ring` と書けます。"
+  have hleft : (7 : ℤ) ^ (n + 1) - 1 = 7 * ((7 : ℤ) ^ n - 1) + 6 := by rw [pow_succ]; ring
+  Hint (hidden := true) (strict := true) "中間の式に帰納法の仮定から得た等式 `{hk}` を代入し、6をくくります。`have hright : 7 * ((7 : ℤ) ^ {n} - 1) + 6 = 6 * (7 * {k} + 1) := by rw [{hk}]; ring` と書きましょう。"
+  have hright : 7 * ((7 : ℤ) ^ n - 1) + 6 = 6 * (7 * k + 1) := by rw [hk]; ring
+  Hint (hidden := true) "二つの等式がそろいました。`exact Eq.trans {hleft} {hright}` でつなぎましょう。"
+  exact Eq.trans hleft hright
 
 NewTheorem Eq.trans
 
 Conclusion "
-帰納法の仮定を倍数の定義に戻し、7^(n+1)−1=7(7^n−1)+6を利用して次の指数の証人を得ました。`Eq.trans` により二つの等式を別々に証明しました。指数は0以上の自然数ですが、整除の証人と引き算は整数で扱っています。各タクティクで、累乗の性質、帰納法の仮定、式変形のどれを使ったか説明してみましょう。
+帰納法の仮定を倍数の定義に戻し、7^(n+1)−1=7(7^n−1)+6を利用して次の指数の証人を得ました。二つの等式を `hleft` と `hright` として別々に証明し、`Eq.trans` でつなぎました。指数は0以上の自然数ですが、整除の証人と引き算は整数で扱っています。各タクティクで、累乗の性質、帰納法の仮定、式変形のどれを使ったか説明してみましょう。
+
+### 発展的な別解：中間の式を直接指定する
+`use 7 * k + 1` の後の最後の3行は、次の5行でも書けます。
+
+```lean
+refine Eq.trans (b := 7 * ((7 : ℤ) ^ n - 1) + 6) ?_ ?_
+rw [pow_succ]
+ring
+rw [hk]
+ring
+```
+
+`refine` は `⟨...⟩` の形に限らず、定理を部分的に適用する場合にも使えます。`(b := t)` は名前付き引数で、定理の中間の値 `b` に `t` を指定する記法です。二つの `?_` は、それぞれこれから証明する命題を残します。模範解答のように補助命題を別々に証明する方法でも構いません。
 "

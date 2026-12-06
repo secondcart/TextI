@@ -233,7 +233,13 @@ exact Nat.dvd_one.mp h
 -/
 TheoremDoc Nat.dvd_one as "1を割り切る自然数は1（Nat.dvd_one）"
 
-/-- `refine ⟨値, 証明, ?_⟩` のように、分かっている部分を渡して `?_` の部分を新しいゴールに残せます。 -/
+/--
+`refine` は証明の分かっている部分を渡し、`?_` の部分を新しいゴールとして残します。
+
+例えば `refine ⟨x, hx, ?_⟩` は、存在と一意性の証明で証人とその条件を渡し、一意性を残す書き方です。`⟨...⟩` は組を作る記法であり、`refine` に必須ではありません。
+
+定理を部分的に適用することもできます。発展的な例として、`a ≤ c` がゴールのとき、`refine le_trans (b := t) ?_ ?_` は中間の値 `b` に `t` を指定し、`a ≤ t` と `t ≤ c` を残します。`(b := t)` は定理の引数を名前で指定する記法です（`le_trans` の解放後に使えます）。二つの不等式を `have` で示して `exact le_trans hab hbc` とつなぐ方法でも構いません。
+-/
 TacticDoc refine
 
 World "ContradictionIrrationality"

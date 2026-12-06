@@ -9,7 +9,7 @@ set_option tactic.hygienic true
 
 ### 数学的な意味
 
-`lt_of_lt_of_le` は `a < b` と `b ≤ c` から `a < c` を示します。`refine lt_of_lt_of_le (b := t) ?_ ?_` で中間の値 `t` を指定できます。
+`lt_of_lt_of_le` は `a < b` と `b ≤ c` から `a < c` を示します。二つの不等式の証明を順に渡すと、共通する中間の値を Lean が推論します。
 
 ### 使用例
 
@@ -45,15 +45,26 @@ Statement (n : ℕ) :
   rename_i k ih
   Hint (hidden := true) "新しい和を、それまでの和と最後の項に分けてみましょう。それまでの和は帰納法の仮定で評価できます。"
   rw [Finset.sum_range_succ]
-  Hint (hidden := true) "中間の値 `({k} + 1) ^ 2 + ({k} + 1)` を選び、`refine lt_of_lt_of_le (b := ({k} + 1) ^ 2 + ({k} + 1)) ?_ ?_` で二つの不等式に分けましょう。"
-  refine lt_of_lt_of_le (b := (k + 1) ^ 2 + (k + 1)) ?_ ?_
-  Hint (hidden := true) "第一のゴールは帰納法の仮定の両辺に `k + 1` を加えた不等式です。`omega` で示しましょう。"
-  omega
-  Hint (hidden := true) "第二のゴールでは `(k + 1) ^ 2 + (k + 1)` と `(k + 1 + 1) ^ 2` を比較します。`nlinarith` で示しましょう。"
-  nlinarith
+  Hint (hidden := true) (strict := true) "中間の値を `({k} + 1) ^ 2 + ({k} + 1)` に選びます。帰納法の仮定 `{ih}` の両辺に `{k} + 1` を足した不等式を示しましょう。`have hleft : (∑ i ∈ Finset.range ({k} + 1), i) + ({k} + 1) < ({k} + 1) ^ 2 + ({k} + 1) := by omega` と書けます。"
+  have hleft : (∑ i ∈ Finset.range (k + 1), i) + (k + 1) < (k + 1) ^ 2 + (k + 1) := by omega
+  Hint (hidden := true) (strict := true) "次に、中間の値が次の平方以下であることを示します。`have hright : ({k} + 1) ^ 2 + ({k} + 1) ≤ ({k} + 1 + 1) ^ 2 := by nlinarith` と書きましょう。"
+  have hright : (k + 1) ^ 2 + (k + 1) ≤ (k + 1 + 1) ^ 2 := by nlinarith
+  Hint (hidden := true) "二つの不等式をつなぐと目的の厳密な不等式になります。`exact lt_of_lt_of_le {hleft} {hright}` と入力しましょう。"
+  exact lt_of_lt_of_le hleft hright
 
 NewTheorem lt_of_lt_of_le
 
 Conclusion "
-和に足される項は k+1 です。右辺は (k+1)²+(k+1)+(k+2) に増えるので、それよりさらに k+2 だけ大きくなります。`lt_of_lt_of_le` で中間の値 `(k+1)²+(k+1)` を選びました。帰納法の仮定から得られる厳密な不等式は `omega` で、平方の比較は `nlinarith` で示しました。
+和に足される項は k+1 です。新しい右辺 `(k+2)²` は、中間の値 `(k+1)²+(k+1)` よりさらに k+2 だけ大きくなります。帰納法の仮定から得られる厳密な不等式 `hleft` は `omega` で、平方の比較 `hright` は `nlinarith` で示し、最後に `lt_of_lt_of_le` でつなぎました。
+
+### 発展的な別解：中間の値を直接指定する
+`rw [Finset.sum_range_succ]` の後の最後の3行は、次の3行でも書けます。
+
+```lean
+refine lt_of_lt_of_le (b := (k + 1) ^ 2 + (k + 1)) ?_ ?_
+omega
+nlinarith
+```
+
+`refine` は `⟨...⟩` の形に限らず、定理を部分的に適用する場合にも使えます。`(b := t)` は名前付き引数で、定理の中間の値 `b` に `t` を指定する記法です。二つの `?_` は、それぞれこれから証明する命題を残します。模範解答のように補助命題を別々に証明する方法でも構いません。
 "

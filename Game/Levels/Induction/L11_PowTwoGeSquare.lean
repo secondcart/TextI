@@ -7,7 +7,7 @@ set_option tactic.hygienic true
 
 ### 数学的な意味
 
-`le_trans` は `a ≤ b` と `b ≤ c` から `a ≤ c` を示します。`refine le_trans (b := t) ?_ ?_` は途中の値を `t` に指定し、二つの不等式を順に証明する方法です。
+`le_trans` は `a ≤ b` と `b ≤ c` から `a ≤ c` を示します。二つの不等式の証明を順に渡すと、共通する中間の値を Lean が推論します。
 
 ### 使用例
 
@@ -47,16 +47,27 @@ Statement (n : ℕ) (hn : 4 ≤ n) : n ^ 2 ≤ 2 ^ n := by
   rw [pow_succ (2 : ℕ) k]
   Hint (hidden := true) (strict := true) "`{hk} : 4 ≤ {k}` の両辺に `{k}` を掛けると `{k} * 4 ≤ {k} * {k}` です。`Nat.mul_le_mul_left {k} {hk}` がこの不等式の証明です。`have hmul : {k} * 4 ≤ {k} * {k} := by exact Nat.mul_le_mul_left {k} {hk}` で名前を付けましょう。"
   have hmul : k * 4 ≤ k * k := by exact Nat.mul_le_mul_left k hk
-  Hint (hidden := true) "中間の値を `2 * {k} ^ 2` に選びます。`refine le_trans (b := 2 * {k} ^ 2) ?_ ?_` で二つのゴールに分けましょう。`?_` はこれから証明する箇所を表します。"
-  refine le_trans (b := 2 * k ^ 2) ?_ ?_
-  Hint (hidden := true) "第一のゴールは `(k + 1) ^ 2 ≤ 2 * k ^ 2` です。`{hmul}` と `{hk}` を使い、`nlinarith [{hmul}, {hk}]` で示しましょう。"
-  nlinarith [hmul, hk]
-  Hint (hidden := true) "第二のゴールは `2 * k ^ 2 ≤ 2 ^ k * 2` です。帰納法の仮定 `ih` の両辺を2倍した不等式を `omega` で示しましょう。"
-  omega
+  Hint (hidden := true) (strict := true) "中間の値を `2 * {k} ^ 2` に選びます。まず `{hmul}` と `{hk}` から左側の不等式を示しましょう。`have hleft : ({k} + 1) ^ 2 ≤ 2 * {k} ^ 2 := by nlinarith [{hmul}, {hk}]` と書けます。"
+  have hleft : (k + 1) ^ 2 ≤ 2 * k ^ 2 := by nlinarith [hmul, hk]
+  Hint (hidden := true) (strict := true) "次に帰納法の仮定 `{ih}` の両辺を2倍した不等式を示します。`have hright : 2 * {k} ^ 2 ≤ 2 ^ {k} * 2 := by omega` と書きましょう。"
+  have hright : 2 * k ^ 2 ≤ 2 ^ k * 2 := by omega
+  Hint (hidden := true) "二つの不等式がそろいました。`exact le_trans {hleft} {hright}` でつなぎましょう。"
+  exact le_trans hleft hright
 
 NewTheorem Nat.le_induction Nat.mul_le_mul_left le_trans
 
 Conclusion "4を基底として、`k ≥ 4` と帰納法の仮定を使いました。特に `hmul : 4k ≤ k²` を先に証明してから `(k + 1)² ≤ 2k²` につなげています。`rw [pow_succ (2 : ℕ) k]` と明示したのは、左辺の平方ではなく右辺の `2 ^ (k + 1)` を展開するためです。
 
-`le_trans` で中間の値 `2*k^2` を選び、第一の不等式を `nlinarith`、第二の不等式を `omega` で示しました。帰納法の仮定 `ih : k^2 ≤ 2^k` は第二の不等式で使っています。どちらも必要な理由を説明してみましょう。
+中間の値 `2*k^2` を選び、第一の不等式 `hleft` を `nlinarith`、第二の不等式 `hright` を `omega` で示してから、`le_trans hleft hright` でつなぎました。帰納法の仮定 `ih : k^2 ≤ 2^k` は第二の不等式で使っています。どちらも必要な理由を説明してみましょう。
+
+### 発展的な別解：中間の値を直接指定する
+`hmul` を証明した後の最後の3行は、次の3行でも書けます。
+
+```lean
+refine le_trans (b := 2 * k ^ 2) ?_ ?_
+nlinarith [hmul, hk]
+omega
+```
+
+`refine` は `⟨...⟩` の形に限らず、定理を部分的に適用する場合にも使えます。`(b := t)` は名前付き引数で、定理の中間の値 `b` に `t` を指定する記法です。二つの `?_` は、それぞれこれから証明する命題を残します。模範解答のように補助命題を別々に証明する方法でも構いません。
 "
