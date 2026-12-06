@@ -2,7 +2,7 @@ import Game.Doc.ProofPlanning
 import Game.Mathlib.RealSqrt
 
 World "ProofPlanning"
-Level 3
+Level 2
 Title "平方根の定理に必要な条件をそろえる"
 
 Introduction "
@@ -27,8 +27,7 @@ Conclusion "手元の仮定から平方根の定理に必要な条件を導き�
 標準の名前 a, ha を使うと、同じ方針を次のように二段階で書くこともできます。
 
 ```lean
-have ha0 : 0 ≤ a
-exact le_of_lt ha
+have ha0 : 0 ≤ a := by exact le_of_lt ha
 exact Real.sq_sqrt ha0
 ```
 

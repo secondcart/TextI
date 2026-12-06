@@ -2,7 +2,7 @@ import Game.Doc.ProofPlanning
 
 
 World "ProofPlanning"
-Level 7
+Level 6
 Title "共通の因子を消すための条件を確かめる"
 
 Introduction "
@@ -28,14 +28,13 @@ Statement (a b c : ℝ)
   Hint (hidden := true) "差が0であることから、`exact sub_eq_zero.mp {hdiff}` で二つの数が等しいと示しましょう。"
   exact sub_eq_zero.mp hdiff
 
-NewTheorem sub_eq_zero
 NewDefinition False.elim
 
 Conclusion "共通の因子が0でないという仮定を使い、残った因子が0であることから等式を示しました。
 
 a(b−c)=0 より a=0 または b−c=0。前者は a≠0 と矛盾し、後者から b=c が従います。`False.elim` は矛盾が生じた場合のゴールを閉じるために使いました。
 
-もし a≠0 という仮定を外したら、どちらの場合が残るでしょうか。第10問ではこの仮定を外した主張の反例を考えます。第8問の倍数の和には、この仮定が必要かどうかも比較しましょう。
+もし a≠0 という仮定を外したら、どちらの場合が残るでしょうか。次の第7問ではこの仮定を外した主張の反例を考えます。
 
 `False.elim` は `False` の証明を受け取り、現在必要な命題の証明を返します。矛盾する場合に限って使えるので、根拠なしに任意の命題が真になるという意味ではありません。
 "
