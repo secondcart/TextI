@@ -57,12 +57,15 @@ Statement six_dvd_cube_sub_self (n : ℤ) : (6 : ℤ) ∣ n ^ 3 - n := by
   use r
   rw [hq, heven]
   ring
-  exfalso
+  Hint (hidden := true) "q が奇数の場合を考えています。2の倍数であるという仮定 `{htwo}` から2による整除の証人を取り出し、`{hq}` と `{hodd}` を使って等式を書き換えましょう。"
   rcases htwo with ⟨s, hs⟩
   rw [hq, hodd] at hs
+  Hint (hidden := true) (strict := true) "書き換えた等式 `{hs}` では、奇数と偶数が等しくなっています。これは矛盾なので、第14問と同様に `omega` でこの場合のゴールを閉じましょう。"
   omega
 
 Conclusion "式を因数分解して既習の結果と余りによる場合分けを使い、2の倍数であり3の倍数でもあることを示しました。
 
 最後に n³−n=3q と書くと、左辺は偶数です。q が奇数なら3q も奇数となって矛盾するため、q=2r となる整数 r が存在します。したがって n³−n=6r であり、r が n³−n の6による整除を示す証人です。2と3が互いに素であることを使う別解もあります。
+
+奇数の場合の最後の `omega` は、第14問の発展事項で紹介した `exfalso`、`omega` の順に置き換えることもできます。
 "
