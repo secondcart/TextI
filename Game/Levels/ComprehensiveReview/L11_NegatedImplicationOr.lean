@@ -8,7 +8,7 @@ Introduction "P, Q, R は任意の命題です。P ならば Q または R と�
 
 /-- 含意の否定と三つの条件の連言が同値であることを示してください。 -/
 Statement (P Q R : Prop) : ¬ (P → Q ∨ R) ↔ P ∧ ¬ Q ∧ ¬ R := by
-  Hint (hidden := true) "既習の含意の否定と選言の否定を組み合わせられます。左右の向きに必要な仮定を考えましょう。"
+  Hint (hidden := true) (strict := true) "既習の含意の否定と選言の否定を組み合わせられます。左右の向きに必要な仮定を考えましょう。"
   constructor
   intro h
   constructor
@@ -16,7 +16,7 @@ Statement (P Q R : Prop) : ¬ (P → Q ∨ R) ↔ P ∧ ¬ Q ∧ ¬ R := by
   apply h
   intro hp
   contradiction
-  Hint (hidden := true) "残りは Q の否定と R の否定です。それぞれを仮定すると P → Q ∨ R が成り立つことを考えましょう。"
+  Hint (hidden := true) (strict := true) "残りは Q の否定と R の否定です。それぞれを仮定すると P → Q ∨ R が成り立つことを考えましょう。"
   constructor
   intro hq
   apply h
@@ -28,10 +28,11 @@ Statement (P Q R : Prop) : ¬ (P → Q ∨ R) ↔ P ∧ ¬ Q ∧ ¬ R := by
   intro hp
   right
   exact hr
-  Hint (hidden := true) "逆方向では三つの条件を取り出し、含意を仮定して選言を導きます。"
+  Hint (hidden := true) (strict := true) "逆方向では三つの条件を取り出し、含意を仮定して選言を導きます。"
   intro h
   rcases h with ⟨hp, hnq, hnr⟩
   intro himp
+  Hint (hidden := true) (strict := true) "P が成立し、P なら Q または R が成立するという仮定から何が分かりますか。"
   Hint (hidden := true) (strict := true) "`have hqr : {Q} ∨ {R} := by exact {himp} {hp}` と書けます。"
   have hqr : Q ∨ R := by exact himp hp
   rcases hqr with hq | hr

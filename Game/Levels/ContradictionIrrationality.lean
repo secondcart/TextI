@@ -1,5 +1,5 @@
 import Game.Levels.ContradictionIrrationality.L01_DoubleNegation
-import Game.Levels.ContradictionIrrationality.L02_NoLargestInteger
+import Game.Levels.ContradictionIrrationality.L02_SumGeNineOneGeFive
 import Game.Levels.ContradictionIrrationality.L09_NotForall
 import Game.Levels.ContradictionIrrationality.L10_NotImplication
 import Game.Levels.ContradictionIrrationality.L11_IsEvenIffDvd

@@ -5,12 +5,12 @@ OK ParityInequalitiesSets: 13 levels; 51 hints; 3/3 have steps with strict hints
 OK ContrapositionParity: 12 levels; 77 hints; 7/7 have steps with strict hints
 OK ContradictionIrrationality: 14 levels; 86 hints; 35/35 have steps with strict hints
 OK EquivalenceSets: 11 levels; 68 hints; 1/1 have steps with strict hints
-OK ExistenceUniqueness: 9 levels; 55 hints; 18/18 have steps with strict hints
-OK Induction: 12 levels; 48 hints; 5/5 have steps with strict hints
+OK ExistenceUniqueness: 10 levels; 63 hints; 20/20 have steps with strict hints
+OK Induction: 12 levels; 50 hints; 5/5 have steps with strict hints
 OK Counterexamples: 14 levels; 49 hints; 17/17 have steps with strict hints
 OK ReadableProofs: 3 levels; 10 hints; 2/2 have steps with strict hints
 OK ProofPlanning: 8 levels; 43 hints; 22/22 have steps with strict hints
 OK ReadingMathematics: 2 levels; 8 hints; 6/6 have steps with strict hints
-OK ComprehensiveReview: 16 levels; 80 hints; 39/39 have steps with strict hints
-TOTAL: {'hints': 699, 'hidden': 314, 'strict': 220, 'repeated_text_entries': 0, 'have': 162, 'have_strict': 162}
+OK ComprehensiveReview: 16 levels; 129 hints; 33/33 have steps with strict hints
+TOTAL: {'hints': 758, 'hidden': 363, 'strict': 305, 'repeated_text_entries': 0, 'have': 158, 'have_strict': 158}
 NOT checked: Lean elaboration, goal/context matching, alternate proofs, variable-name rendering, Next hint UI

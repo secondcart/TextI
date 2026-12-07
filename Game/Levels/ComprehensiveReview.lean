@@ -1,13 +1,13 @@
 import Game.Levels.ComprehensiveReview.L01_EvenSumDifference
-import Game.Levels.ComprehensiveReview.L02_SquareModThreeNeTwo
+import Game.Levels.ComprehensiveReview.L02_SquareModFour
 import Game.Levels.ComprehensiveReview.L03_SumSqEqZero
 import Game.Levels.ComprehensiveReview.L04_InterSubsetAll
 import Game.Levels.ComprehensiveReview.L05_SixDvdSevenPow
 import Game.Levels.ComprehensiveReview.L06_SumNaturalsBound
 import Game.Levels.ComprehensiveReview.L07_DivisibilityDifference
-import Game.Levels.ComprehensiveReview.L08_DivisibilityCounterexample
+import Game.Levels.ComprehensiveReview.L08_ThreeDvdCubeSubSelf
 import Game.Levels.ComprehensiveReview.L09_ProductOfDivisorsCounterexample
-import Game.Levels.ComprehensiveReview.L10_SquareEquationModThree
+import Game.Levels.ComprehensiveReview.L10_SumSquaresModFour
 import Game.Levels.ComprehensiveReview.L11_NegatedImplicationOr
 import Game.Levels.ComprehensiveReview.L12_SqrtSixIrrational
 import Game.Levels.ComprehensiveReview.L13_OddProduct
