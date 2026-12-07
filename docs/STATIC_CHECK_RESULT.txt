@@ -1,3 +1,4 @@
+$ python3 scripts/check_curriculum.py
 OK even: 6 levels
 OK LogicMultiples: 11 levels
 OK Quantifiers: 15 levels
@@ -5,13 +6,15 @@ OK ParityInequalitiesSets: 13 levels
 OK ContrapositionParity: 12 levels
 OK ContradictionIrrationality: 14 levels
 OK EquivalenceSets: 11 levels
-OK ExistenceUniqueness: 9 levels
+OK ExistenceUniqueness: 10 levels
 OK Induction: 12 levels
 OK Counterexamples: 15 levels
 OK ProofPlanning: 10 levels
 OK ComprehensiveReview: 16 levels
-OK 144 registered levels; Statement/Introduction/Conclusion; no explicit sorry/admit in extracted model proofs
+OK 145 registered levels; Statement/Introduction/Conclusion; no explicit sorry/admit in extracted model proofs
 OK model proofs: flat top-level steps; inline have proofs allowed; no obsolete obtain
 OK obtain absent from authored Game Lean sources (proofs, hints, unlocks, docs)
 OK no oldObtain linter workaround in package or levels
 NOT checked: Lean elaboration, theorem whitelist, runtime difficulty restrictions, clear status, UI
+
+Lean / GameServer / CI runtime: not checked by this script.

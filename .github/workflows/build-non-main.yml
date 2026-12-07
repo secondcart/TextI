@@ -34,6 +34,7 @@ jobs:
           python3 scripts/check_curriculum.py
           python3 scripts/check_hints.py
           python3 scripts/check_inventory_docs.py
+          python3 scripts/test_check_curriculum.py
 
       - name: get Mathlib cache
         run: lake exe cache get

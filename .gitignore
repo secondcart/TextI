@@ -4,3 +4,5 @@
 **/.lake
 **/.i18n/**/*.mo
 /.i18n/ja/Game.pot
+__pycache__/
+*.pyc

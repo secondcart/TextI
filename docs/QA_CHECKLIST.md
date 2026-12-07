@@ -10,6 +10,7 @@
 python3 scripts/check_curriculum.py
 python3 scripts/check_hints.py
 python3 scripts/check_inventory_docs.py
+python3 scripts/test_check_curriculum.py
 lean --version
 lake build
 lake build GameServer
@@ -19,7 +20,7 @@ lake build GameServer
 
 `lake build` が通っても、実際のゲームの制限付き証明処理、ヒント、クリア表示が正しいとは限りません。
 
-## 2. 全144問の実機確認
+## 2. 全145問の実機確認
 
 ```bash
 python3 scripts/check_curriculum.py --export /tmp/texti-model-solutions.md
@@ -29,7 +30,7 @@ python3 scripts/check_curriculum.py --export /tmp/texti-model-solutions.md
 
 | 対象 | 確認内容 | 期待結果 | 実測 |
 |---|---|---|---|
-| 全144問 | 模範解答の受理 | クリア表示 | 未実施 |
+| 全145問 | 模範解答の受理 | クリア表示 | 未実施 |
 | 第1回4・5・6問 | `intro`, `exact`, `constructor`, 複数ゴール | 正しい解放順とヒント、両方向を解く | 未実施 |
 | 第2回5問 | `rcases` → `apply` → `exact` を各枝で実行 | P / Q のゴールの変化が表示される | 未実施 |
 | 第2回10問 | `have h5 : MultipleOf 5 5 := by unfold MultipleOf; use 1; norm_num` と次の have を入力 | h5・h10 が使え、警告なしでクリア | 未実施 |
@@ -77,3 +78,20 @@ Typewriter で複数ゴール、`have h : P := by ...` の補助命題、`rw` �
 第2回10問で `intro h`、`have h5 : MultipleOf 5 5 := by unfold MultipleOf; use 1; norm_num`、`have h10 : MultipleOf 10 5 := by exact h 5 h5`、`rcases h10 with ⟨k, hk⟩`、`omega` を順に入力する。警告がなく、正式クリア表示が出ることを確認する。`no goals left` だけでは合格としない。別の仮定名でもヒントとクリアを確認する。
 
 第2回10問の Tactics に obtain が解放済みとして表示されないこと、第6回13問と第12回12問で `rcases hp with ⟨k, hk⟩` と `rw [hk] at ...` を順に実行できることを確認する。実機確認は未実施。
+
+
+## レビュー復旧後の追加回帰検査（未実施）
+
+| 対象 | 確認内容 |
+| --- | --- |
+| 開始画面 | 18の偶数性と数式の表示 |
+| 第3回7問 | 模範解答抽出に後続コメントが混ざらない。不要な `push` の新規解放なし |
+| 第4回1問 | `show` を含む模範解答と省略した別解の双方がクリアできる |
+| 第8回10問 | 順序対の存在・一意性。成分の分解とヒント |
+| 第9回4・5問 | 改訂された帰納法問題の仮定と結論を確認 |
+| 第11回 | 現行の10問の順序、移動した定理の import と解放順 |
+| 第12回2・8・10問 | 差し替えた命題と模範解答、進捗の不一致を確認 |
+| 第12回15・16問 | 分割した証明、順序対の既習知識とヒント |
+| CI と公開版 | 4本の静的検査、lake build、全145問のクリア判定、HNot.hnot / Continuous の警告の有無 |
+
+実機・Lean・CI の結果が揃うまでは合格と記録しないでください。

@@ -1,4 +1,6 @@
-# 全12回への再構成（146問 → 144問）
+# 全12回への再構成（歴史的記録：146問 → 144問）
+
+現在の版はレビュー復旧後の全12回・145問です。以下は `bb174aa` 時点の記録であり、現在の問題数・ファイル名・検査結果ではありません。現行版への変更と移行は [REVIEW_RECONCILIATION_145.md](REVIEW_RECONCILIATION_145.md) を参照してください。
 
 基準版：`TextI_v4.36.0_W14_ComprehensiveReview_revised.zip`。Lean / Mathlib / GameServer の指定バージョンと依存コミットを変更していません。
 

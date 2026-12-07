@@ -1,5 +1,5 @@
 import Game.Doc.ContradictionIrrationality
-import Game.Levels.ContradictionIrrationality.L03_EvenOfEvenSquareNat
+import Game.Levels.ContradictionIrrationality.L06_EvenOfEvenSquareNat
 
 
 /--

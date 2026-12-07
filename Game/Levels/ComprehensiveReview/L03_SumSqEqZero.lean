@@ -36,18 +36,20 @@ Introduction "
 /-- 実数 `x` と `y` の平方の和が0なら、両方の数が0であることを示してください。 -/
 Statement sum_sq_eq_zero (x y : ℝ) (h : x ^ 2 + y ^ 2 = 0) :
     x = 0 ∧ y = 0 := by
+  Hint (hidden := true) (strict := true) "非負な二数の和が0なら、一方だけ正になることはありますか。"
   Hint (hidden := true) (strict := true) "二つの非負な数を足して0になるとき、それぞれの数はどうなりますか。平方の非負性を使いましょう。`have hx2 : {x} ^ 2 = 0 := by nlinarith only [{h}, sq_nonneg {x}, sq_nonneg {y}]` と書きましょう。"
   have hx2 : x ^ 2 = 0 := by nlinarith only [h, sq_nonneg x, sq_nonneg y]
+  Hint (hidden := true) (strict := true) "もう一方の平方についても同じ議論を適用できますか。"
   Hint (hidden := true) (strict := true) "もう一方の平方も同じ理由で0になります。`nlinarith only` に和の等式と二つの平方の非負性を渡せます。`have hy2 : {y} ^ 2 = 0 := by nlinarith only [{h}, sq_nonneg {x}, sq_nonneg {y}]` と書きましょう。"
   have hy2 : y ^ 2 = 0 := by nlinarith only [h, sq_nonneg x, sq_nonneg y]
-  Hint (hidden := true) "結論は連言です。二つの等式を別々に示しましょう。"
+  Hint (hidden := true) (strict := true) "結論は連言です。二つの等式を別々に示しましょう。"
   constructor
-  Hint (hidden := true) "`rw [pow_two] at {hx2}` で積が0という等式に直します。`mul_eq_zero.mp` から二つの場合を取り出しましょう。"
+  Hint (hidden := true) (strict := true) "`rw [pow_two] at {hx2}` で積が0という等式に直します。`mul_eq_zero.mp` から二つの場合を取り出しましょう。"
   rw [pow_two] at hx2
   rcases mul_eq_zero.mp hx2 with hx | hx
   exact hx
   exact hx
-  Hint (hidden := true) "もう一方も同じ方針です。紙の証明で『同様に』と省略される部分を自分で書いてみましょう。"
+  Hint (hidden := true) (strict := true) "もう一方も同じ方針です。紙の証明で『同様に』と省略される部分を自分で書いてみましょう。"
   rw [pow_two] at hy2
   rcases mul_eq_zero.mp hy2 with hy | hy
   exact hy

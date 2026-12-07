@@ -1,5 +1,5 @@
-import Game.Levels.ContradictionIrrationality.L05_SqrtTwoIrrational
-import Game.Levels.ContradictionIrrationality.L14_CoprimeSquareThree
+import Game.Levels.ContradictionIrrationality.L09_SqrtTwoIrrational
+import Game.Levels.ContradictionIrrationality.L13_CoprimeSquareThree
 
 /--
 **Leanでの定理名：** `irrational_sqrt_three_custom`

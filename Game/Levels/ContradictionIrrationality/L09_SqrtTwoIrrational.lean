@@ -1,5 +1,5 @@
-import Game.Levels.ContradictionIrrationality.L04_CoprimeSquareNe
-import Game.Levels.ContradictionIrrationality.L12_SqrtFractionSquare
+import Game.Levels.ContradictionIrrationality.L07_CoprimeSquareNe
+import Game.Levels.ContradictionIrrationality.L08_SqrtFractionSquare
 
 
 /--

@@ -9,11 +9,11 @@ Introduction "三つの整数 a, b, c の積が奇数であるとします。こ
 
 /-- 三つの整数の積が奇数なら、三つの因子もすべて奇数であることを示してください。 -/
 Statement (a b c : ℤ) : IsOdd (a * b * c) → IsOdd a ∧ IsOdd b ∧ IsOdd c := by
-  Hint (hidden := true) "積 a*b*c は (a*b)*c です。二つの因子について証明した定理をどのように繰り返し使えるでしょうか。"
+  Hint (hidden := true) (strict := true) "積 a*b*c は (a*b)*c です。二つの因子について証明した定理をどのように繰り返し使えるでしょうか。"
   intro h
-  Hint (hidden := true) "`rcases odd_of_odd_mul_custom ({a} * {b}) {c} {h} with ⟨hab, hc⟩` で二つの情報を取り出せます。"
+  Hint (hidden := true) (strict := true) "`rcases odd_of_odd_mul_custom ({a} * {b}) {c} {h} with ⟨hab, hc⟩` で二つの情報を取り出せます。"
   rcases odd_of_odd_mul_custom (a * b) c h with ⟨hab, hc⟩
-  Hint (hidden := true) "残る積 a*b に同じ定理を適用しましょう。"
+  Hint (hidden := true) (strict := true) "残る積 a*b に同じ定理を適用しましょう。"
   rcases odd_of_odd_mul_custom a b hab with ⟨ha, hb⟩
   exact ⟨ha, hb, hc⟩
 

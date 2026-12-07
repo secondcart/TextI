@@ -1,13 +1,13 @@
 import Game.Levels.ProofPlanning.L01_DividesTransitive
-import Game.Levels.ProofPlanning.L03_SquareRootCondition
-import Game.Levels.ProofPlanning.L04_SqrtMulFromUniqueness
+import Game.Levels.ProofPlanning.L02_SquareRootCondition
+import Game.Levels.ProofPlanning.L03_SqrtMulFromUniqueness
 import Game.Levels.ProofPlanning.L04_AmGmTwo
-import Game.Levels.ProofPlanning.L10_AmGmEquality
+import Game.Levels.ProofPlanning.L05_AmGmEquality
 import Game.Levels.ProofPlanning.L06_AmGmCounterexample
 import Game.Levels.ProofPlanning.L07_AmGmNonnegative
-import Game.Levels.ProofPlanning.L06_CancelNonzero
+import Game.Levels.ProofPlanning.L08_CancelNonzero
 import Game.Levels.ProofPlanning.L09_CancelCounterexample
-import Game.Levels.ProofPlanning.L08_ReciprocalInequality
+import Game.Levels.ProofPlanning.L10_ReciprocalInequality
 
 World "ProofPlanning"
 Title "定理の活用・仮定の吟味・一般化"

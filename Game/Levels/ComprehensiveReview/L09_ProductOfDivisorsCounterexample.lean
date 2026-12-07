@@ -9,17 +9,22 @@ Introduction "二つの自然数が同じ数を割り切るとき、その積も
 
 /-- 自然数 `a` と `b` がともに `c` を割り切っても、その積で割り切れるとは限らないと示してください。 -/
 Statement : ¬ (∀ a b c : ℕ, 1 < a → 1 < b → a ∣ c → b ∣ c → (a * b) ∣ c) := by
-  Hint (hidden := true) "両方で割り切れる小さな値を選び、二つの約数の積と比べましょう。"
+  Hint (hidden := true) (strict := true) "両方で割り切れる小さな値を選び、二つの約数の積と比べましょう。"
   intro h
-  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have ha : 4 ∣ (12 : ℕ) := by norm_num` と入力しましょう。名前は自由に付けられます。"
+  Hint (hidden := true) (strict := true) "選んだ12は4で割り切れますか。"
+  Hint (hidden := true) (strict := true) "`have ha : 4 ∣ (12 : ℕ) := by norm_num` と入力しましょう。"
   have ha : 4 ∣ (12 : ℕ) := by norm_num
-  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hb : 6 ∣ (12 : ℕ) := by norm_num` と入力しましょう。名前は自由に付けられます。"
+  Hint (hidden := true) (strict := true) "12はもう一つの約数6でも割り切れますか。"
+  Hint (hidden := true) (strict := true) "`have hb : 6 ∣ (12 : ℕ) := by norm_num` と入力しましょう。"
   have hb : 6 ∣ (12 : ℕ) := by norm_num
-  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have h4 : 1 < (4 : ℕ) := by norm_num` と入力しましょう。名前は自由に付けられます。"
+  Hint (hidden := true) (strict := true) "主張に含まれる最初の大小条件を確かめましょう。"
+  Hint (hidden := true) (strict := true) "`have h4 : 1 < (4 : ℕ) := by norm_num` と入力しましょう。"
   have h4 : 1 < (4 : ℕ) := by norm_num
-  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have h6 : 1 < (6 : ℕ) := by norm_num` と入力しましょう。名前は自由に付けられます。"
+  Hint (hidden := true) (strict := true) "もう一つの大小条件も確かめましょう。"
+  Hint (hidden := true) (strict := true) "`have h6 : 1 < (6 : ℕ) := by norm_num` と入力しましょう。"
   have h6 : 1 < (6 : ℕ) := by norm_num
-  Hint (hidden := true) (strict := true) "次に必要な補助命題を証明します。`have hbad : (4 * 6 : ℕ) ∣ 12 := by exact {h} 4 6 12 {h4} {h6} {ha} {hb}` と入力しましょう。名前は自由に付けられます。"
+  Hint (hidden := true) (strict := true) "四つの仮定を全称命題に渡すと何が導かれますか。"
+  Hint (hidden := true) (strict := true) "`have hbad : (4 * 6 : ℕ) ∣ 12 := by exact {h} 4 6 12 {h4} {h6} {ha} {hb}` と入力しましょう。"
   have hbad : (4 * 6 : ℕ) ∣ 12 := by exact h 4 6 12 h4 h6 ha hb
   Hint (hidden := true) (strict := true) "現在のゴールと仮定を確認し、`norm_num at {hbad}` で示しましょう。"
   norm_num at hbad

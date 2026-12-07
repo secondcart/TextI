@@ -12,7 +12,7 @@ def hint_stats(source):
     assert m, 'missing Statement proof'
     tail = source[m.end():]
     mask = re.sub(STRING, lambda a: ''.join('\n' if c == '\n' else ' ' for c in a[0]), tail)
-    stop = re.search(r'^(?:New(?:Hidden)?(?:Tactic|Theorem|Definition)|DisabledTactic|OnlyTactic|Conclusion|TacticDoc|TheoremDoc|DefinitionDoc|/--|--|Template)\b', mask, re.M)
+    stop = re.search(r'^(?:(?:New(?:Hidden)?(?:Tactic|Theorem|Definition)|DisabledTactic|OnlyTactic|Conclusion|TacticDoc|TheoremDoc|DefinitionDoc|Template)\b|/?--)', mask, re.M)
     end = m.end() + (stop.start() if stop else len(tail))
     tail = source[m.end():end]
     hints = list(HINT.finditer(tail))

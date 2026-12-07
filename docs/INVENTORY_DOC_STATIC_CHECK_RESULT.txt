@@ -1,4 +1,7 @@
-OK TheoremDoc: 87 registrations, 85 unique identifiers
+$ python3 scripts/check_inventory_docs.py
+OK TheoremDoc: 89 registrations, 87 unique identifiers
 OK DefinitionDoc: 17 registrations, 17 unique identifiers
 OK identifiers, headings, code fragments, duplicate titles, and explicit NewTheorem/NewDefinition coverage
 NOT checked: Lean elaboration of Markdown examples, runtime availability, UI rendering
+
+Lean / GameServer / CI runtime: not checked by this script.

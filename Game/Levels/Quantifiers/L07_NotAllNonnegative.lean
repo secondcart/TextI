@@ -26,13 +26,6 @@ Statement : ¬ (∀ x : ℝ, 0 ≤ x) := by
   Hint "仮定 `{hbad}` は `0 ≤ -1` という成り立たない不等式です。前の問題と同じように `linarith` で矛盾を示しましょう。"
   linarith
 
-  -- Lean4Game checks the `Not` keyword of `push Not` against the tactic inventory.
-  /-- `push Not` の `Not` は、内側に移す対象が否定であることを指定します。 -/
-
-TacticDoc «Not»
-NewTactic push
-NewHiddenTactic «Not»
-
 Conclusion "
 一つの反例を示して、すべての実数が0以上だという主張を否定できました。全称命題を `-1` に適用すると `0 ≤ -1` が得られ、`linarith` で矛盾を示せます。
 

@@ -5,11 +5,11 @@ import Game.Levels.ContrapositionParity.L04_OddNotEven
 import Game.Levels.ContrapositionParity.L05_EvenOfEvenSquare
 import Game.Levels.ContrapositionParity.L06_SquareLtFour
 import Game.Levels.ContrapositionParity.L07_FourMultipleEven
-import Game.Levels.ContrapositionParity.L08_EvenNotAlwaysMultipleOfFour
+import Game.Levels.ContrapositionParity.L08_EvenSquareMultipleOfFour
 import Game.Levels.ContrapositionParity.L09_SquareFixedPoints
 import Game.Levels.ContrapositionParity.L10_OddOfOddSquare
 import Game.Levels.ContrapositionParity.L11_OddFactors
-import Game.Levels.ContrapositionParity.L12_InverseNotAlwaysTrue
+import Game.Levels.ContrapositionParity.L12_InverseSquareMultipleOfFour
 
 World "ContrapositionParity"
 Title "対偶・逆・裏"
