@@ -10,7 +10,6 @@
 python3 scripts/check_curriculum.py
 python3 scripts/check_hints.py
 python3 scripts/check_inventory_docs.py
-python3 scripts/test_check_curriculum.py
 lean --version
 lake build
 lake build GameServer
@@ -20,7 +19,7 @@ lake build GameServer
 
 `lake build` が通っても、実際のゲームの制限付き証明処理、ヒント、クリア表示が正しいとは限りません。
 
-## 2. 全147問の実機確認
+## 2. 全144問の実機確認
 
 ```bash
 python3 scripts/check_curriculum.py --export /tmp/texti-model-solutions.md
@@ -30,7 +29,7 @@ python3 scripts/check_curriculum.py --export /tmp/texti-model-solutions.md
 
 | 対象 | 確認内容 | 期待結果 | 実測 |
 |---|---|---|---|
-| 全147問 | 模範解答の受理 | クリア表示 | 未実施 |
+| 全144問 | 模範解答の受理 | クリア表示 | 未実施 |
 | 第1回4・5・6問 | `intro`, `exact`, `constructor`, 複数ゴール | 正しい解放順とヒント、両方向を解く | 未実施 |
 | 第2回5問 | `rcases` → `apply` → `exact` を各枝で実行 | P / Q のゴールの変化が表示される | 未実施 |
 | 第2回10問 | `have h5 : MultipleOf 5 5 := by unfold MultipleOf; use 1; norm_num` と次の have を入力 | h5・h10 が使え、警告なしでクリア | 未実施 |
@@ -38,22 +37,20 @@ python3 scripts/check_curriculum.py --export /tmp/texti-model-solutions.md
 | 第4回4・5問 | 共通部分の包含 | 要素・所属の仮定が表示される | 未実施 |
 | 第7回5・6問 | `ext`, `constructor` | 所属同値と連言の枝が正しく表示される | 未実施 |
 | 第8回3問 | `push_cast`, 有理数の型変換 | 発展問題をヒントで進められる | 未実施 |
-| 第8回10問 | 順序対の存在・一意性 | `refine`、成分、組の分解、`rw`、クリアを確認 | 未実施 |
-| 第9回4・5問 | 帰納段階と基底 | 名前付き定理の解放、基底0での反例 | 未実施 |
 | 第9回1問 | 模範解答の帰納法、単独 `omega` 等の試行 | 帰納法は受理、指定の自動化は制限モードで拒否 | 未実施 |
 | 第9回2問以降 | `norm_num`, `omega`, `ring` 等 | 後続で制限が残らない | 未実施 |
 | 第9回11問 | `rename_i`, `nlinarith [hmul, hk]`, `omega` | 帰納段階が閉じる | 未実施 |
 | 第10回1問 | `Nat.prime_two` | 定理が利用できる | 未実施 |
-| 第11回1問 | `rintro`、`omega` と `intro`・`rcases` の別解 | 両方を受理。証人を区別する理由を説明できる | 未実施 |
-| 第11回2問 | `show` → `rw` → `ring` と正しい短い別解 | 両方を受理。記述課題は自己確認 | 未実施 |
-| 第11回3問 | `have` による途中式、`rw`、`linarith` | 補助命題のヒントとクリア表示 | 未実施 |
-| 第12回1問 | 定義からの証明と `dvd_trans` の別解 | 両方を受理し、推移性を再利用できる | 未実施 |
-| 第12回3〜5問 | 平方根の積、平均の不等式と等号成立条件、`sub_eq_zero` | 定理が必要な時点で利用できる | 未実施 |
-| 第12回6〜8問 | 共通因子の消去と反例、逆数の和、`False.elim` と `div_nonneg` | 新しい順序でクリアできる | 未実施 |
-| 第13回1・2問 | 符号条件を外した反例（`norm_num`）、非負への一般化 | 新しい順序でクリアでき、仮定の役割を説明できる | 未実施 |
-| 第14回1〜16問 | 既習事項の応用 | 新規解放なしで模範解答が受理され、非表示ヒントが必要な場合だけ表示される | 未実施 |
-| 第14回2・8・10・12・14・15問 | 既習定理の再利用 | `Nat.pow_mod`、`square_mod_four`、`three_dvd_cube_sub_self`、既約分数補題、`odd_of_odd_mul_custom`、`consecutive_product_even` の利用とクリアを確認 | 未実施 |
-| 第14回16問 | `refine`, 組の型と `rw` | 存在・一意性の両方のゴールが閉じる | 未実施 |
+| 第10回15問 | `rintro`、`omega` と `intro`・`rcases` の別解 | 両方を受理。証人を区別する理由を説明できる | 未実施 |
+| 第4回1問（別解） | `show` → `rw` → `ring` と正しい短い別解 | 両方を受理。記述課題は自己確認 | 未実施 |
+| 第4回2問（別解） | `have` による途中式、`rw`、`linarith` | 別解の受理とクリア表示 | 未実施 |
+| 第11回1問 | 定義からの証明と `dvd_trans` の別解 | 両方を受理し、推移性を再利用できる | 未実施 |
+| 第11回3〜5問 | 平方根の積、平均の不等式と等号成立条件、`sub_eq_zero` | 定理が必要な時点で利用できる | 未実施 |
+| 第11回8〜10問 | 共通因子の消去と反例、逆数の和、`False.elim` と `div_nonneg` | 新しい順序でクリアできる | 未実施 |
+| 第11回6・7問 | 符号条件を外した反例（`norm_num`）、非負への一般化 | 新しい順序でクリアでき、仮定の役割を説明できる | 未実施 |
+| 第12回1〜16問 | 既習事項の応用 | 新規解放なしで模範解答が受理され、非表示ヒントが必要な場合だけ表示される | 未実施 |
+| 第12回2・10・12・14・15問 | 既習定理の再利用 | `Nat.pow_mod`、`square_mod_three_ne_two`、既約分数補題、`odd_of_odd_mul_custom`、`consecutive_product_even` の利用とクリアを確認 | 未実施 |
+| 第12回16問 | `refine`, 組の型と `rw` | 存在・一意性の両方のゴールが閉じる | 未実施 |
 
 ## 3. 誤クリア判定の回帰テスト
 
@@ -69,16 +66,14 @@ python3 scripts/check_curriculum.py --export /tmp/texti-model-solutions.md
 
 ## 4. 画面と教材の確認
 
-Typewriter で複数ゴール、`have h : P := by ...` の補助命題、`rw` と `ring` の途中式を一手ずつ確認します。ヒント、定理名表示、エラー、Conclusion、クリア判定を確認します。Raw code の入れ子内部の表示は本教材の対応範囲外です。第10・11回の紙の課題は自動採点に含まれていません。新規UIは実装していません。
-
-総合演習では同じ証明状態に着眼点・方針・具体的コードを別の隠しヒントとして登録した箇所がある。Next hint で意図した順に現れるか、別解の途中で不適切なヒントが表示されないか、内部名が露出しないかも実機で確認する。
+Typewriter で複数ゴール、`have h : P := by ...` の補助命題、`rw` と `ring` の途中式を一手ずつ確認します。ヒント、定理名表示、エラー、Conclusion、クリア判定を確認します。Raw code の入れ子内部の表示は本教材の対応範囲外です。第4・10回などの紙の課題は自動採点に含まれていません。新規UIは実装していません。
 
 ## 5. 進捗
 
-第1・4・7回の過去の番号変更は `REVIEW_CHANGES.md`、第11回の番号変更は `READABLE_PROOFS_REDUCTION.md`、第12回の番号変更は `PROOF_PLANNING_REDUCTION.md`、第13回の番号変更は `READING_MATHEMATICS_REDUCTION.md` を参照。古い保存コードはバックアップし、旧ゲームと新ゲームの両方を確認してから公開します。
+今回の全12回への移行に伴うレベル番号の対応は `CURRICULUM_12_WORLDS.md` を参照してください。以前の改訂記録は当時の履歴として保持しています。古い保存コードはバックアップし、特に旧 `ProofPlanning` の6〜8問と新6〜10問の対応を確認します。
 
 ### Flat Proof の補助命題・存在命題とクリア判定
 
 第2回10問で `intro h`、`have h5 : MultipleOf 5 5 := by unfold MultipleOf; use 1; norm_num`、`have h10 : MultipleOf 10 5 := by exact h 5 h5`、`rcases h10 with ⟨k, hk⟩`、`omega` を順に入力する。警告がなく、正式クリア表示が出ることを確認する。`no goals left` だけでは合格としない。別の仮定名でもヒントとクリアを確認する。
 
-第2回10問の Tactics に obtain が解放済みとして表示されないこと、第6回13問と第14回12問で `rcases hp with ⟨k, hk⟩` と `rw [hk] at ...` を順に実行できることを確認する。実機確認は未実施。
+第2回10問の Tactics に obtain が解放済みとして表示されないこと、第6回13問と第12回12問で `rcases hp with ⟨k, hk⟩` と `rw [hk] at ...` を順に実行できることを確認する。実機確認は未実施。

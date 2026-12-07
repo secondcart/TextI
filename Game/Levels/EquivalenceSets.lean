@@ -1,14 +1,14 @@
 import Game.Levels.EquivalenceSets.L01_SufficientCondition
 import Game.Levels.EquivalenceSets.L02_NecessaryConditionCounterexample
-import Game.Levels.EquivalenceSets.L03_IffIntro
-import Game.Levels.EquivalenceSets.L04_EvenIffSquare
-import Game.Levels.EquivalenceSets.L05_InterSelf
-import Game.Levels.EquivalenceSets.L06_InterUnionEquality
-import Game.Levels.EquivalenceSets.L07_SetSubsetAntisymm
-import Game.Levels.EquivalenceSets.L08_CyclicImplications
-import Game.Levels.EquivalenceSets.L09_SubsetIffInter
-import Game.Levels.EquivalenceSets.L10_SubsetInterUnionIff
-import Game.Levels.EquivalenceSets.L11_OddIffSquare
+import Game.Levels.EquivalenceSets.L01_IffIntro
+import Game.Levels.EquivalenceSets.L02_EvenIffSquare
+import Game.Levels.EquivalenceSets.Prep_InterSelf
+import Game.Levels.EquivalenceSets.L03_InterUnionEquality
+import Game.Levels.EquivalenceSets.L04_SetSubsetAntisymm
+import Game.Levels.EquivalenceSets.L05_CyclicImplications
+import Game.Levels.EquivalenceSets.L10_SubsetIffInter
+import Game.Levels.EquivalenceSets.L11_SubsetInterUnionIff
+import Game.Levels.EquivalenceSets.L10_OddIffSquare
 
 World "EquivalenceSets"
 Title "同値・集合の等号"

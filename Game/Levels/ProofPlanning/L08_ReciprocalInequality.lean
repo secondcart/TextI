@@ -23,7 +23,7 @@ apply div_nonneg
 TheoremDoc div_nonneg as "非負な数の商は非負（div_nonneg）"
 
 World "ProofPlanning"
-Level 8
+Level 10
 Title "逆数との和を2と比べ、等号の条件を示す"
 
 Introduction "

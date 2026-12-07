@@ -1,4 +1,4 @@
-import Game.Doc.ReadableProofs
+import Game.Doc.Counterexamples
 
 /--
 **Leanでの定理名：** `dvd_trans`

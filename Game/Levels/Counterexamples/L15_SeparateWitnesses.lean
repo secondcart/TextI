@@ -1,7 +1,7 @@
-import Game.Doc.ReadableProofs
+import Game.Doc.Counterexamples
 
-World "ReadableProofs"
-Level 1
+World "Counterexamples"
+Level 15
 Title "別々の仮定から得られる証人を区別する"
 
 Introduction "

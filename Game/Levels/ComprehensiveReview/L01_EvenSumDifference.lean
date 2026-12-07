@@ -8,12 +8,11 @@ Introduction "整数 a と b の和が偶数であると仮定します。その
 
 /-- 二つの整数の和が偶数ならば、その差も偶数であることを示してください。 -/
 Statement (a b : ℤ) (h : IsEven (a + b)) : IsEven (a - b) := by
-  Hint (hidden := true) (strict := true) "和と差の違いは何でしょうか。偶数の定義から証人を取り出して考えてみましょう。"
+  Hint (hidden := true) "和と差の違いは何でしょうか。偶数の定義から証人を取り出して考えてみましょう。"
   rcases h with ⟨k, hk⟩
-  Hint (hidden := true) (strict := true) "和を利用するには差をどのように表し直せばよいでしょうか。"
   Hint (hidden := true) (strict := true) "差を和で表します。`have hid : {a} - {b} = ({a} + {b}) - 2 * {b} := by ring` と書けます。"
   have hid : a - b = (a + b) - 2 * b := by ring
-  Hint (hidden := true) (strict := true) "差は 2k−2b です。2をくくった残りを証人にしましょう。"
+  Hint (hidden := true) "差は 2k−2b です。2をくくった残りを証人にしましょう。"
   use k - b
   rw [hid, hk]
   ring

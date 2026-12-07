@@ -65,3 +65,6 @@ exact continuous_id
 変数や仮定の名前は例です。実際のゴールに合わせて読み替えてください。
 -/
 TheoremDoc continuous_id as "恒等関数は連続（continuous_id）"
+
+/-- `rintro ⟨k, hk⟩` は、仮定を受け取って、その中の値とその性質を取り出します。`intro h` と `rcases h with ⟨k, hk⟩` を続けて実行するのと同じ役割です。 -/
+TacticDoc rintro

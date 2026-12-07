@@ -1,4 +1,4 @@
-import Game.Levels.ContrapositionParity.L08_EvenSquareMultipleOfFour
+import Game.Levels.ContrapositionParity.L08_EvenNotAlwaysMultipleOfFour
 
 World "ContrapositionParity"
 Level 12

@@ -1,13 +1,13 @@
 import Game.Levels.ComprehensiveReview.L01_EvenSumDifference
-import Game.Levels.ComprehensiveReview.L02_SquareModFour
+import Game.Levels.ComprehensiveReview.L02_SquareModThreeNeTwo
 import Game.Levels.ComprehensiveReview.L03_SumSqEqZero
 import Game.Levels.ComprehensiveReview.L04_InterSubsetAll
 import Game.Levels.ComprehensiveReview.L05_SixDvdSevenPow
 import Game.Levels.ComprehensiveReview.L06_SumNaturalsBound
 import Game.Levels.ComprehensiveReview.L07_DivisibilityDifference
-import Game.Levels.ComprehensiveReview.L08_ThreeDvdCubeSubSelf
+import Game.Levels.ComprehensiveReview.L08_DivisibilityCounterexample
 import Game.Levels.ComprehensiveReview.L09_ProductOfDivisorsCounterexample
-import Game.Levels.ComprehensiveReview.L10_SumSquaresModFour
+import Game.Levels.ComprehensiveReview.L10_SquareEquationModThree
 import Game.Levels.ComprehensiveReview.L11_NegatedImplicationOr
 import Game.Levels.ComprehensiveReview.L12_SqrtSixIrrational
 import Game.Levels.ComprehensiveReview.L13_OddProduct
@@ -19,13 +19,13 @@ World "ComprehensiveReview"
 Title "総合演習"
 
 Introduction "
-第14回は、これまでの13回で学んだ数学的な知識、定理、証明方法、タクティクを用いる総合演習です。新しい操作や定理を必須にはせず、以前と同じ命題をそのまま再出題しません。類似問題でも、既習の結果を別の条件や結論に利用することを目指します。
+第12回は、これまでの11回で学んだ数学的な知識、定理、証明方法、タクティクを用いる総合演習です。新しい操作や定理を必須にはせず、以前と同じ命題をそのまま再出題しません。類似問題でも、既習の結果を別の条件や結論に利用することを目指します。
 
 全16問は空欄から始まります。まずヒントを開かず、仮定と結論を読み分け、使えそうな定理や証明方法、必要な補助命題を考えてみましょう。途中で困ったときはヒントを利用できます。既に使える定理を再利用しても、定義から証明しても構いません。クリア後にはなぜその方針を選んだかを説明できるように振り返りましょう。
 "
 
 Conclusion "
-全14回の学習が終了しました。最初は偶数の定義から証明を始め、論理と量化記号、直接証明、対偶、背理法、同値、存在と一意性、数学的帰納法、反例、読みやすい証明、証明の組み立て方、数学書の読み方を学びました。最終回では、問題に合わせて方法を選び、以前に証明した結果を組み合わせました。
+全12回の学習が終了しました。最初は偶数の定義から証明を始め、論理と量化記号、直接証明、対偶、背理法、同値、存在と一意性、数学的帰納法、反例、読みやすい証明、証明の組み立て方、定理の仮定の吟味と一般化を学びました。最終回では、問題に合わせて方法を選び、以前に証明した結果を組み合わせました。
 
 振り返りとして、命題の型・仮定・結論を読めるか、各行の根拠を説明できるか、仮定を外した場合の反例を考えられるか、証明を見ずに再構成できるかを確認しましょう。分からないところは前の回に戻って構いません。
 

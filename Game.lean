@@ -8,9 +8,7 @@ import Game.Levels.EquivalenceSets
 import Game.Levels.ExistenceUniqueness
 import Game.Levels.Induction
 import Game.Levels.Counterexamples
-import Game.Levels.ReadableProofs
 import Game.Levels.ProofPlanning
-import Game.Levels.ReadingMathematics
 import Game.Levels.ComprehensiveReview
 Title "Lean 4で学ぶ数学の証明"
 
@@ -28,12 +26,13 @@ Lean 4では、数学的な命題とその証明を専用の言語で書きま�
 まず、「18は偶数である」という主張を考えてみましょう。
 整数 `n` が偶数であるとは、ある整数 `k` が存在して `n = 2 * k` と表せることをいいます。
 
-18については、`18 = 2 * 9` であり、9は整数です。したがって、18は偶数です。
+18については、18=2×9
+であり、9は整数です。したがって、18は偶数です。
 ここで重要なのは、単に2倍の形に書けることではありません。2を掛ける相手が整数であることまで確認する必要があります。
 
 Leanでも同じ考え方で証明します。
 まず、偶数という定義を展開して、
-「ある整数 `k` が存在して、`18 = 2 * k` となる」
+「ある整数 (k) が存在して、(18=2k) となる」
 という形にします。
 次に、その整数として9を指定し、最後に等式が成立することを確かめます。
 これをLeanでどのように書くかは、第1回で詳しく学びます。
@@ -55,7 +54,7 @@ Leanでも同じ考え方で証明します。
 
 このゲームは、高校数学を学んだ人が、大学数学の証明を基礎から学べるように作られています。
 
-全14回を通じて、数学の定義、論理、直接証明、対偶、背理法、同値、存在と一意性、数学的帰納法などを学びます。
+全12回を通じて、数学の定義、論理、直接証明、対偶、背理法、同値、存在と一意性、数学的帰納法などを学びます。
 各回では、必要な数学の知識を説明し、それをLean 4でどのように表現するかを学んだうえで、練習問題に取り組みます。
 最初は説明や証明例を参考にしながら進め、慣れてきたら自分で証明の方針を考える問題にも挑戦します。
 別の教科書を持っていなくても学習を始められるよう、必要な知識はゲーム内で説明していきます。
@@ -72,13 +71,13 @@ Leanでも同じ考え方で証明します。
 Execute（実行）、Retry（この手からやり直す）、Next hint（次のヒント）を使えます。エラーが出たときは実際に渡した証明の型と、ゴールが求める型を比べましょう。`unknown identifier` は名前や使用できる範囲、`type mismatch` は証明の型とゴールの違い、`no goals to be solved` はすでにゴールが閉じていないかを確認します。ゲームで未解放の定理やタクティクと表示されたら Theorems・Tactics の一覧を確かめます。ゴールが見当たらないだけでなく、クリア表示が出たことも確認してください。
 "
 
-Conclusion "全14回をクリアしました。Leanのコードだけでなく、数学的な証明の方針や各行の根拠も振り返ってみましょう。"
+Conclusion "全12回をクリアしました。Leanのコードだけでなく、数学的な証明の方針や各行の根拠も振り返ってみましょう。"
 
 Info "証明を進めるときは、まずゴール（示すべき主張）と仮定を確認してください。Chatには説明やヒント、TacticsとTheoremsには使える操作や定理が表示されます。Leanの診断に迷ったときは、最後に実行した一手とゴールの変化を確かめましょう。"
 
 Languages "en"
 CaptionShort "数学の証明を基礎から学ぶ"
 CaptionLong "高校数学を出発点に、定義・論理・証明方法を学びながらLean 4で実際に証明を書くゲームです。"
-Dependency even → LogicMultiples → Quantifiers → ParityInequalitiesSets → ContrapositionParity → ContradictionIrrationality → EquivalenceSets → ExistenceUniqueness → Induction → Counterexamples → ReadableProofs → ProofPlanning → ReadingMathematics → ComprehensiveReview
+Dependency even → LogicMultiples → Quantifiers → ParityInequalitiesSets → ContrapositionParity → ContradictionIrrationality → EquivalenceSets → ExistenceUniqueness → Induction → Counterexamples → ProofPlanning → ComprehensiveReview
 
 MakeGame

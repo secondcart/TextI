@@ -1,7 +1,7 @@
 import Game.Levels.Quantifiers.L01_NonnegativeSquare
 import Game.Levels.Quantifiers.L02_ExistsSquareNine
 import Game.Levels.Quantifiers.L03_PositiveSquare
-import Game.Levels.Quantifiers.L04_PositiveOppositeSquare
+import Game.Levels.Quantifiers.L04_PositiveSquareNine
 import Game.Levels.Quantifiers.L05_LargerReal
 import Game.Levels.Quantifiers.L06_NoLargestReal
 import Game.Levels.Quantifiers.L07_NotAllNonnegative
@@ -12,7 +12,7 @@ import Game.Levels.Quantifiers.L11_NotAlwaysProductOne
 import Game.Levels.Quantifiers.L12_NegatedForallExistsTwoLayers
 import Game.Levels.Quantifiers.L13_ExistsImplication
 import Game.Levels.Quantifiers.L14_ExistsAndImpossible
-import Game.Levels.Quantifiers.L15_UpperBoundNonpositive
+import Game.Levels.Quantifiers.L15_UniformZeroProduct
 
 World "Quantifiers"
 Title "全称命題・存在命題と不等式"
